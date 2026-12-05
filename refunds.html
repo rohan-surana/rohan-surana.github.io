@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Refund rules for the Startup Operator Roles Tracker." name="description"/>
+<title>Cancellation and Refund Policy - Rohan Surana</title>
+<link href="https://rohansurana.com/refunds" rel="canonical"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
+</head>
+<body>
+<nav>
+<div class="nav-left">
+<a class="nav-name" href="/">Rohan Surana</a>
+</div>
+<ul class="nav-links"><li><a href="/#work">Proof of Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#recommendations">Recommendations</a></li><li><a href="/#services">Services</a></li><li><a href="/#contact">Contact</a></li></ul>
+<div class="nav-right"><button aria-label="Toggle dark mode" class="theme-toggle" id="themeToggle" title="Toggle dark mode"><svg class="icon-sun" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a class="nav-cta" href="mailto:rohansurana.work@gmail.com">Email Me</a><button aria-label="Open menu" class="hamburger" id="hamburger">☰</button></div>
+</nav><div class="mobile-menu" id="mobileMenu"><a href="/#work">Proof of Work</a><a href="/#journey">Journey</a><a href="/#recommendations">Recommendations</a><a href="/#services">Services</a><a href="/#contact">Contact</a></div>
+
+<div class="detail-wrap legal">
+<a class="back-link" href="/">← Back to home</a>
+<h1 class="detail-h1">Cancellation and Refund Policy</h1>
+<p class="detail-sub">Full refund of the plan price within 48 hours of payment, no questions asked.</p>
+<div class="detail-section"><h2>How to ask</h2>
+<p>Email <a href="mailto:rohansurana.work@gmail.com">rohansurana.work@gmail.com</a> within 48 hours of paying, from the email you used at checkout. Add your Razorpay payment ID (it's in your Razorpay receipt email).</p></div>
+<div class="detail-section"><h2>What happens next</h2>
+<p>I refund the plan price (₹499 or ₹999) through Razorpay to your original payment method. Razorpay's gateway fee isn't refundable. Banks usually take 5-7 working days to show it. Your access to the sheet ends when the refund is processed.</p></div>
+<div class="detail-section"><h2>After 48 hours</h2>
+<p>Payments are not refundable after 48 hours. Plans never renew, so you won't be charged again unless you choose to buy again.</p></div>
+<div class="detail-section"><h2>Cancellations</h2>
+<p>There's nothing to cancel. Each plan is a one-time payment with no auto-debit.</p></div>
+</div>
+
+<footer><p>© 2026 Rohan Surana</p><ul class="footer-links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/shipping">Shipping</a></li><li><a href="/contact">Contact</a></li></ul></footer>
+<script>
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+if(hamburger&&mobileMenu){
+hamburger.onclick=()=>{mobileMenu.classList.toggle('active');hamburger.textContent=mobileMenu.classList.contains('active')?'✕':'☰';hamburger.setAttribute('aria-label',mobileMenu.classList.contains('active')?'Close menu':'Open menu');};
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.onclick=()=>{mobileMenu.classList.remove('active');hamburger.textContent='☰';hamburger.setAttribute('aria-label','Open menu');});
+}
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle){
+themeToggle.onclick=()=>{
+  const cur=document.documentElement.getAttribute('data-theme')||'light';
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('theme',next);}catch(e){}
+};
+}
+</script></body></html>

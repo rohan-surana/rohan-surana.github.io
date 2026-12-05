@@ -32,11 +32,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-7K3B4VB7D1');
 document.addEventListener('click', function(e){
-  var pay = e.target.closest && e.target.closest('.PaymentButton');
-  if (pay) {
-    var q = !!pay.closest('[data-plan="quarterly"]');
-    gtag('event', 'begin_checkout', {currency: 'INR', value: q ? 999 : 499, items: [{item_name: 'Startup Operator Roles Tracker', item_variant: q ? '3 months' : '1 month'}]});
-  }
+  /* begin_checkout now fires from buy.js on our own buy button click */
   var book = e.target.closest && e.target.closest('a[href*="neetocal.com"]');
   if (book) {
     gtag('event', 'book_call_click', {call_name: book.href.split('/').pop(), link_position: book.closest('.buy-bar') ? 'sticky_bar' : (book.closest('.detail-foot') ? 'bottom' : 'top'), page_path: location.pathname});
@@ -44,6 +40,10 @@ document.addEventListener('click', function(e){
   var svc = e.target.closest && e.target.closest('a[href^="/services/"]');
   if (svc) {
     gtag('event', 'service_click', {service: svc.getAttribute('href').split('/').pop(), page_path: location.pathname});
+  }
+  var hire = e.target.closest && e.target.closest('.hire-card a');
+  if (hire) {
+    gtag('event', 'founder_post_click', {page_path: location.pathname});
   }
   var prev = e.target.closest && e.target.closest('a[href*="notion.site"]');
   if (prev) {
@@ -89,6 +89,86 @@ document.addEventListener('click', function(e){
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this legit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "300+ people have bought it. Every row links to the original founder post or company page. You apply directly, with no middleman."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the roles come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Founder posts and recruiter or HR comments on LinkedIn that usually don't show up on LinkedIn Jobs. I check them and add new ones every day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I be charged again?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You pay once. There's no auto-debit and no renewal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Email me within 48 hours of paying and I'll refund the plan price. Sheet access ends once the refund goes through."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is this not for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Freshers, interns, campus placements and engineering roles. It's for people with 1+ years of experience looking for hands-on generalist roles at startups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pay, and the Google Sheet is shared to the Gmail or Google Workspace email you enter at checkout, within about 2 minutes. New roles show up in the same sheet on their own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter the sheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the sheet, then Data → Filter views → Create temporary filter view. It only changes your view."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I'm not getting interviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Book the 45-min resume-to-outreach audit. I check your resume, targeting and outreach, and you leave with 3-4 fixes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast do you reply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Within 1 working day. Email rohansurana.work@gmail.com."
+      }
+    }
+  ]
+}
+</script>
 <meta name="google-site-verification" content="rSZuUws3MXjEv1-rx-bdvgYhT3SgqZwdcEEhuDSw7Ss" />
 </head>
 <body>
@@ -97,7 +177,7 @@ document.addEventListener('click', function(e){
 <a class="nav-name" href="/">Rohan Surana</a>
 </div>
 <ul class="nav-links"><li><a href="/#work">Proof of Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#recommendations">Recommendations</a></li><li><a href="/#services">Services</a></li><li><a href="/#contact">Contact</a></li></ul>
-<div class="nav-right"><button aria-label="Toggle dark mode" class="theme-toggle" id="themeToggle" title="Toggle dark mode"><svg class="icon-sun" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a class="nav-cta" href="mailto:rohansurana45@gmail.com">Email Me</a><button aria-label="Open menu" class="hamburger" id="hamburger">☰</button></div>
+<div class="nav-right"><button aria-label="Toggle dark mode" class="theme-toggle" id="themeToggle" title="Toggle dark mode"><svg class="icon-sun" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a class="nav-cta" href="mailto:rohansurana.work@gmail.com">Email Me</a><button aria-label="Open menu" class="hamburger" id="hamburger">☰</button></div>
 </nav><div class="mobile-menu" id="mobileMenu"><a href="/#work">Proof of Work</a><a href="/#journey">Journey</a><a href="/#recommendations">Recommendations</a><a href="/#services">Services</a><a href="/#contact">Contact</a></div>
 
 <div class="detail-wrap tracker-page">
@@ -106,6 +186,9 @@ document.addEventListener('click', function(e){
 <h1 class="detail-h1">Startup Operator Roles Tracker</h1>
 <p class="detail-sub">Founder's Office, Chief of Staff, EIR, Growth and Strategy roles founders post, so you're among the first to apply.</p>
 <div class="detail-cta hero-plans">
+<div class="hero-proof">
+<div class="hero-stat detail-proof"><span class="hero-stat-num">300+</span><span class="hero-stat-label">paid buyers</span></div>
+</div>
 <div class="plan-grid plan-grid-mini">
 <div class="plan-card plan-best plan-mini">
 <p class="plan-badge">1 MONTH FREE</p>
@@ -123,11 +206,14 @@ document.addEventListener('click', function(e){
 </div>
 </div>
 <p class="buy-status" role="status" aria-live="polite"></p>
-<p class="buy-trust">One payment, no auto-debit. Access in ~2 mins. <a class="hero-preview" href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">Free Preview ↗</a></p>
+<ul class="trust-row" aria-label="Payment terms">
+<li>No auto-debit</li>
+<li>Access in 2 mins</li>
+</ul>
+<p class="buy-trust"><a class="hero-preview" href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">See the free preview ↗</a></p>
 </div>
 
 <div class="detail-section" style="border-top:none;padding-top:0;">
-<div class="hero-stat detail-proof"><span class="hero-stat-num">300+</span><span class="hero-stat-label">paid buyers</span></div>
 <div class="proof-row" tabindex="0" aria-label="What buyers say, scroll sideways">
 <div class="proof-card">
 <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -189,8 +275,9 @@ document.addEventListener('click', function(e){
 <li>Weekdays are the main push, weekends get less since fewer founders are posting then.</li>
 </ol>
 <figure class="sheet-sample">
+<p class="sample-label">Frozen sample from 5 Nov. The paid sheet adds 50+ new roles every day.</p>
 <div class="sheet-scroll"><img src="../sheet-preview.png" alt="Sample rows from the tracker: date posted, company, role, job link, apply link, experience, pay range and location" loading="lazy"/></div>
-<figcaption>Sample from 5 Nov (free preview). The live sheet adds 50+ new roles daily.<span class="swipe-note"> Swipe to see all columns →</span></figcaption>
+<figcaption class="swipe-note">Swipe to see all columns →</figcaption>
 </figure>
 </div>
 
@@ -201,7 +288,7 @@ document.addEventListener('click', function(e){
 <li>Everything here is public. You could find all of it yourself, eventually.</li>
 <li>You're paying to skip the tab-switching, the re-checking every few hours, the roles you miss because you didn't see the post in time.</li>
 <li>If you already check founders' feeds daily and stay on top of it, you probably don't need this.</li>
-<li>The first people to apply are the ones who get read. A role that's been up a week is sitting under 500+ applicants. That's the whole reason I do this daily. With 3 months, that's under ₹14 a day to see every role while it's still fresh.</li>
+<li>The first people to apply are the ones who get read. A role that's been up a week is sitting under 500+ applicants. That's the whole reason I do this daily. With 3 months, that's ₹11 a day to see every role while it's still fresh.</li>
 <li>You still have to apply and interview yourself. This only makes sure the role reaches you while it's still open.</li>
 <li>Applying but not getting interviews? See the <a href="#calls" style="color:var(--accent);text-decoration:underline;">1:1 calls</a> below.</li>
 </ol>
@@ -228,6 +315,48 @@ document.addEventListener('click', function(e){
 <li>One live Google Sheet, updated as I add roles through the day. Nothing to download, no email to check.</li>
 <li>View access lands within 2 minutes, on the Gmail or Google Workspace email you enter at checkout.</li>
 </ol>
+</div>
+
+<div class="detail-section" id="faq">
+<h2>Questions</h2>
+<div class="faq">
+<details>
+<summary>Is this legit?</summary>
+<p>300+ people have bought it. Every row links to the original founder post or company page. You apply directly, with no middleman.</p>
+</details>
+<details>
+<summary>Where do the roles come from?</summary>
+<p>Founder posts and recruiter or HR comments on LinkedIn that usually don't show up on LinkedIn Jobs. I check them and add new ones every day.</p>
+</details>
+<details>
+<summary>Will I be charged again?</summary>
+<p>No. You pay once. There's no auto-debit and no renewal.</p>
+</details>
+<details>
+<summary>Can I get a refund?</summary>
+<p>Yes. Email me within 48 hours of paying and I'll refund the plan price. Sheet access ends once the refund goes through. <a href="/refunds">Refund policy</a></p>
+</details>
+<details>
+<summary>Who is this not for?</summary>
+<p>Freshers, interns, campus placements and engineering roles. It's for people with 1+ years of experience looking for hands-on generalist roles at startups.</p>
+</details>
+<details>
+<summary>How do I get access?</summary>
+<p>Pay, and the Google Sheet is shared to the Gmail or Google Workspace email you enter at checkout, within about 2 minutes. New roles show up in the same sheet on their own.</p>
+</details>
+<details>
+<summary>Can I filter the sheet?</summary>
+<p>Yes. Open the sheet, then Data → Filter views → Create temporary filter view. It only changes your view.</p>
+</details>
+<details>
+<summary>What if I'm not getting interviews?</summary>
+<p>Book the <a href="#calls">45-min resume-to-outreach audit</a>. I check your resume, targeting and outreach, and you leave with 3-4 fixes.</p>
+</details>
+<details>
+<summary>How fast do you reply?</summary>
+<p>Within 1 working day. Email <a href="mailto:rohansurana.work@gmail.com">rohansurana.work@gmail.com</a>.</p>
+</details>
+</div>
 </div>
 
 <div class="detail-foot">
@@ -258,7 +387,11 @@ document.addEventListener('click', function(e){
 </div>
 </div>
 </div>
-<p class="detail-foot-note plan-note">One payment, no auto-debit. Not sure yet? <a href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">See the free preview ↗</a></p>
+<ul class="trust-row" aria-label="Payment terms">
+<li>No auto-debit</li>
+<li>Access in 2 mins</li>
+</ul>
+<p class="detail-foot-note plan-note">Not sure yet? <a href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">See the free preview ↗</a></p>
 </div>
 <div class="detail-cross" id="calls">
 <p class="cross-eyebrow">45-min live call &middot; ₹699</p>
@@ -289,10 +422,16 @@ document.addEventListener('click', function(e){
 <li>Weekly wasn't reaching people fast enough, so I moved it to daily. Daily takes real time and effort, so I started charging for it.</li>
 </ol>
 </div>
-<p class="detail-foot-note" style="margin-top:1.5rem;">Questions before you buy? Email me at <a href="mailto:rohansurana45@gmail.com" style="color:var(--accent);text-decoration:underline;">rohansurana45@gmail.com</a>.</p>
+<p class="detail-foot-note" style="margin-top:1.5rem;">Questions before you buy? Email me at <a href="mailto:rohansurana.work@gmail.com" style="color:var(--accent);text-decoration:underline;">rohansurana.work@gmail.com</a>.</p>
+<div class="detail-cross hire-card">
+<p class="cross-eyebrow">For founders &middot; free</p>
+<p class="cross-title">Hiring for Founder's Office or Chief of Staff?</p>
+<p class="cross-text">Post your role free. It goes to 300+ startup operators.</p>
+<div class="svc-actions"><a class="btn-line" href="https://forms.gle/2dQi9kU3ARfjGweB8" target="_blank" rel="noopener">Post your role free ↗</a></div>
+</div>
 </div>
 
-<footer><p>© 2026 Rohan Surana</p></footer>
+<footer><p>© 2026 Rohan Surana</p><ul class="footer-links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/shipping">Shipping</a></li><li><a href="/contact">Contact</a></li></ul></footer>
 <div class="buy-bar two-plans" id="buyBar" aria-hidden="true" inert>
 <p class="buy-status" role="status" aria-live="polite"></p>
 <p class="buy-bar-price">₹333<span>/month with 3 months</span></p>
@@ -317,6 +456,9 @@ themeToggle.onclick=()=>{
   try{localStorage.setItem('theme',next);}catch(e){}
 };
 }
+document.querySelectorAll('.faq details').forEach(d=>{
+  d.addEventListener('toggle',()=>{ if(d.open && window.gtag) gtag('event','faq_open',{question:d.querySelector('summary').textContent, page_path:location.pathname}); });
+});
 document.querySelectorAll('.proof-card').forEach(card=>{
   const text=card.querySelector('.proof-text'), btn=card.querySelector('.proof-more');
   if(!text||!btn) return;

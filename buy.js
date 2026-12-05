@@ -7,7 +7,7 @@
 (function(){
 var SRC='https://checkout.razorpay.com/v1/payment-button.js', WAIT_MS=10000;
 var IDS={ monthly:'pl_TcM0KU9bvbuici', quarterly:'pl_U01ytptPSJ23tW' };
-var MAIL='mailto:rohansurana45@gmail.com?subject='+encodeURIComponent("Startup Operator Roles Tracker: checkout didn't load");
+var MAIL='mailto:rohansurana.work@gmail.com?subject='+encodeURIComponent("Startup Operator Roles Tracker: checkout didn't load");
 var btns=document.querySelectorAll('[data-buy]');
 if(!btns.length) return;
 function planOf(btn){ return IDS[btn.getAttribute('data-buy')] ? btn.getAttribute('data-buy') : 'monthly'; }
@@ -18,6 +18,16 @@ function plan(name){
   mount.className='rzp-mount'; mount.setAttribute('aria-hidden','true'); mount.setAttribute('data-plan',name);
   document.body.appendChild(mount);
   return plans[name]={ name:name, id:IDS[name], mount:mount, state:'idle', pendingBtn:null, timer:null };
+}
+/* GA: begin_checkout fires on our own button click (2026-12-05). It used to listen for clicks on Razorpay's
+   hidden link, which undercounted from 2026-11-14 when the page started loading two plans. */
+var PRICE={ monthly:499, quarterly:999 }, VARIANT={ monthly:'1 month', quarterly:'3 months' };
+function where(btn){ return btn.closest('.buy-bar') ? 'sticky_bar' : (btn.closest('.detail-foot-card') ? 'bottom' : 'top'); }
+function track(name,planName,btn,extra){
+  if(typeof window.gtag!=='function') return;
+  var d={ currency:'INR', value:PRICE[planName], items:[{ item_name:'Startup Operator Roles Tracker', item_variant:VARIANT[planName] }], link_position:btn?where(btn):'unknown' };
+  if(extra) for(var k in extra) d[k]=extra[k];
+  gtag('event',name,d);
 }
 function rzpLink(p){ return p.mount.querySelector('a.PaymentButton'); }
 /* hero plan cards share one status line under both cards; elsewhere the status sits next to the button */
@@ -30,7 +40,7 @@ function setOpen(on){ document.body.classList.toggle('rzp-open',on); document.di
    (re-adding it could run Razorpay twice) and clears the message if it turns up later. */
 function fail(p,isError){
   if(isError) p.state='failed'; clearTimeout(p.timer);
-  if(p.pendingBtn){ busy(p.pendingBtn,false); setStatus(p.pendingBtn,'Checkout couldn\'t load. A slow connection or an ad blocker can cause this. <a href="'+MAIL+'">Email Me</a> and I\'ll help you get access.'); p.pendingBtn=null; }
+  if(p.pendingBtn){ track('checkout_failed',p.name,p.pendingBtn,{ reason:isError?'load_error':'timeout' }); busy(p.pendingBtn,false); setStatus(p.pendingBtn,'Checkout couldn\'t load. A slow connection or an ad blocker can cause this. <a href="'+MAIL+'">Email Me</a> and I\'ll help you get access.'); p.pendingBtn=null; }
 }
 function ready(p){
   p.state='ready'; clearTimeout(p.timer);
@@ -59,6 +69,7 @@ btns.forEach(function(btn){
   var p=plan(planOf(btn));
   ['pointerenter','touchstart','focus'].forEach(function(ev){ btn.addEventListener(ev,function(){ load(p); },{passive:true}); });
   btn.addEventListener('click',function(){
+    track('begin_checkout',p.name,btn);
     if(p.state==='ready'){ open(p); return; }
     p.pendingBtn=btn; busy(btn,true); clearStatuses(); setStatus(btn,'Opening secure checkout…');
     if(p.state==='failed') p.state='idle';
