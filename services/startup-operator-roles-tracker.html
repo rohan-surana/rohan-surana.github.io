@@ -210,7 +210,6 @@ document.addEventListener('click', function(e){
 <li>No auto-debit</li>
 <li>Access in 2 mins</li>
 </ul>
-<p class="buy-trust"><a class="hero-preview" href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">See the free preview ↗</a></p>
 </div>
 
 <div class="detail-section" style="border-top:none;padding-top:0;">
@@ -274,7 +273,24 @@ document.addEventListener('click', function(e){
 <li>Columns: date posted, company, role, job link, apply link, experience, pay range and location. Taken straight from the post or job.</li>
 <li>Weekdays are the main push, weekends get less since fewer founders are posting then.</li>
 </ol>
-<figure class="sheet-sample">
+<section class="live-roles" id="liveRoles" data-src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=0&amp;single=true&amp;output=csv" hidden aria-label="Newest roles from the paid sheet">
+<div class="live-head">
+<div>
+<div class="live-tag"><i class="live-dot"></i>Live from the paid sheet</div>
+<div class="live-num"><span data-live="count">500+</span><small>roles added in the last 7 days</small></div>
+</div>
+<div class="live-upd">Newest roles, posted <span data-live="latest"></span></div>
+</div>
+<div class="live-scroll">
+<table class="live-table">
+<thead><tr><th class="live-date">Date posted</th><th class="live-co">Startup</th><th>Role</th><th>Job link</th><th>Apply link</th><th>Experience</th><th>Pay range</th><th>Location</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="swipe-note">Swipe to see all columns →</p>
+<div class="live-foot"><span>Startup names and links are in the paid sheet, with every other role.</span><a href="#heroBuy">Get 3 months for ₹999 →</a></div>
+</section>
+<figure class="sheet-sample" id="sheetSample">
 <p class="sample-label">Frozen sample from 5 Nov. The paid sheet adds 50+ new roles every day.</p>
 <div class="sheet-scroll"><img src="../sheet-preview.png" alt="Sample rows from the tracker: date posted, company, role, job link, apply link, experience, pay range and location" loading="lazy"/></div>
 <figcaption class="swipe-note">Swipe to see all columns →</figcaption>
@@ -391,7 +407,6 @@ document.addEventListener('click', function(e){
 <li>No auto-debit</li>
 <li>Access in 2 mins</li>
 </ul>
-<p class="detail-foot-note plan-note">Not sure yet? <a href="https://rohansurana.notion.site/3ad900b107b28025b057c5b90f7bfe63" target="_blank">See the free preview ↗</a></p>
 </div>
 <div class="detail-cross" id="calls">
 <p class="cross-eyebrow">45-min live call &middot; ₹699</p>
@@ -440,6 +455,7 @@ document.addEventListener('click', function(e){
 </div>
 <script src="../buy.js"></script>
 <script src="../buy-bar.js"></script>
+<script src="../live-roles.js"></script>
 <script>
 const hamburger=document.getElementById('hamburger');
 const mobileMenu=document.getElementById('mobileMenu');
