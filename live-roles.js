@@ -29,9 +29,16 @@ function parseCSV(t){
 }
 /* sheet dates arrive as 08-12-2026 or 08/12/2026 (day first) */
 function toDate(s){
-  var m=String(s||'').trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
-  return m ? new Date(+m[3],+m[2]-1,+m[1]) : null;
+  s=String(s||'').trim();
+  var m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+  /* a raw Sheets date serial (days since 30 Dec 1899) if the formatting is ever lost */
+  if(/^\d{5}$/.test(s)){ var d=new Date(1899,11,30); d.setDate(d.getDate()+(+s)); return d; }
+  return null;
 }
+/* Safety net: the paid sheet's links and contacts must never reach this public strip. If any shown
+   field looks like a URL, domain or email (e.g. a column shifted in the source sheet), hide the strip. */
+var LEAK=/(https?:\/\/|www\.|linkedin\.com|lnkd\.in|[\w.+-]+@[\w-]+\.[a-z]{2,}|\b[\w-]+\.(com|in|io|co|ai|org|net|app)\b)/i;
 function fmtDate(d){ return d.getDate()+' '+MONTHS[d.getMonth()]; }
 function cleanExp(s){ return String(s||'').replace(/\s*\bof( experience)?\s*$/i,'').replace(/\byears?\b/i,'yrs').trim(); }
 function cleanLoc(s){
@@ -66,6 +73,7 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     if(seen[k]||!(want[d.src]>0)||/intern|fresher|student/i.test(d.role+' '+d.exp)) return false;
     seen[k]=true; want[d.src]--; return true;
   });
+  if(data.some(function(d){ return LEAK.test([d.role,d.exp,d.pay,d.loc].join(' ')); })) throw 0;
   var count=parseInt(meta.count_7d,10), latest=toDate(meta.latest);
   if(!latest||!(count>0)||data.length<3) throw 0;
   var age=(Date.now()-latest.getTime())/864e5;
