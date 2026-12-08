@@ -963,3 +963,11 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .live-skel { animation: none; } }
 .live-roles.is-loading .live-dot { background: var(--ink3); animation: none; box-shadow: none; }
 .live-skel-pill { width: 5.5em; height: 1.25em; margin-top: 0.4rem; border-radius: 999px; }
+/* Bottom plan block: no outer card, cards full width like the hero (2026-12-08) */
+.detail-foot-card.foot-plain { background: none; border: none; border-radius: 0; padding: 0; }
+.detail-foot-card .foot-plans { max-width: 520px; }
+/* Testimonials are short excerpts now: no clamp, no Read more */
+.detail-section .proof-card p.proof-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.detail-section .proof-row { align-items: stretch; }
+.detail-section .proof-row .proof-card { min-height: 0; }
+.detail-section .proof-card span { margin-top: auto; }
