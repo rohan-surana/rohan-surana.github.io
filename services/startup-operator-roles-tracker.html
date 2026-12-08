@@ -273,28 +273,24 @@ document.addEventListener('click', function(e){
 <li>Columns: date posted, company, role, job link, apply link, experience, pay range and location. Taken straight from the post or job.</li>
 <li>Weekdays are the main push, weekends get less since fewer founders are posting then.</li>
 </ol>
-<section class="live-roles" id="liveRoles" data-src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=0&amp;single=true&amp;output=csv" hidden aria-label="Newest roles from the paid sheet">
+<section class="live-roles is-loading" id="liveRoles" data-src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=0&amp;single=true&amp;output=csv" aria-busy="true" aria-label="Newest roles from the paid sheet">
 <div class="live-head">
 <div>
 <div class="live-tag"><i class="live-dot"></i>Live from the paid sheet</div>
-<div class="live-num"><span data-live="count">500+</span><small>roles added in the last 7 days</small></div>
+<div class="live-num"><span data-live="count"><i class="live-skel" style="width:2.2em"></i></span><small>roles added in the last 7 days</small></div>
 </div>
-<div class="live-upd">Newest roles, posted <span data-live="latest"></span></div>
+<div class="live-upd">Newest roles, posted <span data-live="latest"><i class="live-skel" style="width:3em"></i></span></div>
 </div>
 <div class="live-scroll">
 <table class="live-table">
 <thead><tr><th class="live-date">Date posted</th><th class="live-co">Startup</th><th>Role</th><th>Job link</th><th>Apply link</th><th>Experience</th><th>Pay range</th><th>Location</th></tr></thead>
-<tbody></tbody>
+<tbody><tr class="live-skel-row"><td class="live-date"><i class="live-skel" style="width:3em"></i></td><td class="live-co"><i class="live-skel" style="width:6em"></i></td><td class="live-role"><i class="live-skel" style="width:70%"></i><br><i class="live-skel" style="width:40%;margin-top:0.4rem"></i><br><i class="live-skel live-skel-pill"></i></td><td><i class="live-skel" style="width:7em"></i></td><td><i class="live-skel" style="width:4em"></i></td><td><i class="live-skel" style="width:3.5em"></i></td><td><i class="live-skel" style="width:2em"></i></td><td><i class="live-skel" style="width:5em"></i></td></tr><tr class="live-skel-row"><td class="live-date"><i class="live-skel" style="width:3em"></i></td><td class="live-co"><i class="live-skel" style="width:6em"></i></td><td class="live-role"><i class="live-skel" style="width:55%"></i><br><i class="live-skel live-skel-pill"></i></td><td><i class="live-skel" style="width:7em"></i></td><td><i class="live-skel" style="width:4em"></i></td><td><i class="live-skel" style="width:3.5em"></i></td><td><i class="live-skel" style="width:2em"></i></td><td><i class="live-skel" style="width:5em"></i></td></tr><tr class="live-skel-row"><td class="live-date"><i class="live-skel" style="width:3em"></i></td><td class="live-co"><i class="live-skel" style="width:6em"></i></td><td class="live-role"><i class="live-skel" style="width:80%"></i><br><i class="live-skel" style="width:40%;margin-top:0.4rem"></i><br><i class="live-skel live-skel-pill"></i></td><td><i class="live-skel" style="width:7em"></i></td><td><i class="live-skel" style="width:4em"></i></td><td><i class="live-skel" style="width:3.5em"></i></td><td><i class="live-skel" style="width:2em"></i></td><td><i class="live-skel" style="width:5em"></i></td></tr><tr class="live-skel-row"><td class="live-date"><i class="live-skel" style="width:3em"></i></td><td class="live-co"><i class="live-skel" style="width:6em"></i></td><td class="live-role"><i class="live-skel" style="width:65%"></i><br><i class="live-skel live-skel-pill"></i></td><td><i class="live-skel" style="width:7em"></i></td><td><i class="live-skel" style="width:4em"></i></td><td><i class="live-skel" style="width:3.5em"></i></td><td><i class="live-skel" style="width:2em"></i></td><td><i class="live-skel" style="width:5em"></i></td></tr><tr class="live-skel-row"><td class="live-date"><i class="live-skel" style="width:3em"></i></td><td class="live-co"><i class="live-skel" style="width:6em"></i></td><td class="live-role"><i class="live-skel" style="width:75%"></i><br><i class="live-skel live-skel-pill"></i></td><td><i class="live-skel" style="width:7em"></i></td><td><i class="live-skel" style="width:4em"></i></td><td><i class="live-skel" style="width:3.5em"></i></td><td><i class="live-skel" style="width:2em"></i></td><td><i class="live-skel" style="width:5em"></i></td></tr></tbody>
 </table>
 </div>
 <p class="swipe-note">Swipe to see all columns →</p>
 <div class="live-foot"><span>Startup names and links are in the paid sheet, with every other role.</span><a href="#heroBuy">Get 3 months for ₹999 →</a></div>
 </section>
-<figure class="sheet-sample" id="sheetSample">
-<p class="sample-label">Frozen sample from 5 Nov. The paid sheet adds 50+ new roles every day.</p>
-<div class="sheet-scroll"><img src="../sheet-preview.png" alt="Sample rows from the tracker: date posted, company, role, job link, apply link, experience, pay range and location" loading="lazy"/></div>
-<figcaption class="swipe-note">Swipe to see all columns →</figcaption>
-</figure>
+<noscript><style>#liveRoles{display:none!important}</style></noscript>
 </div>
 
 <div class="detail-section">

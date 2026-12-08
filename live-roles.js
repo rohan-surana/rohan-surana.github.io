@@ -1,13 +1,17 @@
 /* Live strip of the newest tracker rows (2026-12-08).
    Reads a published CSV of the "Website Teaser (Public)" sheet, which holds only safe fields
-   (no company names, no links). If the CSV can't load, looks broken, or the newest role is more
-   than 3 days old, the strip stays hidden and the static sample image stays on the page. */
+   (no company names, no links). The strip shows placeholder rows while loading. If the CSV can't load
+   within 8 s, looks broken, or the newest role is more than 3 days old, the strip is hidden
+   (also hidden when JavaScript is off, via <noscript>). */
 (function(){
 var box=document.getElementById('liveRoles');
 if(!box) return;
 var src=box.getAttribute('data-src');
-var fallback=document.getElementById('sheetSample');
-if(!src||!window.fetch) return;
+/* The strip shows placeholder rows from first paint. On any failure it is hidden. */
+var done=false;
+function showFallback(){ if(done) return; done=true; box.hidden=true; }
+if(!src||!window.fetch){ showFallback(); return; }
+var TIMEOUT_MS=8000, timer=setTimeout(showFallback,TIMEOUT_MS);
 var MAX_AGE_DAYS=3, MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function parseCSV(t){
@@ -67,9 +71,10 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
   var age=(Date.now()-latest.getTime())/864e5;
   if(age>MAX_AGE_DAYS+1) throw 0;
 
+  if(done) return;
   box.querySelector('[data-live="count"]').textContent=count.toLocaleString('en-IN');
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
-  var tb=box.querySelector('tbody');
+  var tb=box.querySelector('tbody'); tb.innerHTML='';
   data.forEach(function(d,i){
     var tr=document.createElement('tr');
     tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
@@ -82,9 +87,9 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     tr.appendChild(el('td',null,d.loc||'–'));
     tb.appendChild(tr);
   });
-  box.hidden=false;
-  if(fallback) fallback.hidden=true;
+  done=true; clearTimeout(timer);
+  box.classList.remove('is-loading'); box.removeAttribute('aria-busy');
   if(typeof window.gtag==='function') gtag('event','live_roles_shown',{ count_7d:count });
 })
-.catch(function(){ /* keep the static sample */ });
+.catch(function(){ clearTimeout(timer); showFallback(); });
 })();
