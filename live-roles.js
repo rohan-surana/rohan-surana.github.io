@@ -63,6 +63,19 @@ var FAKE_LINK='linkedin.com/feed/...';
 var FREE_LINK=/^https:\/\/(www\.)?linkedin\.com\/[^\s"<>]+$|^https:\/\/lnkd\.in\/[^\s"<>]+$/;
 function pill(cls,text){ return el('span','live-src '+cls,text); }
 function fmtN(n){ return n.toLocaleString('en-IN'); }
+/* Unlock buttons scroll to the hero price cards (both plans side by side) and flash them once */
+function unlock(cls,d){
+  var a=el('a',cls,'🔒 Unlock'); a.href='#heroBuy';
+  a.addEventListener('click',function(e){
+    var cards=document.querySelector('.hero-plans .plan-grid')||document.getElementById('heroBuy');
+    if(!cards) return;
+    e.preventDefault();
+    cards.scrollIntoView({ behavior:'smooth', block:'center' });
+    cards.classList.remove('plans-flash'); void cards.offsetWidth; cards.classList.add('plans-flash');
+    if(typeof window.gtag==='function') gtag('event','unlock_click',{ role:d.role, brand:d.brand>=2?'yes':'no' });
+  });
+  return a;
+}
 
 fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
 .then(function(r){ if(!r.ok) throw 0; return r.text(); })
@@ -103,6 +116,8 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
   var wk=box.querySelector('[data-live="week"]');
   if(wk){ if(big===count30){ wk.textContent=fmtN(count)+' this week'; var wn=el('span','live-week-new',' · newest '+fmtDate(latest)); wk.appendChild(wn); wk.hidden=false; } else wk.hidden=true; }
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
+  /* sticky buy bar line ('2,000+ roles this month' until the sheet answers) */
+  if(count30>0) [].forEach.call(document.querySelectorAll('[data-bar-count]'),function(x){ x.textContent=fmtN(count30); });
   var tb=box.querySelector('tbody'); tb.innerHTML='';
   function group(text){
     var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); tb.appendChild(tr);
@@ -147,7 +162,9 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     if(d.brand>=2) role.appendChild(pill('live-src-brand','\u2605 Well-known brand'));
     /* phones show one pill per row: the brand tag wins over the source tag */
     role.appendChild(pill(d.brand>=2?'live-src-extra':'',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
-    var jl=el('td'); jl.appendChild(blur(FAKE_LINK)); tr.appendChild(jl);
+    /* every locked row gets an Unlock button: in the Job link cell, and under the role name on phones */
+    role.appendChild(unlock('live-unlock live-unlock-m',d));
+    var jl=el('td'); jl.appendChild(unlock('live-unlock',d)); tr.appendChild(jl);
     var al=el('td'); al.appendChild(blur(d.src==='LinkedIn job'?'':'lnkd.in/xxxx')); tr.appendChild(al);
     tr.appendChild(el('td',null,d.exp||'\u2013'));
     tr.appendChild(el('td',null,d.pay||'\u2013'));
