@@ -75,7 +75,7 @@ function goPlans(d,how){
 function lockLink(d){
   var a=el('a','live-lock','🔒 '); a.href='#heroBuy';
   a.setAttribute('aria-label','Unlock names and links');
-  a.appendChild(blur(d.src==='LinkedIn job'?'linkedin.com/jobs/view/…':'linkedin.com/feed/update/…'));
+  a.appendChild(blur('lnkd.in/xxxx'));   /* short: as wide as the old Unlock button */
   a.addEventListener('click',function(e){ if(goPlans(d,'lock')) e.preventDefault(); });
   return a;
 }
