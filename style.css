@@ -1022,3 +1022,19 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .buy-bar.two-plans .buy-btn { height: 46px; }
   body:has(.buy-bar.two-plans) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
+
+/* Free Monday email signup under the hero price cards (2026-12-09) */
+.weekly-form { max-width: 520px; margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; background: var(--bg2); border: 1px dashed var(--border); border-radius: 12px; }
+.weekly-title { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--ink2); line-height: 1.45; }
+.weekly-title strong { color: var(--ink); }
+.weekly-row { display: flex; gap: 0.5rem; }
+.weekly-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.weekly-row input { flex: 1; min-width: 0; height: 44px; padding: 0 0.85rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; }
+.weekly-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.weekly-btn { height: 44px; padding: 0 1rem; font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--ink); border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.weekly-btn:hover { background: var(--bg3); }
+.weekly-btn:disabled { opacity: 0.6; cursor: progress; }
+.weekly-note { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--ink3); }
+.weekly-form.is-done .weekly-row { display: none; }
+.weekly-form.is-done .weekly-note { font-size: 0.9rem; font-weight: 600; color: var(--ink2); margin: 0; }
+@media (max-width: 420px) { .weekly-btn { padding: 0 0.7rem; font-size: 0.85rem; } }
