@@ -981,7 +981,7 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .live-src-brand { color: #8A5A00; background: rgba(230,160,20,0.16); }
 .live-table tr.live-group td { padding: 0.45rem 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink3); background: var(--bg2); }
 .live-table tr.live-free td { background: rgba(47,168,79,0.05); }
-.live-table tr.live-free td.live-co { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.live-table tr.live-free td.live-co { color: var(--ink); font-weight: 700; max-width: 140px; line-height: 1.35; }
 .live-open { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .live-open:hover { text-decoration: underline; }
 .live-nudged .live-foot { background: var(--accent-light); }
