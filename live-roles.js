@@ -64,17 +64,32 @@ var FREE_LINK=/^https:\/\/(www\.)?linkedin\.com\/[^\s"<>]+$|^https:\/\/lnkd\.in\
 function pill(cls,text){ return el('span','live-src '+cls,text); }
 function fmtN(n){ return n.toLocaleString('en-IN'); }
 /* Unlock buttons scroll to the hero price cards (both plans side by side) and flash them once */
+function goPlans(d,how){
+  var cards=document.querySelector('.hero-plans .plan-grid')||document.getElementById('heroBuy');
+  if(!cards) return false;
+  cards.scrollIntoView({ behavior:'smooth', block:'center' });
+  cards.classList.remove('plans-flash'); void cards.offsetWidth; cards.classList.add('plans-flash');
+  if(typeof window.gtag==='function') gtag('event','unlock_click',{ role:d.role, brand:d.brand>=2?'yes':'no', via:how });
+  return true;
+}
 function unlock(cls,d){
   var a=el('a',cls,'🔒 Unlock'); a.href='#heroBuy';
-  a.addEventListener('click',function(e){
-    var cards=document.querySelector('.hero-plans .plan-grid')||document.getElementById('heroBuy');
-    if(!cards) return;
-    e.preventDefault();
-    cards.scrollIntoView({ behavior:'smooth', block:'center' });
-    cards.classList.remove('plans-flash'); void cards.offsetWidth; cards.classList.add('plans-flash');
-    if(typeof window.gtag==='function') gtag('event','unlock_click',{ role:d.role, brand:d.brand>=2?'yes':'no' });
-  });
+  a.addEventListener('click',function(e){ if(goPlans(d,'button')) e.preventDefault(); });
   return a;
+}
+/* Phones hide the pills and show one grey line under the role: "type · when" (the date column is hidden there) */
+var PHONE=window.matchMedia?window.matchMedia('(max-width: 600px)'):{ matches:false };
+function when(d){
+  if(!d) return null;
+  var t=new Date(); t.setHours(0,0,0,0);
+  var x=new Date(d.getTime()); x.setHours(0,0,0,0);
+  var n=Math.round((t-x)/864e5);
+  return n<=0?'today':n===1?'yesterday':fmtDate(d);
+}
+function metaM(type,date){
+  var m=el('span','live-meta-m',type), w=when(date);
+  if(w){ m.appendChild(document.createTextNode(' · ')); m.appendChild(w==='today'?el('strong',null,w):document.createTextNode(w)); }
+  return m;
 }
 
 fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
@@ -129,10 +144,11 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
       tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
       tr.appendChild(el('td','live-co',d.co));
       var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
-      role.appendChild(pill('live-src-free','Free pick')); role.appendChild(pill('live-src-extra',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
+      role.appendChild(pill('live-src-free','Free pick')); role.appendChild(pill('live-src-extra',d.src==='LinkedIn job'?'LinkedIn job':'Founder post'));
+      role.appendChild(metaM(d.src==='LinkedIn job'?'LinkedIn job':'Founder post',d.date)); tr.appendChild(role);
       var label=d.src==='LinkedIn job'?'View job ↗':'View post ↗';
-      function mk(cls){
-        var a=el('a',cls,label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
+      function mk(cls,text){
+        var a=el('a',cls,text||label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
         a.addEventListener('click',function(){
           [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
           var note=box.querySelector('[data-live="foot"]');
@@ -142,8 +158,8 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
         });
         return a;
       }
-      /* phones scroll the table sideways, so the link also sits under the role name there */
-      role.appendChild(mk('live-open live-open-m'));
+      /* phones: the role name itself is the link (the Job link column only peeks in at the right edge) */
+      role.insertBefore(mk('live-role-name live-role-link',d.role),role.firstChild);
       var jl=el('td'); var a=mk('live-open');
       jl.appendChild(a); tr.appendChild(jl);
       tr.appendChild(el('td',null,'\u2013'));
@@ -161,9 +177,11 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
     if(d.brand>=2) role.appendChild(pill('live-src-brand','\u2605 Well-known brand'));
     /* phones show one pill per row: the brand tag wins over the source tag */
-    role.appendChild(pill(d.brand>=2?'live-src-extra':'',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
-    /* every locked row gets an Unlock button: in the Job link cell, and under the role name on phones */
-    role.appendChild(unlock('live-unlock live-unlock-m',d));
+    role.appendChild(pill(d.brand>=2?'live-src-extra':'',d.src==='LinkedIn job'?'LinkedIn job':'Founder post'));
+    role.appendChild(metaM(d.brand>=2?'★ Well-known brand':(d.src==='LinkedIn job'?'LinkedIn job':'Founder post'),d.date)); tr.appendChild(role);
+    /* every locked row gets an Unlock button in the Job link cell; on phones the whole row taps through to the prices */
+    tr.className='live-locked';
+    tr.addEventListener('click',function(e){ if(PHONE.matches&&!e.target.closest('a')) goPlans(d,'row'); });
     var jl=el('td'); jl.appendChild(unlock('live-unlock',d)); tr.appendChild(jl);
     var al=el('td'); al.appendChild(blur(d.src==='LinkedIn job'?'':'lnkd.in/xxxx')); tr.appendChild(al);
     tr.appendChild(el('td',null,d.exp||'\u2013'));
