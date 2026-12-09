@@ -63,7 +63,7 @@ var FAKE_LINK='linkedin.com/feed/...';
 var FREE_LINK=/^https:\/\/(www\.)?linkedin\.com\/[^\s"<>]+$|^https:\/\/lnkd\.in\/[^\s"<>]+$/;
 function pill(cls,text){ return el('span','live-src '+cls,text); }
 function fmtN(n){ return n.toLocaleString('en-IN'); }
-/* Unlock buttons scroll to the hero price cards (both plans side by side) and flash them once */
+/* Locked rows (and their blurred lock link) scroll to the hero price cards and flash them once */
 function goPlans(d,how){
   var cards=document.querySelector('.hero-plans .plan-grid')||document.getElementById('heroBuy');
   if(!cards) return false;
@@ -72,13 +72,18 @@ function goPlans(d,how){
   if(typeof window.gtag==='function') gtag('event','unlock_click',{ role:d.role, brand:d.brand>=2?'yes':'no', via:how });
   return true;
 }
-function unlock(cls,d){
-  var a=el('a',cls,'🔒 Unlock'); a.href='#heroBuy';
-  a.addEventListener('click',function(e){ if(goPlans(d,'button')) e.preventDefault(); });
+function lockLink(d){
+  var a=el('a','live-lock','🔒 '); a.href='#heroBuy';
+  a.setAttribute('aria-label','Unlock names and links');
+  a.appendChild(blur(d.src==='LinkedIn job'?'linkedin.com/jobs/view/…':'linkedin.com/feed/update/…'));
+  a.addEventListener('click',function(e){ if(goPlans(d,'lock')) e.preventDefault(); });
   return a;
 }
+/* a click anywhere on a row works like its link, except on a link itself */
+function rowClick(tr,fn){ tr.addEventListener('click',function(e){ if(!e.target.closest('a')) fn(); }); }
 /* Phones hide the pills and show one grey line under the role: "type · when" (the date column is hidden there) */
 var PHONE=window.matchMedia?window.matchMedia('(max-width: 600px)'):{ matches:false };
+var TAP=PHONE.matches||(window.matchMedia&&window.matchMedia('(hover: none)').matches)?'tap':'click';
 function when(d){
   if(!d) return null;
   var t=new Date(); t.setHours(0,0,0,0);
@@ -139,7 +144,7 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); tb.appendChild(tr);
   }
   if(free.length){
-    group('Free picks \u00b7 a day older, yours to apply');
+    group('Free picks \u00b7 a day older \u00b7 '+TAP+' to open');
     free.forEach(function(d){
       var tr=el('tr','live-free');
       tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
@@ -161,14 +166,15 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
       }
       var jl=el('td'); var a=mk('live-open');
       jl.appendChild(a); tr.appendChild(jl);
+      rowClick(tr,function(){ a.click(); });
       tr.appendChild(el('td',null,'\u2013'));
       tr.appendChild(el('td',null,d.exp||'\u2013'));
       tr.appendChild(el('td',null,d.pay||'\u2013'));
       tr.appendChild(el('td',null,d.loc||'\u2013'));
       tb.appendChild(tr);
     });
-    group('Newest roles \u00b7 names and links in the paid sheet');
   }
+  group('Newest roles \u00b7 '+TAP+' to unlock names and links');
   data.forEach(function(d,i){
     var tr=document.createElement('tr');
     tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
@@ -178,10 +184,10 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     /* phones show one pill per row: the brand tag wins over the source tag */
     role.appendChild(pill(d.brand>=2?'live-src-extra':'',d.src==='LinkedIn job'?'LinkedIn job':'Founder post'));
     role.appendChild(metaM(d.brand>=2?'★ Well-known brand':(d.src==='LinkedIn job'?'LinkedIn job':'Founder post'),d.date)); tr.appendChild(role);
-    /* every locked row gets an Unlock button in the Job link cell; on phones the whole row taps through to the prices */
+    /* the whole locked row (phone and desktop) scrolls to the prices; the Job link cell shows a blurred lock link */
     tr.className='live-locked';
-    tr.addEventListener('click',function(e){ if(PHONE.matches&&!e.target.closest('a')) goPlans(d,'row'); });
-    var jl=el('td'); jl.appendChild(unlock('live-unlock',d)); tr.appendChild(jl);
+    rowClick(tr,function(){ goPlans(d,'row'); });
+    var jl=el('td'); jl.appendChild(lockLink(d)); tr.appendChild(jl);
     var al=el('td'); al.appendChild(blur(d.src==='LinkedIn job'?'':'lnkd.in/xxxx')); tr.appendChild(al);
     tr.appendChild(el('td',null,d.exp||'\u2013'));
     tr.appendChild(el('td',null,d.pay||'\u2013'));
