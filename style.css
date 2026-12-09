@@ -988,3 +988,19 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @media (max-width: 600px) { .live-table tr.live-group td { position: sticky; left: 0; } .live-table tr.live-free td.live-co { max-width: none; overflow: visible; white-space: normal; min-width: 96px; } }
 .live-open-m { display: none; }
 @media (max-width: 600px) { .live-open-m { display: block; margin-top: 0.45rem; } }
+/* Phones: shorter live strip so the price cards come sooner (2026-12-09) */
+.live-week-new { display: none; }
+@media (max-width: 600px) {
+  .live-roles .live-upd { display: none; }
+  .live-week-new { display: inline; font-weight: 500; color: var(--ink3); }
+  .live-head { padding-top: 0.9rem; padding-bottom: 0.75rem; }
+  .live-num { font-size: 1.85rem; margin-top: 0.35rem; }
+  .live-num small { font-size: 0.85rem; margin-left: 0.3rem; }
+  .live-week { font-size: 0.8rem; margin-top: 0.25rem; }
+  .live-role .live-src-extra { display: none; }
+  .live-table td { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .live-src { margin-top: 0.25rem; }
+  .live-open-m { margin-top: 0.3rem; }
+  .live-roles .swipe-note { padding-top: 0.35rem; font-size: 0.75rem; }
+  .live-foot { padding-top: 0.7rem; padding-bottom: 0.7rem; font-size: 0.8rem; }
+}

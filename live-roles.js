@@ -99,9 +99,9 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
   if(done) return;
   var big=count30>count?count30:count;
   box.querySelector('[data-live="count"]').textContent=fmtN(big);
-  box.querySelector('[data-live="label"]').textContent=big===count30?'roles added in the last 30 days':'roles added in the last 7 days';
+  box.querySelector('[data-live="label"]').textContent=big===count30?'roles in the last 30 days':'roles in the last 7 days';
   var wk=box.querySelector('[data-live="week"]');
-  if(wk){ if(big===count30){ wk.textContent=fmtN(count)+' this week'; wk.hidden=false; } else wk.hidden=true; }
+  if(wk){ if(big===count30){ wk.textContent=fmtN(count)+' this week'; var wn=el('span','live-week-new',' · newest '+fmtDate(latest)); wk.appendChild(wn); wk.hidden=false; } else wk.hidden=true; }
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
   var tb=box.querySelector('tbody'); tb.innerHTML='';
   function group(text){
@@ -114,7 +114,7 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
       tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
       tr.appendChild(el('td','live-co',d.co));
       var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
-      role.appendChild(pill('live-src-free','Free pick')); role.appendChild(pill('',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
+      role.appendChild(pill('live-src-free','Free pick')); role.appendChild(pill('live-src-extra',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
       var label=d.src==='LinkedIn job'?'View job ↗':'View post ↗';
       function mk(cls){
         var a=el('a',cls,label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
@@ -145,7 +145,8 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
     var co=el('td','live-co'); co.appendChild(blur(FAKE_CO[i%FAKE_CO.length])); tr.appendChild(co);
     var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
     if(d.brand>=2) role.appendChild(pill('live-src-brand','\u2605 Well-known brand'));
-    role.appendChild(pill('',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
+    /* phones show one pill per row: the brand tag wins over the source tag */
+    role.appendChild(pill(d.brand>=2?'live-src-extra':'',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
     var jl=el('td'); jl.appendChild(blur(FAKE_LINK)); tr.appendChild(jl);
     var al=el('td'); al.appendChild(blur(d.src==='LinkedIn job'?'':'lnkd.in/xxxx')); tr.appendChild(al);
     tr.appendChild(el('td',null,d.exp||'\u2013'));
