@@ -87,8 +87,9 @@ function when(d){
   return n<=0?'today':n===1?'yesterday':fmtDate(d);
 }
 function metaM(type,date){
-  var m=el('span','live-meta-m',type), w=when(date);
-  if(w){ m.appendChild(document.createTextNode(' · ')); m.appendChild(w==='today'?el('strong',null,w):document.createTextNode(w)); }
+  var m=el('span','live-meta-m'), w=when(date);
+  m.appendChild(pill(type.charAt(0)==='★'?'live-src-brand':'',type));
+  if(w) m.appendChild(w==='today'?el('strong','live-when',w):el('span','live-when',w));
   return m;
 }
 
