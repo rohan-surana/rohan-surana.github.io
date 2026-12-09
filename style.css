@@ -1024,7 +1024,7 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 
 /* Free Monday email signup under the hero price cards (2026-12-09) */
-.weekly-form { max-width: 520px; margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; background: var(--bg2); border: 1px dashed var(--border); border-radius: 12px; }
+.weekly-form { scroll-margin-top: 90px; max-width: 520px; margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; background: var(--bg2); border: 1px dashed var(--border); border-radius: 12px; }
 .weekly-title { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--ink2); line-height: 1.45; }
 .weekly-title strong { color: var(--ink); }
 .weekly-row { display: flex; gap: 0.5rem; }
