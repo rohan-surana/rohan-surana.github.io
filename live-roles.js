@@ -89,7 +89,7 @@ function when(d){
 function metaM(type,date){
   var m=el('span','live-meta-m'), w=when(date);
   m.appendChild(pill(type.charAt(0)==='★'?'live-src-brand':'',type));
-  if(w) m.appendChild(w==='today'?el('strong','live-when',w):el('span','live-when',w));
+  if(w) m.appendChild(el(w==='today'||w==='yesterday'?'strong':'span','live-when',w));
   return m;
 }
 
@@ -159,8 +159,6 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
         });
         return a;
       }
-      /* phones: the role name itself is the link (the Job link column only peeks in at the right edge) */
-      role.insertBefore(mk('live-role-name live-role-link',d.role),role.firstChild);
       var jl=el('td'); var a=mk('live-open');
       jl.appendChild(a); tr.appendChild(jl);
       tr.appendChild(el('td',null,'\u2013'));
