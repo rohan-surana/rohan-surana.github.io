@@ -1,8 +1,10 @@
-/* Live strip of the newest tracker rows (2026-12-08).
-   Reads a published CSV of the "Website Teaser (Public)" sheet, which holds only safe fields
-   (no company names, no links). The strip shows placeholder rows while loading. If the CSV can't load
-   within 8 s, looks broken, or the newest role is more than 3 days old, the strip is hidden
-   (also hidden when JavaScript is off, via <noscript>). */
+/* Live strip of the newest tracker rows (2026-12-08; free picks + brand tags 2026-12-09).
+   Reads a published CSV of the "Website Teaser (Public)" sheet. The main rows hold only safe fields
+   (no company names, no links) and are shown blurred. The "free_source" block holds 2 deliberate
+   free picks from the batch before the newest one, with startup name and LinkedIn link.
+   The strip shows placeholder rows while loading. If the CSV can't load within 8 s, looks broken,
+   or the newest role is more than 3 days old, the strip is hidden (also hidden when JavaScript is off,
+   via <noscript>). If only the free picks look wrong, they are dropped and the rest still shows. */
 (function(){
 var box=document.getElementById('liveRoles');
 if(!box) return;
@@ -47,7 +49,9 @@ function cleanLoc(s){
   var seen={}; parts=parts.filter(function(x){ var k=x.toLowerCase(); if(seen[k]) return false; return seen[k]=true; });
   return parts.map(function(p){
     var mode=(p.match(/\((On-site|Hybrid|Remote)\)/i)||[])[1];
-    var city=p.replace(/\s*\(.*?\)\s*/g,'').split(',')[0].trim();
+    var bare=p.replace(/\s*\(.*?\)\s*/g,'');
+    /* 'Bengaluru, Karnataka, India' -> 'Bengaluru'; a list of cities ('Ahmedabad, Delhi NCR') stays whole */
+    var city=/,\s*India\s*$/i.test(bare)?bare.split(',')[0].trim():bare.trim();
     return mode ? city+' ('+mode+')' : city;
   }).join(', ');
 }
@@ -56,48 +60,103 @@ function blur(text){ var s=el('span','live-blur',text); s.setAttribute('aria-hid
 
 var FAKE_CO=['Startupname Labs','Company Pvt Ltd','Brandname','Somestartup','Venture Co'];
 var FAKE_LINK='linkedin.com/feed/...';
+var FREE_LINK=/^https:\/\/(www\.)?linkedin\.com\/[^\s"<>]+$|^https:\/\/lnkd\.in\/[^\s"<>]+$/;
+function pill(cls,text){ return el('span','live-src '+cls,text); }
+function fmtN(n){ return n.toLocaleString('en-IN'); }
 
 fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
 .then(function(r){ if(!r.ok) throw 0; return r.text(); })
 .then(function(text){
-  var rows=parseCSV(text), meta={}, data=[], inRows=false;
+  var rows=parseCSV(text), meta={}, data=[], free=[], mode='meta';
   rows.forEach(function(r){
-    if(r[0]==='source'){ inRows=true; return; }
-    if(!inRows){ if(r[0]) meta[r[0]]=r[1]; return; }
-    if(r[0]&&r[2]) data.push({ src:r[0], date:toDate(r[1]), role:r[2], exp:cleanExp(r[3]), pay:String(r[4]||'').trim(), loc:cleanLoc(r[5]) });
+    if(r[0]==='source'){ mode='rows'; return; }
+    if(r[0]==='free_source'){ mode='free'; return; }
+    if(mode==='meta'){ if(r[0]) meta[r[0]]=r[1]; return; }
+    if(!(r[0]&&r[2])) return;
+    var d={ src:r[0], date:toDate(r[1]), role:r[2], exp:cleanExp(r[3]), pay:String(r[4]||'').trim(), loc:cleanLoc(r[5]), brand:parseInt(r[6],10)||0 };
+    if(mode==='rows') data.push(d);
+    else { d.co=String(r[7]||'').trim(); d.link=String(r[8]||'').trim(); free.push(d); }
   });
   /* up to 3 founder posts + 2 LinkedIn jobs, skipping repeated titles and intern/fresher roles (the page says it isn't for freshers) */
-  var seen={}, want={ 'Founder post':3, 'LinkedIn job':2 };
+  /* free picks: real name + a LinkedIn link only; anything odd drops the free rows, not the strip */
+  free=free.filter(function(d){
+    return d.co && d.co.length<=60 && FREE_LINK.test(d.link) && !LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '))
+      && !/intern|fresher|student/i.test(d.role+' '+d.exp);
+  }).slice(0,2);
+  /* with free picks on top, 3 blurred rows (2 founder posts + 1 LinkedIn job) keep the price cards close */
+  var seen={}, want=free.length?{ 'Founder post':2, 'LinkedIn job':1 }:{ 'Founder post':3, 'LinkedIn job':2 };
   data=data.filter(function(d){
     var k=d.role.toLowerCase().replace(/\s+/g,' ').trim();
     if(seen[k]||!(want[d.src]>0)||/intern|fresher|student/i.test(d.role+' '+d.exp)) return false;
     seen[k]=true; want[d.src]--; return true;
   });
   if(data.some(function(d){ return LEAK.test([d.role,d.exp,d.pay,d.loc].join(' ')); })) throw 0;
-  var count=parseInt(meta.count_7d,10), latest=toDate(meta.latest);
+  var count=parseInt(meta.count_7d,10), count30=parseInt(meta.count_30d,10), latest=toDate(meta.latest);
   if(!latest||!(count>0)||data.length<3) throw 0;
   var age=(Date.now()-latest.getTime())/864e5;
   if(age>MAX_AGE_DAYS+1) throw 0;
 
   if(done) return;
-  box.querySelector('[data-live="count"]').textContent=count.toLocaleString('en-IN');
+  var big=count30>count?count30:count;
+  box.querySelector('[data-live="count"]').textContent=fmtN(big);
+  box.querySelector('[data-live="label"]').textContent=big===count30?'roles added in the last 30 days':'roles added in the last 7 days';
+  var wk=box.querySelector('[data-live="week"]');
+  if(wk){ if(big===count30){ wk.textContent=fmtN(count)+' this week'; wk.hidden=false; } else wk.hidden=true; }
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
   var tb=box.querySelector('tbody'); tb.innerHTML='';
+  function group(text){
+    var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); tb.appendChild(tr);
+  }
+  if(free.length){
+    group('Free picks \u00b7 a day older, yours to apply');
+    free.forEach(function(d){
+      var tr=el('tr','live-free');
+      tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
+      tr.appendChild(el('td','live-co',d.co));
+      var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
+      role.appendChild(pill('live-src-free','Free pick')); role.appendChild(pill('',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
+      var label=d.src==='LinkedIn job'?'View job ↗':'View post ↗';
+      function mk(cls){
+        var a=el('a',cls,label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
+        a.addEventListener('click',function(){
+          [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
+          var note=box.querySelector('[data-live="foot"]');
+          if(note) note.textContent='That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
+          box.classList.add('live-nudged');
+          if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role });
+        });
+        return a;
+      }
+      /* phones scroll the table sideways, so the link also sits under the role name there */
+      role.appendChild(mk('live-open live-open-m'));
+      var jl=el('td'); var a=mk('live-open');
+      jl.appendChild(a); tr.appendChild(jl);
+      tr.appendChild(el('td',null,'\u2013'));
+      tr.appendChild(el('td',null,d.exp||'\u2013'));
+      tr.appendChild(el('td',null,d.pay||'\u2013'));
+      tr.appendChild(el('td',null,d.loc||'\u2013'));
+      tb.appendChild(tr);
+    });
+    group('Newest roles \u00b7 names and links in the paid sheet');
+  }
   data.forEach(function(d,i){
     var tr=document.createElement('tr');
     tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
     var co=el('td','live-co'); co.appendChild(blur(FAKE_CO[i%FAKE_CO.length])); tr.appendChild(co);
-    var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role)); role.appendChild(el('span','live-src',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
+    var role=el('td','live-role'); role.appendChild(el('span','live-role-name',d.role));
+    if(d.brand>=2) role.appendChild(pill('live-src-brand','\u2605 Well-known brand'));
+    role.appendChild(pill('',d.src==='LinkedIn job'?'LinkedIn job':'Founder post')); tr.appendChild(role);
     var jl=el('td'); jl.appendChild(blur(FAKE_LINK)); tr.appendChild(jl);
     var al=el('td'); al.appendChild(blur(d.src==='LinkedIn job'?'':'lnkd.in/xxxx')); tr.appendChild(al);
-    tr.appendChild(el('td',null,d.exp||'–'));
-    tr.appendChild(el('td',null,d.pay||'–'));
-    tr.appendChild(el('td',null,d.loc||'–'));
+    tr.appendChild(el('td',null,d.exp||'\u2013'));
+    tr.appendChild(el('td',null,d.pay||'\u2013'));
+    tr.appendChild(el('td',null,d.loc||'\u2013'));
     tb.appendChild(tr);
   });
+  if(free.length){ var ft=box.querySelector('[data-live="foot"]'); if(ft) ft.textContent='Free picks are a day behind. The newest roles, with names and links, are in the paid sheet.'; }
   done=true; clearTimeout(timer);
   box.classList.remove('is-loading'); box.removeAttribute('aria-busy');
-  if(typeof window.gtag==='function') gtag('event','live_roles_shown',{ count_7d:count });
+  if(typeof window.gtag==='function') gtag('event','live_roles_shown',{ count_7d:count, count_30d:count30||0, free_picks:free.length });
 })
 .catch(function(){ clearTimeout(timer); showFallback(); });
 })();

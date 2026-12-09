@@ -971,3 +971,20 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .detail-section .proof-row { align-items: stretch; }
 .detail-section .proof-row .proof-card { min-height: 0; }
 .detail-section .proof-card span { margin-top: auto; }
+
+/* Live strip moved above the price cards; free picks + brand tags (2026-12-09) */
+.tracker-page > .live-roles { margin: 1.25rem 0 1.5rem; }
+.live-week { font-size: 0.85rem; font-weight: 600; color: var(--ink2); margin-top: 0.35rem; }
+.live-week[hidden] { display: none; }
+.live-role .live-src + .live-src { margin-left: 0.3rem; }
+.live-src-free { color: #1E7B3A; background: rgba(47,168,79,0.13); }
+.live-src-brand { color: #8A5A00; background: rgba(230,160,20,0.16); }
+.live-table tr.live-group td { padding: 0.45rem 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink3); background: var(--bg2); }
+.live-table tr.live-free td { background: rgba(47,168,79,0.05); }
+.live-table tr.live-free td.live-co { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.live-open { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.live-open:hover { text-decoration: underline; }
+.live-nudged .live-foot { background: var(--accent-light); }
+@media (max-width: 600px) { .live-table tr.live-group td { position: sticky; left: 0; } .live-table tr.live-free td.live-co { max-width: none; overflow: visible; white-space: normal; min-width: 96px; } }
+.live-open-m { display: none; }
+@media (max-width: 600px) { .live-open-m { display: block; margin-top: 0.45rem; } }
