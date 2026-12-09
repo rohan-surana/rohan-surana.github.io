@@ -1037,4 +1037,4 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .weekly-note { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--ink3); }
 .weekly-form.is-done .weekly-row { display: none; }
 .weekly-form.is-done .weekly-note { font-size: 0.9rem; font-weight: 600; color: var(--ink2); margin: 0; }
-@media (max-width: 420px) { .weekly-btn { padding: 0 0.7rem; font-size: 0.85rem; } }
+@media (max-width: 360px) { .weekly-row { flex-direction: column; } .weekly-btn { width: 100%; } }

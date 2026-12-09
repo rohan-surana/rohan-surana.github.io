@@ -24,7 +24,7 @@
         ga('email_signup',{ form:'weekly_5_roles' });
       })
       .catch(function(){
-        btn.disabled=false; btn.textContent='Send me Mondays';
+        btn.disabled=false; btn.textContent='Send me 5 roles';
         note.textContent='That didn’t go through. Try again in a minute.';
         ga('email_signup_failed',{ form:'weekly_5_roles' });
       });
