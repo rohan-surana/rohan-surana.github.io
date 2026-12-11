@@ -1,0 +1,29 @@
+# Nightly refresh of the SEO role pages (/jobs, /guides): live counts + newest blurred rows.
+# Reads the published "SEO" tab of the Website Teaser (Public) sheet (config.live_csv). No company names or links.
+name: SEO pages nightly
+on:
+  schedule:
+    - cron: '0 16 * * *'   # 21:30 IST, after the 9 PM tracker update
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python _seo/build.py --fetch
+        env:
+          TZ: Asia/Kolkata
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "seo-pages-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add jobs guides reports sitemap.xml _seo/live.csv
+            git commit -m "SEO pages: nightly refresh"
+            git push
+          fi

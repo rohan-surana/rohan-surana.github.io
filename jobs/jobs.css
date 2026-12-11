@@ -1,0 +1,81 @@
+/* SEO role pages + guides (2026-12-11). Builds on style.css: live-table, live-roles, weekly-form, faq, buy-bar. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.crumbs { font-size: 0.8125rem; color: var(--ink3); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.crumbs a { color: var(--ink3); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs [aria-current] { color: var(--ink2); font-weight: 600; }
+.jobs-page > .live-roles { margin: 0 0 1.25rem; }
+.jobs-live-table { min-width: 720px; }
+.jobs-cta { margin: 1.25rem 0 0.5rem; gap: 0.75rem; }
+.jobs-cta .btn-main { text-decoration: none; }
+.detail-sub strong { color: var(--ink); }
+.detail-section a { color: var(--accent); }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+.stat-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; }
+.stat-h { font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3) !important; margin-bottom: 0.6rem; }
+.stat-big { font-family: var(--serif); font-size: 2rem !important; line-height: 1.1 !important; color: var(--ink) !important; font-weight: 500; }
+.stat-note { font-size: 0.8125rem !important; color: var(--ink3) !important; line-height: 1.5 !important; margin-top: 0.5rem; }
+.stat-cos { margin-top: 1rem; }
+.detail-section .bar-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.detail-section .bar-list li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; align-items: center; gap: 0.6rem; padding: 0; font-size: 0.85rem; line-height: 1.3; }
+.detail-section .bar-list li::before { display: none; }
+.bar-track { height: 8px; background: var(--bg3); border-radius: 999px; overflow: hidden; }
+.bar-track i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-val { text-align: right; font-weight: 700; color: var(--ink); }
+.arch-filter { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 0.75rem; }
+.arch-filter input, .arch-filter select { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem; min-height: 44px; }
+.arch-filter input { flex: 1 1 220px; }
+.arch-count { font-size: 0.8125rem; color: var(--ink3); }
+.arch-wrap { border: 1.5px solid var(--border); border-radius: 12px; max-height: 640px; overflow: auto; background: var(--card-bg); }
+.arch-table { min-width: 820px; }
+.arch-table thead th { position: sticky; top: 0; z-index: 1; }
+.arch-co { color: var(--ink) !important; font-weight: 700; max-width: 160px; }
+.guide-table { min-width: 520px; }
+.guide-page .live-scroll { border: 1.5px solid var(--border); border-radius: 12px; background: var(--card-bg); }
+.detail-section .role-links { gap: 0.6rem; }
+.detail-section .role-links span { color: var(--ink3); font-size: 0.85rem; }
+.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+.role-card { display: block; text-decoration: none; background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; transition: border-color 0.15s; }
+.role-card:hover { border-color: var(--accent); }
+.role-card-h { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+.role-card-n { font-size: 1.6rem; font-weight: 800; color: var(--accent); margin-top: 0.4rem; }
+.role-card-n span { font-size: 0.85rem; font-weight: 500; color: var(--ink2); }
+.role-card-meta { font-size: 0.8125rem; color: var(--ink3); margin-top: 0.3rem; line-height: 1.45; }
+.jobs-footer { flex-wrap: wrap; }
+.jobs-footer-cols { width: 100%; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; padding-bottom: 1.25rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.jobs-footer-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.jobs-footer-cols a { font-size: 0.8125rem; color: var(--ink2); text-decoration: none; }
+.jobs-footer-cols a:hover { color: var(--accent); }
+.jobs-footer-h { font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; }
+.buy-bar-note { font-size: 0.8125rem; color: var(--ink2); }
+@media (max-width: 860px) { .role-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .stat-grid, .role-grid { grid-template-columns: 1fr; }
+  .detail-section .bar-list li { grid-template-columns: 7.5rem 1fr 2.4rem; }
+  .arch-table .live-date { display: table-cell; }
+  .arch-wrap { max-height: 560px; }
+  .jobs-live-table { min-width: 640px; }
+  .buy-bar-note { display: none; }
+}
+/* cold-visitor pass (2026-12-11) */
+.jobs-page .detail-sub { margin-bottom: 0.75rem; }
+.jobs-about { font-size: 0.9375rem; color: var(--ink2); line-height: 1.7; margin: 0 0 1.5rem; padding-left: 0.85rem; border-left: 3px solid var(--accent); }
+.jobs-about a { color: var(--accent); font-weight: 600; }
+.jobs-proof { font-size: 0.9375rem; color: var(--ink); font-weight: 600; line-height: 1.55; margin: 0.9rem 0 0; }
+.jobs-proof .proof-stars { color: #E6A014; letter-spacing: 0.05em; margin-right: 0.3rem; }
+.jobs-proof-who { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--ink3); margin-top: 0.15rem; }
+/* growth pass (2026-12-11): tap box, archive signup, cards, brand tag */
+.lock-row { cursor: pointer; }
+.lock-row:hover td, .lock-row:focus td { background: var(--accent-light); }
+.lock-row:focus { outline: none; }
+.lock-pop td { background: var(--bg2); padding: 0.85rem 0.9rem !important; }
+.lock-pop-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; position: sticky; left: 0; max-width: calc(100vw - 3rem); }
+.lock-pop-in p { margin: 0; font-size: 0.875rem; color: var(--ink); font-weight: 600; }
+.lock-pop-in .btn-main { min-height: 40px; padding: 0 1.1rem; font-size: 0.875rem; text-decoration: none; }
+.lock-pop-in button { font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0.4rem 0; cursor: pointer; text-decoration: underline; }
+.live-src-brand { color: #8A5A00; background: rgba(230,160,20,0.16); margin-left: 0.3rem; }
+.arch-signup .weekly-form { margin: 0 0 0.9rem; max-width: none; border-color: var(--accent); }
+.jobs-cross { margin-top: 1.25rem; }
+.weekly-after { font-weight: 700; color: var(--accent); }
+.bar-list-wide { max-width: 640px; }
+.detail-section .bar-list-wide li { grid-template-columns: 4.5rem 1fr 3.2rem; }

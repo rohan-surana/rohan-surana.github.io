@@ -1,32 +1,42 @@
-/* Free Monday email signup on the tracker page (2026-12-09).
+/* Free Monday email signup (2026-12-09; several boxes per page + role tag 2026-12-11).
    Posts straight to the Kit form "Tracker page - weekly 5 roles" (id 10306346, single opt-in).
-   GA: email_signup on success, email_signup_failed on error. */
+   Any <form class="weekly-form"> works. Optional data-role="founders-office" is sent as Kit custom field "role"
+   (ignored by Kit until that field exists). Optional data-after-url adds a "read last Monday's email" link on success.
+   GA: email_signup on success, email_signup_failed on error (form, role, page_path). */
 (function(){
-  var form=document.getElementById('weeklyForm'); if(!form) return;
-  var input=form.querySelector('input[type=email]'), btn=form.querySelector('button'), note=form.querySelector('[data-weekly-note]');
+  var forms=document.querySelectorAll('form.weekly-form'); if(!forms.length) return;
   var KEY='weeklySignedUp';
-  function done(msg){ form.classList.add('is-done'); note.textContent=msg; }
-  try{ if(localStorage.getItem(KEY)) done("You're on the Monday list. Next email: Monday, 8 AM."); }catch(e){}
   function ga(name,extra){ if(typeof window.gtag==='function') gtag('event',name,extra||{}); }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=(input.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ note.textContent='That email looks off. Check it and try again.'; input.focus(); return; }
-    btn.disabled=true; btn.textContent='Adding…';
-    fetch('https://app.kit.com/forms/10306346/subscriptions',{
-      method:'POST', headers:{'Accept':'application/json'},
-      body:new URLSearchParams({ email_address:v })
-    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok:r.ok, j:j }; }); })
-      .then(function(res){
-        if(!res.ok || (res.j && res.j.status && res.j.status!=='success')) throw new Error('kit');
-        try{ localStorage.setItem(KEY,'1'); }catch(e){}
-        done('Done. Your first 5 roles land Monday at 8 AM. Check Promotions if you don’t see it.');
-        ga('email_signup',{ form:'weekly_5_roles' });
-      })
-      .catch(function(){
-        btn.disabled=false; btn.textContent='Send me 5 roles';
-        note.textContent='That didn’t go through. Try again in a minute.';
-        ga('email_signup_failed',{ form:'weekly_5_roles' });
-      });
+  function done(form,msg){
+    form.classList.add('is-done');
+    var note=form.querySelector('[data-weekly-note]'); note.textContent=msg;
+    var url=form.getAttribute('data-after-url');
+    if(url){ var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.className='weekly-after'; a.textContent='Can’t wait? Read last Monday’s 5 roles →'; note.appendChild(document.createElement('br')); note.appendChild(a); }
+  }
+  var already=false; try{ already=!!localStorage.getItem(KEY); }catch(e){}
+  [].forEach.call(forms,function(form){
+    var input=form.querySelector('input[type=email]'), btn=form.querySelector('button'), note=form.querySelector('[data-weekly-note]');
+    var role=form.getAttribute('data-role')||'', label=btn.textContent;
+    if(already){ done(form,"You're on the Monday list. Next email: Monday, 8 AM."); return; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=(input.value||'').trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ note.textContent='That email looks off. Check it and try again.'; input.focus(); return; }
+      btn.disabled=true; btn.textContent='Adding…';
+      var body=new URLSearchParams({ email_address:v }); if(role) body.append('fields[role]',role);
+      fetch('https://app.kit.com/forms/10306346/subscriptions',{ method:'POST', headers:{'Accept':'application/json'}, body:body })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok:r.ok, j:j }; }); })
+        .then(function(res){
+          if(!res.ok || (res.j && res.j.status && res.j.status!=='success')) throw new Error('kit');
+          try{ localStorage.setItem(KEY,'1'); }catch(e){}
+          [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Your first 5 roles land Monday at 8 AM. Check Promotions if you don’t see it.' : "You're on the Monday list. Next email: Monday, 8 AM."); });
+          ga('email_signup',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, page_path:location.pathname });
+        })
+        .catch(function(){
+          btn.disabled=false; btn.textContent=label;
+          note.textContent='That didn’t go through. Try again in a minute.';
+          ga('email_signup_failed',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, page_path:location.pathname });
+        });
+    });
   });
 })();

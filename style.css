@@ -132,10 +132,14 @@ nav {
 
 
 /* narrow desktop windows (861-1023px): slightly smaller top bar so name, links and buttons don't touch */
-@media (min-width: 861px) and (max-width: 1023px) {
+@media (min-width: 861px) and (max-width: 1199px) {
   .nav-name { font-size: 1.15rem; }
   .nav-links { gap: 1.1rem; }
   .nav-links a { font-size: 0.8rem; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 0.75rem; }
 }
 
 /* HERO */

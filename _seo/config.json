@@ -1,0 +1,20 @@
+{
+  "cutoff": "2026-11-05",
+  "archive_rows_per_page": 150,
+  "live_csv": "",
+  "last_email_url": "",
+  "report_from": "2026-08",
+  "exclude": "intern|internship|student|undergrad|college|batch|new grad|fresh graduate program",
+  "families": [
+    {"slug": "chief-of-staff", "pattern": "chief of staff|\\bcos\\b"},
+    {"slug": "founders-office", "pattern": "founder'?s'?\\s*office|founders?\\s*office|founder'?s'? associate|founders? associate|ceo'?s office|office of the (ceo|founder)|\\bfo\\b|entrepreneur.in.residence|\\beir\\b"},
+    {"slug": "category-manager", "pattern": "\\bcategory\\b"},
+    {"slug": "program-manager", "pattern": "program(me)? manag|program lead|\\bprogram (associate|specialist|owner)"},
+    {"slug": "strategy-bizops", "pattern": "\\bstrateg|bizops|biz ops|business operations|business ops"},
+    {"slug": "growth-marketing", "pattern": "\\bgrowth\\b|\\bmarketing\\b|\\bgtm\\b|go.to.market"}
+  ],
+  "sub": {
+    "founders-office": {"eir": "entrepreneur.in.residence|\\beir\\b"},
+    "growth-marketing": {"gtm": "\\bgtm\\b|go.to.market"}
+  }
+}
