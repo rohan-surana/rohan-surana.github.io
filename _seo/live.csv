@@ -1,49 +1,49 @@
-family,kind,date,role,experience,pay,location,source,brand
-founders-office,count7,92
-founders-office,count30,448
-founders-office,row,11-12-2026,Founder's Office Associate,2.00 + years,,"Bengaluru, Karnataka, India",LinkedIn job,0
-founders-office,row,11-12-2026,Associate – Founder's Office,,,Pune (Hybrid),Founder post,0
-founders-office,row,11-12-2026,Founders’ Office,,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
-founders-office,row,11-12-2026,Founder Office for Robotics Construction Company,,,"Chennai, Tamil Nadu, India (On-site)",LinkedIn job,0
-founders-office,row,11-12-2026,Entrepreneur in Residence,,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
-founders-office,row,11-12-2026,Founder office,,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
-chief-of-staff,count7,27
-chief-of-staff,count30,106
-chief-of-staff,row,11-12-2026,Chief of Staff – Finance (Finance Operations & AI Automation),3 to 8 years,,"South Delhi, Delhi, India (On-site)",LinkedIn job,0
-chief-of-staff,row,11-12-2026,Chief of Staff,3-5 years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
-chief-of-staff,row,10-12-2026,Chief of Staff (Deep-Tech / Energy Startup),7–12 years,,Bangalore / Pune,Founder post,0
-chief-of-staff,row,10-12-2026,Chief of Staff and Executive Partner to the Managing Director,8 to 15 years,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
-chief-of-staff,row,09-12-2026,Chief of Staff — Category & New Product Development,3–5 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-chief-of-staff,row,08-12-2026,Chief of Staff – Founder's Office,6-10 years,,Bengaluru,Founder post,0
-program-manager,count7,34
-program-manager,count30,176
-program-manager,row,11-12-2026,Program Manager,,,"Delhi, India (Hybrid)",LinkedIn job,0
-program-manager,row,11-12-2026,Sr. Program Manager – Budgeting (Product Development Budgeting),10–15 years,,"Hyderabad, Telangana, India (On-site)",LinkedIn job,0
-program-manager,row,11-12-2026,Tech Program Manager,10 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-program-manager,row,10-12-2026,Program Manager – Central Team (F&V),4–8 years,,,Founder post,3
-program-manager,row,10-12-2026,Program Manager - COO's Office,6–8 years of total experience,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-program-manager,row,10-12-2026,Transition Program Manager,18–22+ years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
-strategy-bizops,count7,69
-strategy-bizops,count30,306
-strategy-bizops,row,11-12-2026,Strategy Associate,1–3 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-strategy-bizops,row,11-12-2026,Strategy & Investment,No bar on experience,,Noida,Founder post,0
-strategy-bizops,row,11-12-2026,Solutions Builder (Strategic Builder),10-15 years,,Greater Kolkata Area,LinkedIn job,0
-strategy-bizops,row,11-12-2026,Digital Strategy Director,12+ years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-strategy-bizops,row,10-12-2026,Manager – New Initiatives & Strategic Operations,6–10 years,,Netherlands / EU,Founder post,0
-strategy-bizops,row,10-12-2026,People & Culture Strategy Associate,2 - 4 years,,"Gurugram, Haryana, India (Hybrid)",LinkedIn job,0
-growth-marketing,count7,87
-growth-marketing,count30,402
-growth-marketing,row,11-12-2026,Growth Marketing Executive,2-5 years,5 LPA,"Chinchwad, Maharashtra, India (On-site)",LinkedIn job,0
-growth-marketing,row,11-12-2026,Business Growth Manager,5–8 years,6–10 LPA,Mumbai Metropolitan Region (Hybrid),LinkedIn job,0
-growth-marketing,row,11-12-2026,"General Manager, Growth",5+ years,,,Founder post,0
-growth-marketing,row,11-12-2026,Manager - Quickcom & MP Growth,,Up to 18 LPA,Noida,Founder post,0
-growth-marketing,row,11-12-2026,Supply Growth Lead – Domestic,6–10 years,,Chennai,Founder post,0
-growth-marketing,row,11-12-2026,App Growth Marketing Specialist,3+ years,,"Bengaluru, Karnataka, India (Hybrid)",LinkedIn job,0
-category-manager,count7,34
-category-manager,count30,151
-category-manager,row,11-12-2026,Category Manager - Business Operations,1-3 Years,,"Noida, Bengaluru (On-site, 2 postings)",LinkedIn job,3
-category-manager,row,11-12-2026,Category Manager - Field Operations,1-3 Years,,Greater Delhi Area (On-site),LinkedIn job,3
-category-manager,row,11-12-2026,Category Growth Lead,6 to 15 years,,"Pune City, Maharashtra, India (On-site)",LinkedIn job,0
-category-manager,row,11-12-2026,Deputy Director - Category Management (Beauty & Personal Care ),8.0 - 12.0 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,3
-category-manager,row,10-12-2026,Category Manager – Growth Cities,1-4 years,,Bhopal & Ranchi,Founder post,3
+family,kind,date,role,experience,pay,location,source,brand
+founders-office,count7,92,,,,,,
+founders-office,count30,448,,,,,,
+founders-office,row,11-12-2026,Founder's Office Associate,2.00 + years,,"Bengaluru, Karnataka, India",LinkedIn job,0
+founders-office,row,11-12-2026,Associate – Founder's Office,,,Pune (Hybrid),Founder post,0
+founders-office,row,11-12-2026,Founders’ Office,,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+founders-office,row,11-12-2026,Founder Office for Robotics Construction Company,,,"Chennai, Tamil Nadu, India (On-site)",LinkedIn job,0
+founders-office,row,11-12-2026,Entrepreneur in Residence,,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+founders-office,row,11-12-2026,Founder office,,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
+chief-of-staff,count7,27,,,,,,
+chief-of-staff,count30,106,,,,,,
+chief-of-staff,row,11-12-2026,Chief of Staff – Finance (Finance Operations & AI Automation),3 to 8 years,,"South Delhi, Delhi, India (On-site)",LinkedIn job,0
+chief-of-staff,row,11-12-2026,Chief of Staff,3-5 years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+chief-of-staff,row,10-12-2026,Chief of Staff (Deep-Tech / Energy Startup),7–12 years,,Bangalore / Pune,Founder post,0
+chief-of-staff,row,10-12-2026,Chief of Staff and Executive Partner to the Managing Director,8 to 15 years,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
+chief-of-staff,row,09-12-2026,Chief of Staff — Category & New Product Development,3–5 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+chief-of-staff,row,08-12-2026,Chief of Staff – Founder's Office,6-10 years,,Bengaluru,Founder post,0
+program-manager,count7,34,,,,,,
+program-manager,count30,176,,,,,,
+program-manager,row,11-12-2026,Program Manager,,,"Delhi, India (Hybrid)",LinkedIn job,0
+program-manager,row,11-12-2026,Sr. Program Manager – Budgeting (Product Development Budgeting),10–15 years,,"Hyderabad, Telangana, India (On-site)",LinkedIn job,0
+program-manager,row,11-12-2026,Tech Program Manager,10 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+program-manager,row,10-12-2026,Program Manager – Central Team (F&V),4–8 years,,,Founder post,3
+program-manager,row,10-12-2026,Program Manager - COO's Office,6–8 years of total experience,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+program-manager,row,10-12-2026,Transition Program Manager,18–22+ years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+strategy-bizops,count7,69,,,,,,
+strategy-bizops,count30,306,,,,,,
+strategy-bizops,row,11-12-2026,Strategy Associate,1–3 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+strategy-bizops,row,11-12-2026,Strategy & Investment,No bar on experience,,Noida,Founder post,0
+strategy-bizops,row,11-12-2026,Solutions Builder (Strategic Builder),10-15 years,,Greater Kolkata Area,LinkedIn job,0
+strategy-bizops,row,11-12-2026,Digital Strategy Director,12+ years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+strategy-bizops,row,10-12-2026,Manager – New Initiatives & Strategic Operations,6–10 years,,Netherlands / EU,Founder post,0
+strategy-bizops,row,10-12-2026,People & Culture Strategy Associate,2 - 4 years,,"Gurugram, Haryana, India (Hybrid)",LinkedIn job,0
+growth-marketing,count7,87,,,,,,
+growth-marketing,count30,402,,,,,,
+growth-marketing,row,11-12-2026,Growth Marketing Executive,2-5 years,5 LPA,"Chinchwad, Maharashtra, India (On-site)",LinkedIn job,0
+growth-marketing,row,11-12-2026,Business Growth Manager,5–8 years,6–10 LPA,Mumbai Metropolitan Region (Hybrid),LinkedIn job,0
+growth-marketing,row,11-12-2026,"General Manager, Growth",5+ years,,,Founder post,0
+growth-marketing,row,11-12-2026,Manager - Quickcom & MP Growth,,Up to 18 LPA,Noida,Founder post,0
+growth-marketing,row,11-12-2026,Supply Growth Lead – Domestic,6–10 years,,Chennai,Founder post,0
+growth-marketing,row,11-12-2026,App Growth Marketing Specialist,3+ years,,"Bengaluru, Karnataka, India (Hybrid)",LinkedIn job,0
+category-manager,count7,34,,,,,,
+category-manager,count30,151,,,,,,
+category-manager,row,11-12-2026,Category Manager - Business Operations,1-3 Years,,"Noida, Bengaluru (On-site, 2 postings)",LinkedIn job,3
+category-manager,row,11-12-2026,Category Manager - Field Operations,1-3 Years,,Greater Delhi Area (On-site),LinkedIn job,3
+category-manager,row,11-12-2026,Category Growth Lead,6 to 15 years,,"Pune City, Maharashtra, India (On-site)",LinkedIn job,0
+category-manager,row,11-12-2026,Deputy Director - Category Management (Beauty & Personal Care ),8.0 - 12.0 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,3
+category-manager,row,10-12-2026,Category Manager – Growth Cities,1-4 years,,Bhopal & Ranchi,Founder post,3
 category-manager,row,10-12-2026,Category Manager,1+ Years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2

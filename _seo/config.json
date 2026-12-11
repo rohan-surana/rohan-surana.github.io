@@ -1,7 +1,7 @@
 {
   "cutoff": "2026-11-05",
   "archive_rows_per_page": 150,
-  "live_csv": "",
+  "live_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=1949809710&single=true&output=csv",
   "last_email_url": "",
   "report_from": "2026-08",
   "exclude": "intern|internship|student|undergrad|college|batch|new grad|fresh graduate program",
