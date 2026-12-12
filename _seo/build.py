@@ -695,7 +695,7 @@ def report_page(live, allstats):
 <div class="detail-section"><h2>Use this data</h2><ul>
 <li><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay since {mlabel(min(r[1] for r in rows if r[5]))}, by role type, month, city and experience. No company names.</li>
 <li>Free to quote or share with a link to this page. Placement cells and communities are welcome to share the <a href="/jobs/">role pages</a> with students.</li>
-<li>Counts cover single-role posts at Indian startups and fast-growing companies; internships are left out.</li>
+<li>Counts cover roles at Indian startups and fast-growing companies. A post that lists several roles counts once per role. Internships are left out.</li>
 </ul></div>
 {weekly('report', "<strong>Get next month's report</strong> plus 5 top roles free every Monday.", 'weeklyForm', 'report')}
 {cta_block()}{proof()}
