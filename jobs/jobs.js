@@ -46,7 +46,7 @@ var rows=[].slice.call(t.tBodies[0].rows), used=false;
 function run(){
   var s=(q.value||'').trim().toLowerCase(), city=c.value, n=0;
   rows.forEach(function(r){ var ok=(!city||r.getAttribute('data-city')===city)&&(!s||r.textContent.toLowerCase().indexOf(s)>-1); r.hidden=!ok; if(ok) n++; });
-  cnt.textContent=n+(n===1?' role':' roles');
+  cnt.textContent=n.toLocaleString('en-IN')+(n===1?' role':' roles');
   if(!used){ used=true; ga('archive_filter',{}); if(box) box.hidden=false; }
 }
 q.addEventListener('input',run); c.addEventListener('change',run);

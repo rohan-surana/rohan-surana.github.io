@@ -4,8 +4,8 @@ Builds `/jobs/` (hub), `/jobs/<role>` (6 pages) and `/guides/<slug>` (2 guides) 
 This folder starts with `_`, so GitHub Pages (Jekyll) does not serve it.
 
 ## Files
-- `config.json`: cutoff date, role patterns, archive size, `live_csv` (published SEO tab URL)
-- `prep.py`: monthly. Turns Access-sheet pulls into `data.json`. Company names only for rows on or before the cutoff; newer rows keep only city, experience band, source and pay (no title, no date).
+- `config.json`: cutoff date, role patterns, `archive_rows_per_page` (0 = every role up to the cutoff), `intern` pattern (intern rows are listed on the pages but kept out of pay, experience and report stats), `live_csv` (published SEO tab URL)
+- `prep.py`: monthly. Turns Access-sheet pulls into `data.json`. Splits multi-role posts ("A; B") into one row per role. Company names only for rows on or before the cutoff; newer rows keep only city, experience band, source and pay (no title, no date).
 - `data.json`: output of prep.py
 - `live.csv`: newest counts + blurred rows from the teaser sheet's SEO tab (refreshed nightly by the Action)
 - `build.py`: writes the pages and the `seo:start/seo:end` block in sitemap.xml

@@ -1,10 +1,11 @@
 {
   "cutoff": "2026-11-05",
-  "archive_rows_per_page": 150,
+  "archive_rows_per_page": 0,
   "live_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=1949809710&single=true&output=csv",
   "last_email_url": "",
   "report_from": "2026-08",
-  "exclude": "intern|internship|student|undergrad|college|batch|new grad|fresh graduate program",
+  "exclude": "",
+  "intern": "\\bintern|trainee|apprentice|student|undergrad|college|batch|new grad|fresh graduate program",
   "families": [
     {"slug": "chief-of-staff", "pattern": "chief of staff|\\bcos\\b"},
     {"slug": "founders-office", "pattern": "founder'?s'?\\s*office|founders?\\s*office|founder'?s'? associate|founders? associate|ceo'?s office|office of the (ceo|founder)|\\bfo\\b|entrepreneur.in.residence|\\beir\\b"},

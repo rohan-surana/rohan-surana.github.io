@@ -74,12 +74,13 @@ def load_live():
 
 # ---------------------------------------------------------------- stats
 ARCH = [dict(r, d=datetime.date.fromisoformat(r['d'])) for r in DATA['rows']]
+STAT = [r for r in ARCH if not r.get('intern')]  # interns: listed, but not in stats
 RECENT = DATA['recent']  # [fam, city, band, src, lpa, yyyy-mm]
 
 
 def fam_rows(slug):
     """(city, band, src, lpa) for every tracked row of a role type, archive + recent."""
-    a = [(city(r['loc']), exp_band(r['exp']), r['src'], lpa(r['pay'])) for r in ARCH if r['fam'] == slug]
+    a = [(city(r['loc']), exp_band(r['exp']), r['src'], lpa(r['pay'])) for r in STAT if r['fam'] == slug]
     b = [tuple(x[1:5]) for x in RECENT if x[0] == slug]
     return a + b
 
@@ -105,8 +106,8 @@ def stats(slug):
     nband = sum(bands.values())
     src = Counter(s for _, _, s, _ in rows)
     paid = [p for *_, p in rows]
-    named = Counter(r['co'] for r in ARCH if r['fam'] == slug and r['co'] and r['co'] != 'Stealth startup' and not AGENCY.search(r['co']))
-    yrs = [y for y in (min_years(r['exp']) for r in ARCH if r['fam'] == slug) if y is not None]
+    named = Counter(r['co'] for r in STAT if r['fam'] == slug and r['co'] and r['co'] != 'Stealth startup' and not AGENCY.search(r['co']))
+    yrs = [y for y in (min_years(r['exp']) for r in STAT if r['fam'] == slug) if y is not None]
     first = min((r['d'] for r in ARCH), default=CUT)
     return dict(n=n, cities=cities.most_common(6), ncity=ncity, bands=bands, nband=nband,
                 post_pct=pct(src['post'], n), pay=pay_stats(paid), pay_fill=pct(sum(1 for p in paid if p), n),
@@ -335,7 +336,7 @@ def role_page(slug, live, allstats):
     path = f'/jobs/{slug}'
     week, month = lv['week'], lv['month']
     desc = (f"{week} new {c['name']} roles at Indian startups this week. Live counts, pay data and "
-            f"the {min(s['archive'], CFG['archive_rows_per_page'])} latest past roles with company names, updated daily.")
+            f"{s['archive']:,} past roles with company names, updated daily.")
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
     top_c = [n for n, _ in s['cities'] if n not in ('Other', 'Remote')][:2]
@@ -343,7 +344,7 @@ def role_page(slug, live, allstats):
     if len(top_c) == 2: hero_line += f" Most are in {top_c[0]} and {top_c[1]}"
     hero_line += (f", and the median listed pay is {fmt(s['pay']['med'])} LPA." if s['pay'] else '.')
     about = (f"I'm <a href=\"/\">Rohan</a>. Every day I collect {e(c['scope'])} roles from founder posts and LinkedIn Jobs into one Google Sheet that 300+ people have paid for. "
-             f"Below: the newest ones (company names stay in the sheet), then the {min(s['archive'], CFG['archive_rows_per_page'])} latest older roles, company names included, free to browse.")
+             f"Below: the newest ones (company names stay in the sheet), then all {s['archive']:,} older roles since {dmy(s['first'])}, company names included, free to browse.")
 
     # live block
     rows_html = ''
@@ -410,7 +411,7 @@ def role_page(slug, live, allstats):
 '''
 
     # archive
-    arch = [r for r in ARCH if r['fam'] == slug][:CFG['archive_rows_per_page']]
+    arch = [r for r in ARCH if r['fam'] == slug][:CFG.get('archive_rows_per_page') or None]
     cities_in = Counter(city(r['loc']) for r in arch if city(r['loc']) and city(r['loc']) != 'Other')
     opts = ''.join(f'<option value="{e(n)}">{e(n)}</option>' for n, _ in cities_in.most_common(7))
     arows = ''.join(
@@ -418,13 +419,13 @@ def role_page(slug, live, allstats):
         f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src">{"Founder post" if r["src"] == "post" else "LinkedIn job"}</span></td>'
         f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>'
         for r in arch)
-    oldest = dm(arch[-1]['d']) if arch else ''
+    oldest = dmy(arch[-1]['d']) if arch else ''
     arch_html = f'''<div class="detail-section" id="past-roles"><h2>Past {e(c['name'])} roles: who hired and what they asked for</h2>
-<p>The {len(arch)} newest roles from {oldest} to {dmy(CUT)}, with company names. They're over a month old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">paid sheet</a> the day they're posted.</p>
+<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're over a month old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">paid sheet</a> the day they're posted.</p>
 <div class="arch-filter" role="search">
 <label class="sr-only" for="archQ">Search past roles</label><input id="archQ" type="search" placeholder="Search company or role" autocomplete="off"/>
 <label class="sr-only" for="archCity">City</label><select id="archCity"><option value="">All cities</option>{opts}</select>
-<span class="arch-count" id="archCount" aria-live="polite">{len(arch)} roles</span>
+<span class="arch-count" id="archCount" aria-live="polite">{len(arch):,} roles</span>
 </div>
 <div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 5+ weeks old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
 <div class="live-scroll arch-wrap"><table class="live-table arch-table" id="archTable">
@@ -480,7 +481,7 @@ def hub_page(live, allstats):
     tot_w = sum(live.get(s, {}).get('week', 0) for s in ORDER)
     cards = ''.join(f'''<a class="role-card" href="/jobs/{s}"><p class="role-card-h">{e(FAM[s]['name'])}</p>
 <p class="role-card-n">{live.get(s, {}).get('week', 0)} <span>new this week</span></p>
-<p class="role-card-meta">{min(allstats[s]['archive'], CFG['archive_rows_per_page'])} past roles to browse{f" · median pay {fmt(allstats[s]['pay']['med'])} LPA" if allstats[s]['pay'] else ''}</p></a>''' for s in ORDER)
+<p class="role-card-meta">{allstats[s]['archive']:,} past roles to browse{f" · median pay {fmt(allstats[s]['pay']['med'])} LPA" if allstats[s]['pay'] else ''}</p></a>''' for s in ORDER)
     desc = f"{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Browse by role, updated daily."
     page = (head("Startup Operator Jobs in India by Role | Rohan Surana", desc, path, ld_script(crumb_ld))
             + f'''<div class="detail-wrap jobs-page">
@@ -552,7 +553,7 @@ def salary_guide(live, allstats):
 def what_is_guide(live, allstats):
     slug = 'what-is-a-founders-office-role'; path = f'/guides/{slug}'
     s = allstats['founders-office']
-    fo = [r for r in ARCH if r['fam'] == 'founders-office']
+    fo = [r for r in STAT if r['fam'] == 'founders-office']
     kw = [('Growth', r'growth'), ('Strategy', r'strateg'), ('Operations', r'operations|\bops\b'), ('Business development / sales', r'business development|\bbd\b|sales'),
           ('Product', r'product'), ('Finance', r'finance|fp&a'), ('Marketing', r'marketing'), ('Partnerships', r'partnership')]
     tagged = [(n, sum(1 for r in fo if re.search(p, r['role'], re.I))) for n, p in kw]
@@ -616,7 +617,7 @@ def what_is_guide(live, allstats):
 # ---------------------------------------------------------------- monthly report + pay CSV
 def month_rows():
     """(fam, yyyy-mm, city, band, src, lpa) for every tracked row."""
-    a = [(r['fam'], r['d'].strftime('%Y-%m'), city(r['loc']), exp_band(r['exp']), r['src'], lpa(r['pay'])) for r in ARCH]
+    a = [(r['fam'], r['d'].strftime('%Y-%m'), city(r['loc']), exp_band(r['exp']), r['src'], lpa(r['pay'])) for r in STAT]
     b = [(x[0], x[5], x[1], x[2], x[3], x[4]) for x in RECENT]
     return a + b
 
@@ -661,7 +662,7 @@ def report_page(live, allstats):
     src_cur = Counter(src for _, ym, _, _, src, _ in rows if ym == cur)
     bands = Counter(b for _, ym, _, b, *_ in rows if ym == cur and b)
     band_pairs = [(BAND_LABEL[b], bands[b]) for b in ['0-1', '1-3', '3-6', '6+'] if bands[b]]
-    named = Counter(r['co'] for r in ARCH if r['d'].strftime('%Y-%m') == comp and r['co'] and r['co'] != 'Stealth startup' and not AGENCY.search(r['co']))
+    named = Counter(r['co'] for r in STAT if r['d'].strftime('%Y-%m') == comp and r['co'] and r['co'] != 'Stealth startup' and not AGENCY.search(r['co']))
     top = [(c, k) for c, k in named.most_common(15) if k >= 2][:12]
     top_rows = ''.join(f'<tr><td>{i + 1}</td><td>{e(c)}</td><td>{k}</td></tr>' for i, (c, k) in enumerate(top))
     biggest = max(ORDER, key=lambda f: by[(f, cur)])
