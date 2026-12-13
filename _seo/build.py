@@ -226,7 +226,7 @@ def ld_script(*objs):
     return ''.join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
 
 
-def cta_block(label='Get every role, daily · from ₹333/month'):
+def cta_block(label='Unlock all roles'):
     return f'''<div class="detail-cta jobs-cta">
 <a class="btn-main" href="{TRACKER}" data-cta="hero">{e(label)} →</a>
 <ul class="trust-row" aria-label="Payment terms"><li>Company names + apply links</li><li>No auto-debit</li><li>UPI or card</li></ul>
@@ -293,7 +293,8 @@ def weekly(role='', title='<strong>Not ready to buy?</strong> Get 5 top roles fr
 WEEKLY = weekly()
 
 
-def foot(bar_note):
+def foot(live):
+    n30 = sum(live.get(s, {}).get('month', 0) for s in ORDER)
     links = ''.join(f'<li><a href="/jobs/{s}">{e(FAM[s]["name"])} jobs</a></li>' for s in ORDER)
     glinks = ''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES) + f'<li><a href="{REPORT}">Monthly hiring report</a></li>'
     return f'''<footer class="jobs-footer">
@@ -303,8 +304,8 @@ def foot(bar_note):
 </div>
 <p>© {TODAY.year} Rohan Surana</p><ul class="footer-links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/shipping">Shipping</a></li><li><a href="/contact">Contact</a></li></ul></footer>
 <div class="buy-bar" id="buyBar" aria-hidden="true" inert>
-<div class="buy-bar-info"><p class="buy-bar-price">₹333<span>/month with 3 months</span></p><p class="buy-bar-note">{e(bar_note)}</p></div>
-<a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">See every role →</a>
+<div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div>
+<a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a>
 </div>
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=5"></script>
@@ -366,7 +367,6 @@ def role_page(slug, live, allstats):
 <div class="live-week">{week} this week{newest}</div>
 </div><div class="live-upd">Updated {dmy(TODAY)}</div></div>
 {table}
-<div class="live-foot"><span>Tap a role: the company name and apply link are in the paid sheet.</span><a href="{TRACKER}" data-cta="live_strip">See every role →</a></div>
 </section>
 '''
 
@@ -470,7 +470,7 @@ def role_page(slug, live, allstats):
             + f'<p class="detail-sub">{hero_line}</p>\n<p class="jobs-about">{about}</p>\n'
             + live_html + cta_block() + proof(QUOTE_FOR[slug]) + weekly(slug, f"<strong>Not ready to buy?</strong> Get the 5 best {e(c['name'])} roles free every Monday.", 'weeklyForm', 'role_page')
             + data_html + sub_html + arch_html + faq + service_card(SERVICE_FOR[slug]) + hire_card(c['name']) + rel_html
-            + '</div>\n' + foot(f"🔒 {month:,} {c['short']} roles this month · UPI or card"))
+            + '</div>\n' + foot(live))
     return path, page
 
 
@@ -494,7 +494,7 @@ def hub_page(live, allstats):
 {cta_block()}{proof()}{WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
-''' + foot(f"🔒 {tot_w} new roles this week · UPI or card"))
+''' + foot(live))
     return path, page
 
 
@@ -542,11 +542,11 @@ def salary_guide(live, allstats):
 <li>Roles from {dmy(s['first'])} to {dmy(TODAY)}, from founder posts on LinkedIn and from LinkedIn Jobs.</li>
 </ul>
 <p style="margin-top:1rem;"><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay, by role type, month, city and experience. No company names. Free to use with a link back to this page.</p></div>
-{cta_block('See pay for every new role · from ₹333/month')}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get the 5 best Founder's Office roles free every Monday.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
+{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get the 5 best Founder's Office roles free every Monday.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul>
 <p style="margin-top:1rem;">Next: <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 </div>
-''' + foot("🔒 Pay range column for every role · UPI or card"))
+''' + foot(live))
     return path, page
 
 
@@ -610,7 +610,7 @@ def what_is_guide(live, allstats):
 <li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('week', 0)} this week</span></li>
 <li><a href="/guides/founders-office-salary-india">Founder's Office salary in India</a></li></ul></div>
 </div>
-''' + foot("🔒 Every new Founder's Office role, daily · UPI or card"))
+''' + foot(live))
     return path, page
 
 
@@ -701,7 +701,7 @@ def report_page(live, allstats):
 {cta_block()}{proof()}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul></div>
 </div>
-''' + foot(f"🔒 {n_cur:,} roles last month · UPI or card"))
+''' + foot(live))
     return path, page
 
 
