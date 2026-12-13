@@ -35,6 +35,26 @@ def fmt(v): return f'{v:.1f}'.rstrip('0').rstrip('.')
 
 
 # ---------------------------------------------------------------- live data (SEO tab)
+def fetch_count():
+    """30-day count of the whole sheet (teaser Public!B4), the same number the tracker page shows."""
+    url = CFG.get('count_csv')
+    if not url: return
+    try:
+        txt = urllib.request.urlopen(url, timeout=30).read().decode('utf-8')
+        n = next(int(float(r[1])) for r in csv.reader(io.StringIO(txt)) if r and r[0] == 'count_30d')
+        assert n > 0
+        (HERE / 'count30.txt').write_text(str(n), encoding='utf-8')
+        print('count30 refreshed', n)
+    except Exception as ex:  # keep yesterday's number
+        print('count fetch failed, keeping old number:', ex)
+
+
+def all_count30(live):
+    p = HERE / 'count30.txt'
+    try: return int(p.read_text(encoding='utf-8').strip())
+    except Exception: return sum(live.get(s, {}).get('month', 0) for s in ORDER)
+
+
 def fetch_live():
     url = CFG.get('live_csv')
     if not url:
@@ -294,7 +314,7 @@ WEEKLY = weekly()
 
 
 def foot(live):
-    n30 = sum(live.get(s, {}).get('month', 0) for s in ORDER)
+    n30 = all_count30(live)
     links = ''.join(f'<li><a href="/jobs/{s}">{e(FAM[s]["name"])} jobs</a></li>' for s in ORDER)
     glinks = ''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES) + f'<li><a href="{REPORT}">Monthly hiring report</a></li>'
     return f'''<footer class="jobs-footer">
@@ -794,7 +814,7 @@ def sitemap(paths):
 
 
 def main():
-    if '--fetch' in sys.argv: fetch_live()
+    if '--fetch' in sys.argv: fetch_live(); fetch_count()
     live = load_live()
     allstats = {s: stats(s) for s in ORDER}
     pages = ([hub_page(live, allstats)] + [role_page(s, live, allstats) for s in ORDER]

@@ -23,7 +23,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "seo-pages-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add jobs guides reports sitemap.xml _seo/live.csv
+            git add jobs guides reports sitemap.xml _seo/live.csv _seo/count30.txt
             git commit -m "SEO pages: nightly refresh"
             git push
           fi
