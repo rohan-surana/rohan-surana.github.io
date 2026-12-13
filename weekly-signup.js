@@ -2,6 +2,7 @@
    Posts straight to the Kit form "Tracker page - weekly 5 roles" (id 10306346, single opt-in).
    Any <form class="weekly-form"> works. Optional data-role="founders-office" is sent as Kit custom field "role"
    (ignored by Kit until that field exists). Optional data-after-url adds a "read last Monday's email" link on success.
+   Optional data-position (top/bottom) is sent with email_signup.
    GA: email_signup on success, email_signup_failed on error (form, role, page_path). */
 (function(){
   var forms=document.querySelectorAll('form.weekly-form'); if(!forms.length) return;
@@ -30,7 +31,7 @@
           if(!res.ok || (res.j && res.j.status && res.j.status!=='success')) throw new Error('kit');
           try{ localStorage.setItem(KEY,'1'); }catch(e){}
           [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Your first 5 roles land Monday at 8 AM. Check Promotions if you don’t see it.' : "You're on the Monday list. Next email: Monday, 8 AM."); });
-          ga('email_signup',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, page_path:location.pathname });
+          ga('email_signup',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, position:form.getAttribute('data-position')||'', page_path:location.pathname });
         })
         .catch(function(){
           btn.disabled=false; btn.textContent=label;

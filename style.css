@@ -1044,3 +1044,8 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .weekly-form.is-done .weekly-row { display: none; }
 .weekly-form.is-done .weekly-note { font-size: 0.9rem; font-weight: 600; color: var(--ink2); margin: 0; }
 @media (max-width: 360px) { .weekly-row { flex-direction: column; } .weekly-btn { width: 100%; } }
+
+/* Tracker: buyer quote above the price cards (2026-12-13) */
+.hero-quote { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink); font-weight: 600; }
+.hero-quote span { display: block; margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink3); }
+.detail-foot .weekly-form { margin: 1.25rem auto 0; text-align: left; }

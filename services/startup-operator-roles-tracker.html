@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=15" rel="stylesheet"/>
+<link href="../style.css?v=16" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -183,6 +183,7 @@ document.addEventListener('click', function(e){
 <div class="detail-cta hero-plans">
 <div class="hero-proof">
 <div class="hero-stat detail-proof"><span class="hero-stat-num">300+</span><span class="hero-stat-label">paid buyers</span></div>
+<p class="hero-quote">"I got 8 interviews using this. Naukri premium gave me 1."<span>Vansh, Founder's Office &middot; MSc, London Business School</span></p>
 </div>
 <div class="plan-grid plan-grid-mini">
 <div class="plan-card plan-best plan-mini">
@@ -207,16 +208,6 @@ document.addEventListener('click', function(e){
 <li>UPI or card</li>
 </ul>
 </div>
-
-<form class="weekly-form" id="weeklyForm" novalidate>
-<p class="weekly-title"><strong>Not ready to buy?</strong> Get 5 top roles free every Monday.</p>
-<div class="weekly-row">
-<label class="weekly-label" for="weeklyEmail">Your email</label>
-<input id="weeklyEmail" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required/>
-<button class="weekly-btn" type="submit">Send me 5 roles</button>
-</div>
-<p class="weekly-note" data-weekly-note role="status" aria-live="polite">8 AM, direct links, one-click unsubscribe.</p>
-</form>
 
 <div class="detail-section" style="border-top:none;padding-top:0;">
 <div class="proof-row" tabindex="0" aria-label="What buyers say, scroll sideways">
@@ -252,6 +243,16 @@ document.addEventListener('click', function(e){
 </div>
 </div>
 </div>
+
+<form class="weekly-form" id="weeklyForm" data-position="top" novalidate>
+<p class="weekly-title"><strong>Not ready to buy?</strong> Get 5 top roles free every Monday.</p>
+<div class="weekly-row">
+<label class="weekly-label" for="weeklyEmail">Your email</label>
+<input id="weeklyEmail" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required/>
+<button class="weekly-btn" type="submit">Send me 5 roles</button>
+</div>
+<p class="weekly-note" data-weekly-note role="status" aria-live="polite">8 AM, direct links, one-click unsubscribe.</p>
+</form>
 
 <div class="detail-section">
 <h2>What you get</h2>
@@ -368,6 +369,15 @@ document.addEventListener('click', function(e){
 <li>Access in 2 mins</li>
 <li>UPI or card</li>
 </ul>
+<form class="weekly-form" id="weeklyFormBottom" data-position="bottom" novalidate>
+<p class="weekly-title"><strong>Still deciding?</strong> Get 5 top roles free every Monday.</p>
+<div class="weekly-row">
+<label class="weekly-label" for="weeklyEmailBottom">Your email</label>
+<input id="weeklyEmailBottom" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required/>
+<button class="weekly-btn" type="submit">Send me 5 roles</button>
+</div>
+<p class="weekly-note" data-weekly-note role="status" aria-live="polite">8 AM, direct links, one-click unsubscribe.</p>
+</form>
 </div>
 <div class="detail-cross" id="calls">
 <p class="cross-eyebrow">45-min live call &middot; ₹699</p>
@@ -409,7 +419,7 @@ document.addEventListener('click', function(e){
 <script src="../buy.js?v=2"></script>
 <script src="../buy-bar.js?v=2"></script>
 <script src="../live-roles.js?v=11"></script>
-<script src="../weekly-signup.js?v=3"></script>
+<script src="../weekly-signup.js?v=4"></script>
 <script>
 const hamburger=document.getElementById('hamburger');
 const mobileMenu=document.getElementById('mobileMenu');
