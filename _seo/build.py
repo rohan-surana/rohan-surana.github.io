@@ -362,10 +362,36 @@ def mini_live(rows, label, line, tag='src'):
 '''
 
 
+METRO = re.compile(r'bengaluru|bangalore|mumbai|delhi|gurugram|gurgaon|noida|ncr|hyderabad|pune|chennai|remote', re.I)
+SENIOR = re.compile(r'\b(director|vp|vice president|head)\b|chief (?!of staff)\w* ?officer', re.I)
+
+
+def showcase_score(r, newest):
+    """Same idea as the tracker page's shopfront ranking: brand, early-career, pay listed, metro, short title, fresh."""
+    m = re.search(r'\d+', r['exp'] or '')
+    yrs = int(m.group()) if m else None
+    loc = (r['loc'] or '').strip()
+    sc = 2 * r.get('brand', 0)
+    sc += 2 if r['pay'] else 0
+    sc += 2 if yrs is not None and yrs <= 4 else (-3 if yrs is not None and yrs >= 6 else 0)
+    sc -= 3 if SENIOR.search(r['role']) else 0
+    sc += 2 if METRO.search(loc) else (-2 if loc and loc not in ('-', '–') else 0)
+    sc -= 3 if len(r['role']) > 60 else 0
+    sc += 3 if r['d'] == newest else 0
+    return sc
+
+
 def newest_mix(live, n=5):
-    """Newest row from each role type, newest first: shows the spread on the hub."""
-    tops = [live[f]['rows'][0] for f in ORDER if live.get(f, {}).get('rows')]
-    return sorted(tops, key=lambda r: r['d'], reverse=True)[:n]
+    """Best recent row from each role type (newest 2 dates), best first: the hub's shop window."""
+    picks = []
+    for f in ORDER:
+        rows = live.get(f, {}).get('rows', [])
+        if not rows: continue
+        dates = sorted({r['d'] for r in rows}, reverse=True)[:2]
+        pool = [r for r in rows if r['d'] in dates]
+        best = max(pool, key=lambda r: (showcase_score(r, dates[0]), r['d']))
+        picks.append((showcase_score(best, dates[0]), best))
+    return [r for _, r in sorted(picks, key=lambda x: (x[0], x[1]['d']), reverse=True)[:n]]
 
 
 def newest_with_pay(live, n=3):
@@ -524,7 +550,7 @@ def hub_page(live, allstats):
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Pick a role to see the newest ones, what they pay and who hired before.</p>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 300+ people have paid for.</p>
-{mini_live(newest_mix(live), 'Newest roles', 'The newest opening in each role type')}{cta_block()}
+{mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{cta_block()}
 <div class="role-grid">{cards}</div>
 {proof()}{WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
