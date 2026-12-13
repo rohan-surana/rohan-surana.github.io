@@ -30,7 +30,7 @@
         .then(function(res){
           if(!res.ok || (res.j && res.j.status && res.j.status!=='success')) throw new Error('kit');
           try{ localStorage.setItem(KEY,'1'); }catch(e){}
-          [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Your first 5 roles land Monday at 8 AM. Check Promotions if you don’t see it.' : "You're on the Monday list. Next email: Monday, 8 AM."); });
+          [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Check your inbox now for a welcome email. Your first 5 roles land Monday at 8 AM.' : "You're on the Monday list. Next email: Monday, 8 AM."); });
           ga('email_signup',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, position:form.getAttribute('data-position')||'', page_path:location.pathname });
         })
         .catch(function(){

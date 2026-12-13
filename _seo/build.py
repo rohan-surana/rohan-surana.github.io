@@ -307,7 +307,7 @@ def foot(bar_note):
 <a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">See every role →</a>
 </div>
 <script src="/buy-bar.js?v=2"></script>
-<script src="/weekly-signup.js?v=3"></script>
+<script src="/weekly-signup.js?v=5"></script>
 <script src="/jobs/jobs.js?v=2"></script>
 </body></html>
 '''
