@@ -1050,3 +1050,14 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .hero-quote span { display: block; margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink3); }
 .detail-foot .weekly-form { margin: 1.25rem auto 0; text-align: left; }
 .detail-proof .hero-stat-pre { flex: none; margin-right: -0.45rem; }
+
+/* 2026-12-13: no sideways page scroll on phones. Cards may shrink below their text width
+   (large Android text sizes pushed the page ~10px wider), and the page clips anything that still sticks out. */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+.plan-grid.plan-grid-mini, .buy-bar.two-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (min-width: 601px) { .buy-bar.two-plans { grid-template-columns: 1fr auto auto; } }
+.plan-mini, .plan-mini .buy-btn { min-width: 0; overflow-wrap: anywhere; }
+/* tracker: tight gap between testimonials and the email box */
+.detail-section.proof-section { padding-bottom: 0; }
+.proof-section .proof-row { padding-bottom: 0.5rem; margin-bottom: 0; }
+.proof-section + .weekly-form { margin-top: 0.75rem; }
