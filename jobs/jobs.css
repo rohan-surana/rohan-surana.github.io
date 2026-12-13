@@ -80,3 +80,5 @@
 .weekly-after { font-weight: 700; color: var(--accent); }
 .bar-list-wide { max-width: 640px; }
 .detail-section .bar-list-wide li { grid-template-columns: 4.5rem 1fr 3.2rem; }
+/* phones: let the Company header show in full (was clipped to 'COMPAN') */
+@media (max-width: 600px) { .jobs-live-table th.live-co { max-width: none; overflow: visible; white-space: nowrap; } }

@@ -199,7 +199,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=3" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=4" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -359,7 +359,7 @@ def role_page(slug, live, allstats):
     live_html = f'''<section class="live-roles jobs-live" aria-label="Newest {e(c['name'])} roles from the paid sheet">
 <div class="live-head"><div>
 <div class="live-tag"><i class="live-dot"></i>Newest roles</div>
-<div class="live-num">{month:,}<small>{e(c['name'])} roles in the last 30 days</small></div>
+<div class="live-num">{month:,}<small>roles in the last 30 days</small></div>
 <div class="live-week">{week} this week{newest}</div>
 </div><div class="live-upd">Updated {dmy(TODAY)}</div></div>
 {table}
