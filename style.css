@@ -1048,7 +1048,8 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 /* Tracker: buyer quote above the price cards (2026-12-13) */
 .hero-quote { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink); font-weight: 600; }
 .hero-quote span { display: block; margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink3); }
-.detail-foot .weekly-form { margin: 1.25rem auto 0; text-align: left; }
+.detail-foot .weekly-form { margin: -0.5rem 0 0; max-width: 520px; box-sizing: border-box; text-align: left; }
+.detail-foot > .detail-foot-card { min-width: 0; }
 .detail-proof .hero-stat-pre { flex: none; margin-right: -0.45rem; }
 
 /* 2026-12-13: no sideways page scroll on phones. Cards may shrink below their text width
