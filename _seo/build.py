@@ -252,10 +252,10 @@ def proof(key='vansh'):
 
 
 SERVICES = {
-    'audit': ("45-min live call &middot; ₹699", "Applying but not getting interviews?",
+    'audit': ("45-min live call &middot; ₹1,499", "Applying but not getting interviews?",
               "<strong>Why You're Not Getting Interview Calls?</strong> I audit your resume, targeting and outreach. You leave with 3-4 fixes.",
               "/services/why-you-are-not-getting-interview-calls"),
-    'resume': ("60-min live call &middot; ₹999", "Applying for Founder's Office roles?",
+    'resume': ("60-min live call &middot; ₹1,999", "Applying for Founder's Office roles?",
                "<strong>Founder's Office Resume Review</strong>: I rewrite your resume bullet by bullet, live. You leave with the finished resume.",
                "/services/founders-office-resume-review"),
 }
