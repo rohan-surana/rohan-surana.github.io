@@ -199,7 +199,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=2" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=3" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -309,7 +309,7 @@ def foot(live):
 </div>
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=5"></script>
-<script src="/jobs/jobs.js?v=2"></script>
+<script src="/jobs/jobs.js?v=3"></script>
 </body></html>
 '''
 
@@ -352,7 +352,7 @@ def role_page(slug, live, allstats):
     for r in lv['rows']:
         meta = [x for x in (r['exp'], r['pay']) if x]
         brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
-        rows_html += (f'<tr class="lock-row" tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
+        rows_html += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}" tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
                       f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
                       f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src">{e(r["src"])}</span>{brand}</td>'
                       f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
@@ -421,7 +421,7 @@ def role_page(slug, live, allstats):
         for r in arch)
     oldest = dmy(arch[-1]['d']) if arch else ''
     arch_html = f'''<div class="detail-section" id="past-roles"><h2>Past {e(c['name'])} roles: who hired and what they asked for</h2>
-<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're over a month old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">paid sheet</a> the day they're posted.</p>
+<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're over a month old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">tracker</a> the day they're posted.</p>
 <div class="arch-filter" role="search">
 <label class="sr-only" for="archQ">Search past roles</label><input id="archQ" type="search" placeholder="Search company or role" autocomplete="off"/>
 <label class="sr-only" for="archCity">City</label><select id="archCity"><option value="">All cities</option>{opts}</select>
@@ -442,9 +442,9 @@ def role_page(slug, live, allstats):
     b13 = pct(s['bands']['1-3'], s['nband']); b36 = pct(s['bands']['3-6'], s['nband']); b01 = pct(s['bands']['0-1'], s['nband'])
     qs = [
         ("What do I get if I pay?",
-         f"One Google Sheet with every new {c['name']} role, plus 50+ roles a day across all 6 role types. Each row has the company, job link, apply link, experience, pay and location, added by 9 PM every day. ₹499 for 1 month or ₹999 for 3 months, paid once, with no auto-debit. <a href=\"{TRACKER}\">See the plans</a>."),
+         f"One Google Sheet with every new {c['name']} role, plus 50+ roles a day across all 6 role types. Each row has the company, job link, apply link, experience, pay and location, added by 9 PM every day. ₹499 for 1 month or ₹999 for 3 months, paid once, with no auto-debit. <a href=\"{TRACKER}\" data-cta=\"faq\">Unlock all roles →</a>"),
         (f"How many {c['name']} jobs are posted in India each week?",
-         f"In the last 7 days I tracked {week} new {c['name']} roles, and {month} in the last 30 days." + (f" Most are in {top2[0]} and {top2[1]}." if len(top2) == 2 else '')),
+         f"In the last 7 days I tracked {week} new {c['name']} roles, and {month} in the last 30 days." + ((f" Most are remote or in {[x for x in top2 if x != 'Remote'][0]}." if 'Remote' in top2 else f" Most are in {top2[0]} and {top2[1]}.") if len(top2) == 2 else '')),
         (f"How much experience do {c['name']} roles ask for?",
          f"Of the roles that state experience, {b13}% ask for 1 to 3 years and {b36}% for 3 to 6 years. {b01}% are open to freshers."),
         (f"What do {c['name']} roles pay in India?",

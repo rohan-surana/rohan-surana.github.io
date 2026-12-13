@@ -15,23 +15,24 @@ document.addEventListener('click',function(ev){
 });
 document.querySelectorAll('.faq details').forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) ga('faq_open',{question:d.querySelector('summary').textContent}); }); });
 
-/* Tapping a blurred row opens a small box under it: see plans, or the free Monday email. */
+/* Tapping a blurred row opens a small box under it: one line + one button to the tracker page. */
 var openPop=null;
 function closePop(){ if(openPop){ openPop.parentNode.removeChild(openPop); openPop=null; } }
-function toWeekly(){
-  var f=document.getElementById('weeklyForm'); if(!f) return;
-  f.scrollIntoView({behavior:'smooth',block:'center'});
-  var i=f.querySelector('input[type=email]'); if(i) setTimeout(function(){ try{ i.focus({preventScroll:true}); }catch(e){ i.focus(); } },450);
+/* "Posted today/yesterday/N days ago. " for rows up to 3 days old; nothing for older rows. */
+function posted(row){
+  var d=row.getAttribute('data-date'); if(!d) return '';
+  var p=d.split('-'), then=new Date(+p[0],+p[1]-1,+p[2]), now=new Date(); now.setHours(0,0,0,0);
+  var n=Math.round((now-then)/864e5);
+  if(n<0||n>3) return '';
+  return 'Posted '+(n===0?'today':n===1?'yesterday':n+' days ago')+'. ';
 }
 document.querySelectorAll('tr.lock-row').forEach(function(row){
   function open(){
     var was=openPop&&openPop.previousSibling===row; closePop(); if(was) return;
     var tr=document.createElement('tr'); tr.className='lock-pop';
     var td=document.createElement('td'); td.colSpan=row.cells.length;
-    td.innerHTML='<div class="lock-pop-in"><p>The company name and apply link are in the paid sheet.</p>'+
-      '<a class="btn-main" href="'+TRACKER+'" data-cta="row_tap">See plans →</a>'+
-      '<button type="button">Or get 5 free roles every Monday</button></div>';
-    td.querySelector('button').onclick=function(){ ga('row_tap_email',{}); toWeekly(); };
+    td.innerHTML='<div class="lock-pop-in"><p>🔒 '+posted(row)+'The company name and apply link are in the tracker.</p>'+
+      '<a class="btn-main" href="'+TRACKER+'" data-cta="row_tap">Unlock all roles →</a></div>';
     tr.appendChild(td); row.parentNode.insertBefore(tr,row.nextSibling); openPop=tr;
     ga('row_tap',{role:(row.querySelector('.live-role-name')||{}).textContent||''});
   }
