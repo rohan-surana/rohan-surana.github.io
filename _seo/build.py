@@ -199,7 +199,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=4" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=6" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -226,9 +226,9 @@ def ld_script(*objs):
     return ''.join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
 
 
-def cta_block(label='Unlock all roles'):
+def cta_block(label='Unlock all roles', cta='hero'):
     return f'''<div class="detail-cta jobs-cta">
-<a class="btn-main" href="{TRACKER}" data-cta="hero">{e(label)} →</a>
+<a class="btn-main" href="{TRACKER}" data-cta="{cta}">{e(label)} →</a>
 <ul class="trust-row" aria-label="Payment terms"><li>Company names + apply links</li><li>No auto-debit</li><li>UPI or card</li></ul>
 </div>
 '''
@@ -329,6 +329,54 @@ def bars(pairs, total):
     return '<ul class="bar-list">' + ''.join(out) + '</ul>'
 
 
+# ---------------------------------------------------------------- blurred rows (role pages, hub, guides)
+def lock_rows(rows, tag='src'):
+    out = ''
+    for r in rows:
+        brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
+        out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}" tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
+                f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
+                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src{' live-pay' if tag == 'pay' else ''}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{brand}</td>'
+                f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
+    return out
+
+
+def live_table(rows, tag='src'):
+    rows_html = lock_rows(rows, tag)
+    return (f'''<div class="live-scroll"><table class="live-table jobs-live-table">
+<thead><tr><th class="live-date">Posted</th><th class="live-co">Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
+<tbody>{rows_html}</tbody></table></div><p class="swipe-note">Swipe to see all columns →</p>''' if rows_html else '')
+
+
+def mini_live(rows, label, line, tag='src'):
+    """Small 'newest roles' box for the hub and guides. Empty when the feed is stale."""
+    table = live_table(rows, tag)
+    if not table: return ''
+    return f'''<section class="live-roles jobs-live jobs-live-mini" aria-label="{e(label)}">
+<div class="live-head"><div>
+<div class="live-tag"><i class="live-dot"></i>{e(label)}</div>
+<div class="live-week">{line}</div>
+</div><div class="live-upd">Updated {dmy(TODAY)}</div></div>
+{table}
+</section>
+'''
+
+
+def newest_mix(live, n=5):
+    """Newest row from each role type, newest first: shows the spread on the hub."""
+    tops = [live[f]['rows'][0] for f in ORDER if live.get(f, {}).get('rows')]
+    return sorted(tops, key=lambda r: r['d'], reverse=True)[:n]
+
+
+def newest_with_pay(live, n=3):
+    rows = [r for f in ORDER for r in live.get(f, {}).get('rows', []) if r['pay']]
+    seen, out = set(), []
+    for r in sorted(rows, key=lambda r: r['d'], reverse=True):
+        if r['role'] in seen: continue
+        seen.add(r['role']); out.append(r)
+    return out[:n]
+
+
 # ---------------------------------------------------------------- role page
 def role_page(slug, live, allstats):
     c = FAM[slug]
@@ -344,18 +392,8 @@ def role_page(slug, live, allstats):
              f"300+ paid buyers.")
 
     # live block
-    rows_html = ''
-    for r in lv['rows']:
-        meta = [x for x in (r['exp'], r['pay']) if x]
-        brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
-        rows_html += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}" tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
-                      f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
-                      f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src">{e(r["src"])}</span>{brand}</td>'
-                      f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
     newest = f' · newest {dm(lv["newest"])}' if lv.get('newest') and lv['rows'] else ''
-    table = (f'''<div class="live-scroll"><table class="live-table jobs-live-table">
-<thead><tr><th class="live-date">Posted</th><th class="live-co">Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
-<tbody>{rows_html}</tbody></table></div><p class="swipe-note">Swipe to see all columns →</p>''' if rows_html else '')
+    table = live_table(lv['rows'])
     live_html = f'''<section class="live-roles jobs-live" aria-label="Newest {e(c['name'])} roles from the paid sheet">
 <div class="live-head"><div>
 <div class="live-tag"><i class="live-dot"></i>Newest roles</div>
@@ -486,8 +524,9 @@ def hub_page(live, allstats):
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Pick a role to see the newest ones, what they pay and who hired before.</p>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 300+ people have paid for.</p>
+{mini_live(newest_mix(live), 'Newest roles', 'The newest opening in each role type')}{cta_block()}
 <div class="role-grid">{cards}</div>
-{cta_block()}{proof()}{WEEKLY}
+{proof()}{WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
 ''' + foot(live))
@@ -526,6 +565,7 @@ def salary_guide(live, allstats):
 <div class="detail-section"><h2>By experience</h2>
 <p>Grouped by the minimum years the post asked for.</p>
 {pay_table(by_band, 'Experience asked')}</div>
+{mini_live(newest_with_pay(live), 'Newest roles that list pay', 'The tracker shows pay on every role that lists it', 'pay')}{cta_block(cta='guide_mid')}
 <div class="detail-section"><h2>By city</h2>
 {pay_table(by_city, 'City')}</div>
 <div class="detail-section"><h2>Founder's Office vs similar roles</h2>
@@ -582,6 +622,7 @@ def what_is_guide(live, allstats):
 <p>Most titles are just "Founder's Office" or "Founder's Office Associate". About {pct(n_tag, len(fo))}% name a focus area. The most common, up to {dmy(CUT)}:</p>
 <ul>{tag_list}</ul>
 <p style="margin-top:1rem;">So the role leans commercial. Expect growth, strategy and operations work far more often than product or finance.</p></div>
+{mini_live(live.get('founders-office', {}).get('rows', [])[:3], "Hiring right now", f"{live.get('founders-office', {}).get('week', 0)} new Founder's Office roles this week")}{cta_block(cta='guide_mid')}
 <div class="detail-section"><h2>Who gets hired</h2>
 <div class="stat-grid">
 <div class="stat-card"><p class="stat-h">Experience asked</p>{bars(band_pairs, s['nband'])}<p class="stat-note">By the minimum years in the post.</p></div>
@@ -678,6 +719,7 @@ def report_page(live, allstats):
 <div class="detail-section"><h2>By role</h2>
 <div class="live-scroll"><table class="live-table guide-table"><thead><tr><th>Role</th><th>{mlabel(cur)}</th><th>{mlabel(last)}</th><th>Change</th><th>Median listed pay (3 months)</th></tr></thead><tbody>{role_rows}</tbody></table></div>
 <p class="stat-note">Pay uses the 3 months to {mlabel(cur)}, because few posts list pay.</p></div>
+<p class="jobs-mid-line">Every one of these {n_cur:,} roles is in the tracker, with the company name and apply link.</p>{cta_block(cta='report_mid')}
 <div class="detail-section"><h2>Roles per month</h2>{bars_raw(mbars)}
 <p class="stat-note" style="margin-top:0.75rem;">From {mlabel(months[0])}. Earlier months had fewer sources, so they aren't comparable. On 20 Nov 2026 LinkedIn changed how its job search matches titles, which added some Strategy and Growth roles, so read month-on-month changes as rough.</p></div>
 <div class="detail-section"><h2>Where and who, in {mlabel(cur)}</h2>

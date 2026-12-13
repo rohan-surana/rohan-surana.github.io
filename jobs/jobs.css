@@ -82,3 +82,17 @@
 .detail-section .bar-list-wide li { grid-template-columns: 4.5rem 1fr 3.2rem; }
 /* phones: let the Company header show in full (was clipped to 'COMPAN') */
 @media (max-width: 600px) { .jobs-live-table th.live-co { max-width: none; overflow: visible; white-space: nowrap; } }
+/* hub + guides + report (2026-12-13): small newest-roles box, mid-page button, 2-column role cards on phones */
+.jobs-live-mini { margin: 0.5rem 0 1.25rem; }
+.jobs-mid-line { font-weight: 600; color: var(--ink); margin: 0.5rem 0 0.75rem; }
+@media (max-width: 600px) {
+  .role-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .role-card { padding: 0.8rem 0.85rem; }
+  .role-card-h { font-size: 1rem; line-height: 1.25; }
+  .role-card-n { font-size: 1.3rem; margin-top: 0.3rem; }
+  .role-card-n span { display: block; font-size: 0.78rem; }
+  .role-card-meta { display: none; }
+}
+/* salary guide box: pay pill stays visible on phones (other source pills are hidden there) */
+@media (max-width: 600px) { .jobs-live-table .live-role > .live-pay { display: inline-block; font-weight: 700; } }
+@media (min-width: 601px) { .jobs-live-table .live-role > .live-pay { display: none; } }
