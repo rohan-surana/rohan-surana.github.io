@@ -241,8 +241,8 @@ QUOTES = {
     'rachana': ("… It also helped me discover roles that I might not have found otherwise and apply to them faster.", "Rachana | BTech, IIT Kharagpur"),
     'lakshay': ("I referred these to people I know and around 7-9 of them got placed.", "Lakshay, MBA"),
 }
-QUOTE_FOR = {'founders-office': 'vansh', 'chief-of-staff': 'lakshay', 'program-manager': 'rachana', 'strategy-bizops': 'bcg',
-             'growth-marketing': 'shreya', 'category-manager': 'rachana'}
+QUOTE_FOR = {'founders-office': 'vansh', 'chief-of-staff': 'lakshay', 'program-manager': 'bcg', 'strategy-bizops': 'bcg',
+             'growth-marketing': 'shreya', 'category-manager': 'vansh'}
 
 
 def proof(key='vansh'):
@@ -340,12 +340,8 @@ def role_page(slug, live, allstats):
             f"{s['archive']:,} past roles with company names, updated daily.")
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
-    top_c = [n for n, _ in s['cities'] if n not in ('Other', 'Remote')][:2]
-    hero_line = f"{month:,} {e(c['name'])} roles were posted in the last 30 days, {week} of them this week."
-    if len(top_c) == 2: hero_line += f" Most are in {top_c[0]} and {top_c[1]}"
-    hero_line += (f", and the median listed pay is {fmt(s['pay']['med'])} LPA." if s['pay'] else '.')
-    about = (f"I'm <a href=\"/\">Rohan</a>. Every day I collect {e(c['scope'])} roles from founder posts and LinkedIn Jobs into one Google Sheet that 300+ people have paid for. "
-             f"Below: the newest ones (company names stay in the sheet), then all {s['archive']:,} older roles since {dmy(s['first'])}, company names included, free to browse.")
+    about = (f"Collected daily from founder posts and LinkedIn Jobs by <a href=\"/\">Rohan</a>. "
+             f"300+ paid buyers.")
 
     # live block
     rows_html = ''
@@ -467,7 +463,7 @@ def role_page(slug, live, allstats):
     page = (head(f"{c['title']} | Rohan Surana", desc, path, ld_script(crumb_ld, faq_ld))
             + f'<div class="detail-wrap jobs-page">\n{crumb_html}\n'
             + f'<p class="detail-tag">Updated daily &middot; {dmy(TODAY)}</p>\n<h1 class="detail-h1">{e(c["h1"])}</h1>\n'
-            + f'<p class="detail-sub">{hero_line}</p>\n<p class="jobs-about">{about}</p>\n'
+            + f'<p class="jobs-about">{about}</p>\n'
             + live_html + cta_block() + proof(QUOTE_FOR[slug]) + weekly(slug, f"<strong>Not ready to buy?</strong> Get the 5 best {e(c['name'])} roles free every Monday.", 'weeklyForm', 'role_page')
             + data_html + sub_html + arch_html + faq + service_card(SERVICE_FOR[slug]) + hire_card(c['name']) + rel_html
             + '</div>\n' + foot(live))
@@ -689,8 +685,8 @@ def report_page(live, allstats):
 <div class="stat-card"><p class="stat-h">Cities</p>{bars(city_pairs, sum(cc.values()))}<p class="stat-note">Share of roles that named a location.</p></div>
 <div class="stat-card"><p class="stat-h">Experience asked</p>{bars(band_pairs, sum(bands.values()))}<p class="stat-note">By the minimum years in the post.</p></div>
 </div></div>
-<div class="detail-section"><h2>Most active hirers, {mlabel(comp)}</h2>
-<p>Companies with the most operator openings that month (recruiting agencies left out). Company names are published once they're a month old.</p>
+<div class="detail-section"><h2>Most active hirers (company names shown one month behind)</h2>
+<p>{mlabel(comp)}: the companies with the most operator openings (recruiting agencies left out). Company names go public once roles are a month old, so this list runs a month behind the rest of the report.</p>
 <div class="live-scroll"><table class="live-table guide-table"><thead><tr><th>#</th><th>Company</th><th>Openings</th></tr></thead><tbody>{top_rows}</tbody></table></div></div>
 <div class="detail-section"><h2>Use this data</h2><ul>
 <li><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay since {mlabel(min(r[1] for r in rows if r[5]))}, by role type, month, city and experience. No company names.</li>
