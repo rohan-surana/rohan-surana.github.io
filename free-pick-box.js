@@ -4,7 +4,8 @@
    Rules that keep it from feeling like a gate:
    - Shown only after the visitor's own tap, never on load, scroll, timer or exit.
    - Both choices open the role. Skipping is a clearly visible text link, never hidden or delayed.
-   - Shown once per visitor. After any choice (or a close), free picks open straight away.
+   - Shown once per visit (sessionStorage): after a skip or close, the rest of that visit opens picks straight away;
+     the next visit asks again. Never shown again after a signup (localStorage).
    - Never shown to people already on the Monday list (localStorage weeklySignedUp, set by weekly-signup.js).
    - No autofocus on the email field, so the phone keyboard doesn't jump up over the box.
    Both buttons are real <a target=_blank> links, so the tap itself opens the role: no popup blocker,
@@ -20,6 +21,9 @@
   var SUBS='800+';
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k){ try{ localStorage.setItem(k,'1'); }catch(e){} }
+  /* skip/close memory lasts only this visit */
+  function seen(){ try{ return sessionStorage.getItem(SEEN); }catch(e){ return null; } }
+  function markSeen(){ try{ sessionStorage.setItem(SEEN,'1'); }catch(e){} }
   function ga(name,extra){ if(typeof window.gtag==='function') gtag('event',name,extra||{}); }
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 
@@ -78,20 +82,20 @@
       try{ fetch(KIT,{ method:'POST', headers:{ 'Accept':'application/json' }, body:body, keepalive:true })
         .then(function(r){ if(!r.ok) throw 0; ga('email_signup',{ form:'weekly_5_roles', role:'', position:'free_pick', page_path:location.pathname }); })
         .catch(function(){ ga('email_signup_failed',{ form:'weekly_5_roles', role:'', position:'free_pick', page_path:location.pathname }); }); }catch(_){}
-      set(SIGNED); set(SEEN);
+      set(SIGNED); markSeen();
       ga('free_pick_box_choice',{ choice:'signup', company:d.co, role:d.role });
       document.dispatchEvent(new CustomEvent('weekly:signedup'));
       close(); onOpened('signup');
     });
     no.addEventListener('click',function(){
-      set(SEEN);
+      markSeen();
       ga('free_pick_box_choice',{ choice:'skip', company:d.co, role:d.role });
       close(); onOpened('skip');
     });
     /* Enter in the email field = the main button (still a real tap-driven link click) */
     input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); yes.click(); } });
     input.addEventListener('input',function(){ err.textContent=''; });
-    function dismiss(){ set(SEEN); ga('free_pick_box_choice',{ choice:'close', company:d.co, role:d.role }); close(); }
+    function dismiss(){ markSeen(); ga('free_pick_box_choice',{ choice:'close', company:d.co, role:d.role }); close(); }
     x.addEventListener('click',dismiss);
     wrap.addEventListener('click',function(e){ if(e.target===wrap) dismiss(); });
 
@@ -107,7 +111,7 @@
   window.freePickBox={
     /* returns true when the box took over the tap (the caller then cancels the normal link open) */
     maybe:function(d,onOpened,week){
-      if(wrap||get(SIGNED)||get(SEEN)||!d||!d.link) return false;
+      if(wrap||get(SIGNED)||seen()||!d||!d.link) return false;
       show(d,onOpened||function(){},week); return true;
     }
   };
