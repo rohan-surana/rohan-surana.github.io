@@ -1,8 +1,13 @@
 /* Live strip of the newest tracker rows (2026-12-08; free picks + brand tags 2026-12-09).
-   Reads a published CSV of the "Website Teaser (Public)" sheet. The main rows hold only safe fields
+   Reads the "Website Teaser (Public)" sheet's live feed. Since 2026-12-16 it first reads this site's own
+   hourly copy (/data/live-roles.csv, written by .github/workflows/live-roles.yml), which loads in ~0.1 s.
+   If that copy is missing, broken, or its newest role is more than ~2 days old, it falls back to Google's
+   published CSV (which randomly stalls 5-9 s), sending a second request after 2.5 s and taking whichever
+   answers first. GA live_roles_shown has source=site|google; live_roles_failed has the reason.
+   The main rows hold only safe fields
    (no company names, no links) and are shown blurred. The "free_source" block holds 2 deliberate
    free picks from the batch before the newest one, with startup name and LinkedIn link.
-   The strip shows placeholder rows while loading. If the CSV can't load within 8 s, looks broken,
+   The strip shows placeholder rows while loading. If no feed loads within 15 s, both look broken,
    or the newest role is more than 3 days old, the strip is hidden (also hidden when JavaScript is off,
    via <noscript>). If only the free picks look wrong, they are dropped and the rest still shows. */
 (function(){
@@ -12,8 +17,11 @@ var src=box.getAttribute('data-src');
 /* The strip shows placeholder rows from first paint. On any failure it is hidden. */
 var done=false;
 function showFallback(){ if(done) return; done=true; box.hidden=true; }
-if(!src||!window.fetch){ showFallback(); return; }
-var TIMEOUT_MS=8000, timer=setTimeout(showFallback,TIMEOUT_MS);
+var SITE_SRC=box.getAttribute('data-site-src')||'/data/live-roles.csv';
+function ga(name,extra){ if(typeof window.gtag==='function') gtag('event',name,extra||{}); }
+function fail(reason){ clearTimeout(timer); if(done) return; ga('live_roles_failed',{ reason:reason }); showFallback(); }
+if(!window.fetch){ showFallback(); return; }
+var TIMEOUT_MS=15000, timer=setTimeout(function(){ fail('timeout'); },TIMEOUT_MS), loadedFrom='';
 var MAX_AGE_DAYS=3, MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function parseCSV(t){
@@ -98,9 +106,9 @@ function metaM(type,date){
   return m;
 }
 
-fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
-.then(function(r){ if(!r.ok) throw 0; return r.text(); })
-.then(function(text){
+/* Parses, checks and draws the strip. Throws (before touching the page) if the feed looks wrong:
+   'stale' when the newest role is older than maxAge days (+1 for the time of day), 0 otherwise. */
+function build(text,maxAge){
   var rows=parseCSV(text), meta={}, data=[], free=[], mode='meta';
   rows.forEach(function(r){
     if(r[0]==='source'){ mode='rows'; return; }
@@ -128,7 +136,7 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
   var count=parseInt(meta.count_7d,10), count30=parseInt(meta.count_30d,10), latest=toDate(meta.latest);
   if(!latest||!(count>0)||data.length<3) throw 0;
   var age=(Date.now()-latest.getTime())/864e5;
-  if(age>MAX_AGE_DAYS+1) throw 0;
+  if(age>maxAge+1) throw 'stale';
 
   if(done) return;
   var big=count30>count?count30:count;
@@ -202,7 +210,30 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
   if(free.length){ var ft=box.querySelector('[data-live="foot"]'); if(ft) ft.textContent='Free picks are a day behind. The newest roles, with names and links, are in the paid sheet.'; }
   done=true; clearTimeout(timer);
   box.classList.remove('is-loading'); box.removeAttribute('aria-busy');
-  if(typeof window.gtag==='function') gtag('event','live_roles_shown',{ count_7d:count, count_30d:count30||0, free_picks:free.length });
-})
-.catch(function(){ clearTimeout(timer); showFallback(); });
+  ga('live_roles_shown',{ count_7d:count, count_30d:count30||0, free_picks:free.length, source:loadedFrom });
+}
+
+function getText(url,opts){ return fetch(url,opts).then(function(r){ if(!r.ok) throw 'http'; return r.text(); }); }
+/* Fallback: Google's published CSV. The t= value changes every 5 minutes (not every request), so Google
+   can serve its cached copy. A second request goes out after 2.5 s; whichever answers first wins. */
+function fromGoogle(){
+  if(!src){ fail('no_src'); return; }
+  var url=src+(src.indexOf('?')>-1?'&':'?')+'t='+Math.floor(Date.now()/3e5), settled=false, errs=0, last='';
+  function attempt(){
+    return getText(url,{ cache:'no-store' }).then(function(t){
+      if(settled||done) return;
+      loadedFrom='google'; build(t,MAX_AGE_DAYS); settled=true;
+    }).catch(function(e){
+      if(settled||done) return;
+      last=e==='stale'?'stale':'google_error';
+      if(++errs>=2){ settled=true; fail(last); }
+    });
+  }
+  attempt();
+  setTimeout(function(){ if(!settled&&!done) attempt(); },2500);
+}
+/* 1) this site's hourly copy; fresh enough when the newest role is from yesterday or today */
+getText(SITE_SRC,{ cache:'no-cache' })
+  .then(function(t){ if(done) return; loadedFrom='site'; build(t,1); })
+  .catch(function(){ if(!done) fromGoogle(); });
 })();

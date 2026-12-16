@@ -1,0 +1,36 @@
+# Hourly copy of the tracker page's live-roles feed onto this site (data/live-roles.csv), so visitors
+# never wait on Google's published-CSV endpoint. Commits only when roles or counts changed (~twice a day).
+# If the fetch or the check fails, the old file stays, the run fails (GitHub emails the owner),
+# and the page falls back to the Google feed on its own.
+name: Live roles snapshot
+on:
+  schedule:
+    - cron: '23 * * * *'   # every hour at :23
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-commits      # shared with the SEO nightly job, so the two never push over each other
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python _live/snapshot.py
+        env:
+          TZ: Asia/Kolkata
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain data/live-roles.csv)" ]; then
+            git config user.name "live-roles-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/live-roles.csv
+            git commit -m "Live roles: refresh snapshot"
+            git pull --rebase
+            git push
+          fi
