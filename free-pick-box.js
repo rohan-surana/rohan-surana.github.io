@@ -4,8 +4,8 @@
    Rules that keep it from feeling like a gate:
    - Shown only after the visitor's own tap, never on load, scroll, timer or exit.
    - Both choices open the role. Skipping is a clearly visible text link, never hidden or delayed.
-   - Shown once per visit (sessionStorage): after a skip or close, the rest of that visit opens picks straight away;
-     the next visit asks again. Never shown again after a signup (localStorage).
+   - Shown on every free-pick tap, both picks, every visit (since 2026-12-16, Rohan's call; it was once per visit).
+     Never shown again after a signup (localStorage).
    - Never shown to people already on the Monday list (localStorage weeklySignedUp, set by weekly-signup.js).
    - No autofocus on the email field, so the phone keyboard doesn't jump up over the box.
    Both buttons are real <a target=_blank> links, so the tap itself opens the role: no popup blocker,
@@ -111,7 +111,7 @@
   window.freePickBox={
     /* returns true when the box took over the tap (the caller then cancels the normal link open) */
     maybe:function(d,onOpened,week){
-      if(wrap||get(SIGNED)||seen()||!d||!d.link) return false;
+      if(wrap||get(SIGNED)||!d||!d.link) return false;
       show(d,onOpened||function(){},week); return true;
     }
   };
