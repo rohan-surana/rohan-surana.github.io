@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: '23 * * * *'   # every hour at :23
   workflow_dispatch:
+  push:                    # also runs once whenever this file itself changes (kick-start, 2026-12-16).
+    branches: [main]       # The job's own commits use GITHUB_TOKEN, which never triggers workflows, so no loop.
+    paths: ['.github/workflows/live-roles.yml']
 permissions:
   contents: write
 concurrency:
