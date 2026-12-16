@@ -1,49 +1,49 @@
 family,kind,date,role,experience,pay,location,source,brand
-founders-office,count7,87,,,,,,
-founders-office,count30,451,,,,,,
-founders-office,row,15-12-2026,Founder's Office Management,1–2 years,"₹20,000/month",Bangalore (Hybrid),Founder post,0
-founders-office,row,15-12-2026,Founder's Office,1+ year (content),,Bengaluru or Gurugram (On-site),Founder post,0
-founders-office,row,15-12-2026,Founder's Office – Strategy & Execution Associate,0–1 year (freshers welcome),,Hyderabad,Founder post,0
-founders-office,row,15-12-2026,Associate – Office of the CEO,2–6 years,,"Muzaffarnagar, Uttar Pradesh",Founder post,0
-founders-office,row,15-12-2026,Manager - Founder's Office - Strategy & Operations,2-5 years,,Bangalore,Founder post,0
-founders-office,row,15-12-2026,Founder’s Office – AI Growth & Sales Lead,1 – 4 Years,,India (Remote),LinkedIn job,0
-chief-of-staff,count7,21,,,,,,
-chief-of-staff,count30,103,,,,,,
-chief-of-staff,row,15-12-2026,Chief of Staff,6 to 8 years,,Noida (Work from Office),Founder post,3
+founders-office,count7,89,,,,,,
+founders-office,count30,452,,,,,,
+founders-office,row,16-12-2026,Founder's Office - Finance,4+ years of experience,25-35 LPA,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+founders-office,row,16-12-2026,Founder's Office Associate,2–6 years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,2
+founders-office,row,16-12-2026,Founder's Office Associate (Founder's Shadow),0 to 3 years of experience,₹4.8 to 6 lakh,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
+founders-office,row,16-12-2026,Founder's Office (2 positions),2-5 years,,Chandigarh,Founder post,0
+founders-office,row,16-12-2026,Founder's Office (Marketing),3–5 Years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+founders-office,row,16-12-2026,Founder’s Office & Logistics Operations,4-5 YEARS Relevant experience,,"Mani Majra, Chandigarh, India (On-site)",LinkedIn job,0
+chief-of-staff,count7,19,,,,,,
+chief-of-staff,count30,101,,,,,,
+chief-of-staff,row,16-12-2026,Chief of Staff,4-8 years,,Kolkata,Founder post,0
+chief-of-staff,row,16-12-2026,Chief of Staff to the CEO,7-10 years of experience,₹18–24 LPA,"Noida, Uttar Pradesh, India (On-site)",LinkedIn job,0
 chief-of-staff,row,15-12-2026,Senior Manager / Chief of Staff,6–8 years,,Noida (Work from Office),Founder post,3
 chief-of-staff,row,15-12-2026,Chief of Staff – Founder's Office,5–7+ years,,Delhi NCR,Founder post,0
 chief-of-staff,row,14-12-2026,Chief of Staff – CBO's Office,3–8 years,,Bangalore,Founder post,0
 chief-of-staff,row,14-12-2026,Chief of Staff - US Shift,,,"Hyderabad, Telangana, India (On-site)",LinkedIn job,0
-chief-of-staff,row,11-12-2026,Chief of Staff – Finance (Finance Operations & AI Automation),3 to 8 years,,"South Delhi, Delhi, India (On-site)",LinkedIn job,0
-program-manager,count7,32,,,,,,
+program-manager,count7,37,,,,,,
 program-manager,count30,174,,,,,,
-program-manager,row,15-12-2026,Program Associate (Venture Building),0-2 years,,Bengaluru (On-site),Founder post,2
-program-manager,row,15-12-2026,Assistant Manager / Manager - Strategy & Program Management,2-4 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2
-program-manager,row,15-12-2026,Program Manager,2-7 years,,Bengaluru,Founder post,0
-program-manager,row,15-12-2026,Senior Program Manager,6+ years,,"Hyderabad, Telangana, India",LinkedIn job,0
-program-manager,row,15-12-2026,Program Management lead (India team),,,India,Founder post,0
-program-manager,row,15-12-2026,Sr. Program Manager,,,"Bengaluru, Karnataka, India (Remote)",LinkedIn job,0
-strategy-bizops,count7,65,,,,,,
-strategy-bizops,count30,310,,,,,,
-strategy-bizops,row,15-12-2026,Associate Manager – Business Strategy & Growth (CarTrade Tech)),0–3 years,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,3
-strategy-bizops,row,15-12-2026,Manager Corporate Strategy,5-11 years,32-45 LPA,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-strategy-bizops,row,15-12-2026,Strategy Consultant,Up to 4 years,,New Delhi,Founder post,0
-strategy-bizops,row,15-12-2026,Strategy & Operations Manager,,,India (Remote),LinkedIn job,2
-strategy-bizops,row,15-12-2026,Business Strategy Specialist,4-5 years of experience,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
-strategy-bizops,row,15-12-2026,Strategy & Business Transformation,5 years of relevant experience,,"Faridabad, Haryana, India (On-site)",LinkedIn job,0
-growth-marketing,count7,67,,,,,,
-growth-marketing,count30,385,,,,,,
-growth-marketing,row,15-12-2026,Founding Product & Growth Manager,3–5 years,15-20 LPA,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-growth-marketing,row,15-12-2026,B2C Revenue & Growth Associate,3-5 years,6-8 LPA,"Bengaluru, Bengaluru South, Bengaluru North, Bengaluru Rural District, Bengaluru East, Bangalore Rural (On-site, 7 postings)",LinkedIn job,0
-growth-marketing,row,15-12-2026,"Customer Success Growth Manager, Jaipur",5–8 years,₹6–9 LPA,"Jaipur, Rajasthan, India",LinkedIn job,0
-growth-marketing,row,15-12-2026,Growth Specialist,2–5 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2
-growth-marketing,row,15-12-2026,Growth Hacker – User Acquisition,3–6 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
-growth-marketing,row,15-12-2026,Growth Marketer,8+ years of experience,,"Jaipur, Rajasthan, India (On-site)",LinkedIn job,0
-category-manager,count7,31,,,,,,
+program-manager,row,16-12-2026,Program Manager - Last Mile Operations,3-5 years,,Gurugram,Founder post,3
+program-manager,row,16-12-2026,Program Manager - Strategy,4–6 years of experience,,"Bengaluru East, Karnataka, India (On-site)",LinkedIn job,2
+program-manager,row,16-12-2026,Program Manager,3+ years of Program Management experience,,"Gurugram, Haryana, India (On-site)",LinkedIn job,2
+program-manager,row,16-12-2026,Program Manager - Director's Office Team,4-6 years of relevant experience,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2
+program-manager,row,16-12-2026,Program Manager - Aerospace & Defense,6 to 10 years of experience,,"Chennai, Tamil Nadu, India",LinkedIn job,0
+program-manager,row,16-12-2026,Program Manager For Canada Opportunities,,,"Chennai, Tamil Nadu, India (On-site)",LinkedIn job,0
+strategy-bizops,count7,60,,,,,,
+strategy-bizops,count30,321,,,,,,
+strategy-bizops,row,16-12-2026,Senior Manager (Strategy and Operations),2-4 years of experience,,"Gurugram, Haryana, India (On-site)",LinkedIn job,3
+strategy-bizops,row,16-12-2026,Smart Generalist - Business Strategy & Operations,,,New Delhi,Founder post,3
+strategy-bizops,row,16-12-2026,AI Deployment Strategist,2+ years (preferred),,,Founder post,0
+strategy-bizops,row,16-12-2026,Strategy & Operations,,,,Founder post,2
+strategy-bizops,row,16-12-2026,Jr. Product Strategy Executive (Jewellery),1-2 years of experience,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
+strategy-bizops,row,16-12-2026,Strategy Manager,2–4 years of experience,,"Chennai, Tamil Nadu, India (On-site)",LinkedIn job,0
+growth-marketing,count7,62,,,,,,
+growth-marketing,count30,371,,,,,,
+growth-marketing,row,16-12-2026,B2C Revenue & Growth Associate,3-5 years of aggressive sales experience,6-8 LPA,"Bengaluru Rural District, Bengaluru South, Bengaluru, Bangalore Rural, Bengaluru East, Bengaluru North (On-site, 7 postings)",LinkedIn job,0
+growth-marketing,row,16-12-2026,Partnerships and Growth Manager,5+ years of relevant work experience,6-9 LPA,Mumbai Metropolitan Region (On-site),LinkedIn job,0
+growth-marketing,row,16-12-2026,AD - Growth Marketing (digital) - A leading ed-tech platform,6–10 years,25-35 LPA,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
+growth-marketing,row,16-12-2026,Executive - Business Growth,2–3 Years,,"Ahmedabad, Gujarat, India (On-site)",LinkedIn job,0
+growth-marketing,row,16-12-2026,Partnership and Growth,,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,0
+growth-marketing,row,16-12-2026,Digital Growth Lead [Ahmedabad candidates only · Full-time · On-site],,,India (On-site),LinkedIn job,0
+category-manager,count7,30,,,,,,
 category-manager,count30,154,,,,,,
-category-manager,row,15-12-2026,Senior Manager - Category Management (BPC),4+ Years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,3
-category-manager,row,15-12-2026,Category Manager,5 to 8 years of experience,,"Gurugram, Haryana, India (On-site)",LinkedIn job,2
-category-manager,row,15-12-2026,Product Manager - Category & Growth,3–5 years,,"Gurugram, Haryana, India (On-site)",LinkedIn job,0
-category-manager,row,15-12-2026,Product Category Manager,5–8 years,,"Mumbai, Maharashtra, India (On-site)",LinkedIn job,0
-category-manager,row,15-12-2026,Senior Category Sales Professionals,,,"Surat, Gujarat, India (On-site)",LinkedIn job,0
-category-manager,row,14-12-2026,Category Manager - Strategy & Operations,1–4 years,,Delhi & Bangalore,Founder post,3
+category-manager,row,16-12-2026,Senior Category Manager,,,Kolkata / Bangalore / Delhi / Hyderabad,Founder post,3
+category-manager,row,16-12-2026,Category,2 to 4 years of experience,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2
+category-manager,row,16-12-2026,Senior Category Manager - Fashion,5-7 years,,"Bengaluru, Karnataka, India (On-site)",LinkedIn job,2
+category-manager,row,16-12-2026,"Senior Category Manager, Poojan (P&L Owner)",5 to 8 years,,"Noida, Uttar Pradesh, India (On-site)",LinkedIn job,0
+category-manager,row,16-12-2026,Category Head Orthodontics,5–10 years of relevant experience,,"Bengaluru East, Karnataka, India (On-site)",LinkedIn job,0
+category-manager,row,16-12-2026,Category Head,,,Mumbai Metropolitan Region,Founder post,0
