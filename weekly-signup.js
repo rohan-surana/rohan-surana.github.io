@@ -15,6 +15,10 @@
     if(url){ var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.className='weekly-after'; a.textContent='Can’t wait? Read last Monday’s 5 roles →'; note.appendChild(document.createElement('br')); note.appendChild(a); }
   }
   var already=false; try{ already=!!localStorage.getItem(KEY); }catch(e){}
+  /* signed up through the free-pick box (free-pick-box.js): the page's other boxes stop asking */
+  document.addEventListener('weekly:signedup',function(){
+    [].forEach.call(forms,function(f){ if(!f.classList.contains('is-done')) done(f,"You're on the Monday list. Next email: Monday, 8 AM."); });
+  });
   [].forEach.call(forms,function(form){
     var input=form.querySelector('input[type=email]'), btn=form.querySelector('button'), note=form.querySelector('[data-weekly-note]');
     var role=form.getAttribute('data-role')||'', label=btn.textContent;

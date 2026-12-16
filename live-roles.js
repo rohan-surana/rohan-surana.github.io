@@ -155,12 +155,17 @@ fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'})
       var label=d.src==='LinkedIn job'?'View job ↗':'View post ↗';
       function mk(cls,text){
         var a=el('a',cls,text||label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
-        a.addEventListener('click',function(){
+        function opened(via){
           [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
           var note=box.querySelector('[data-live="foot"]');
-          if(note) note.textContent='That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
+          if(note) note.textContent=(via==='signup'?'✓ You’re on the Monday list. ':'')+'That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
           box.classList.add('live-nudged');
-          if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role });
+          if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role, via:via||'direct' });
+        }
+        a.addEventListener('click',function(e){
+          /* first free-pick tap: the Monday-email box opens first, and its buttons open the role (free-pick-box.js) */
+          if(window.freePickBox&&window.freePickBox.maybe(d,opened,count)){ e.preventDefault(); return; }
+          opened('direct');
         });
         return a;
       }
