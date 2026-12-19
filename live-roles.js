@@ -123,9 +123,11 @@ function build(text,maxAge){
   /* up to 3 founder posts + 2 LinkedIn jobs, skipping repeated titles and intern/fresher roles (the page says it isn't for freshers) */
   /* free picks: real name + a LinkedIn link only; anything odd drops the free rows, not the strip */
   free=free.filter(function(d){
-    return d.co && d.co.length<=60 && FREE_LINK.test(d.link) && !LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '))
+    return d.co && FREE_LINK.test(d.link) && !LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '))
       && !/intern|fresher|student/i.test(d.role+' '+d.exp);
   }).slice(0,2);
+  /* long names are shortened with "…" (was: over 60 chars dropped the pick, 2026-12-19) */
+  free.forEach(function(d){ if(d.co.length>40) d.co=d.co.slice(0,39).replace(/[\s,.&(-]+$/,'')+'\u2026'; });
   /* with free picks on top, 3 blurred rows (2 founder posts + 1 LinkedIn job) keep the price cards close */
   var seen={}, want=free.length?{ 'Founder post':2, 'LinkedIn job':1 }:{ 'Founder post':3, 'LinkedIn job':2 };
   data=data.filter(function(d){
