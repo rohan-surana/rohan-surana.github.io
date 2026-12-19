@@ -117,7 +117,8 @@ function build(text,maxAge){
     if(!(r[0]&&r[2])) return;
     var d={ src:r[0], date:toDate(r[1]), role:r[2], exp:cleanExp(r[3]), pay:String(r[4]||'').trim(), loc:cleanLoc(r[5]), brand:parseInt(r[6],10)||0 };
     if(mode==='rows') data.push(d);
-    else { d.co=String(r[7]||'').trim(); d.link=String(r[8]||'').trim(); free.push(d); }
+    /* company names sometimes carry a tagline ("Ridhira Group - Building World's largest ..."): keep the part before " - ", " – ", " — " or " | " */
+    else { d.co=String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(); d.link=String(r[8]||'').trim(); free.push(d); }
   });
   /* up to 3 founder posts + 2 LinkedIn jobs, skipping repeated titles and intern/fresher roles (the page says it isn't for freshers) */
   /* free picks: real name + a LinkedIn link only; anything odd drops the free rows, not the strip */
