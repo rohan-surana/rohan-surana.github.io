@@ -1,11 +1,11 @@
 {
  "founders-office": {
   "name": "Founder's Office",
-  "month": 464
+  "month": 457
  },
  "chief-of-staff": {
   "name": "Chief of Staff",
-  "month": 102
+  "month": 101
  },
  "program-manager": {
   "name": "Program Manager",
@@ -13,14 +13,14 @@
  },
  "strategy-bizops": {
   "name": "Strategy & BizOps",
-  "month": 332
+  "month": 327
  },
  "growth-marketing": {
   "name": "Growth & Marketing",
-  "month": 353
+  "month": 355
  },
  "category-manager": {
   "name": "Category Manager",
-  "month": 139
+  "month": 140
  }
 }
