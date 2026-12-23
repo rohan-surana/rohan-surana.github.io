@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python _seo/prep.py --fetch   # past roles 45+ days old from the Archive tab (2026-12-23)
+        env:
+          TZ: Asia/Kolkata
       - run: python _seo/build.py --fetch
         env:
           TZ: Asia/Kolkata
@@ -26,7 +29,13 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "seo-pages-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add jobs guides reports sitemap.xml _seo/live.csv _seo/count30.txt data/role-counts.json
+            git add jobs guides reports sitemap.xml _seo/live.csv _seo/count30.txt data/role-counts.json _seo/data.json _seo/fails_archive.txt _seo/fails_live.txt
             git commit -m "SEO pages: nightly refresh"
             git push
           fi
+      - name: Alert if a Google feed failed 2 nights running
+        run: |
+          for f in _seo/fails_archive.txt _seo/fails_live.txt; do
+            n=$(cat "$f" 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 2 ]; then echo "::error::$f: the Google CSV failed $n nights running; pages show older data"; exit 1; fi
+          done

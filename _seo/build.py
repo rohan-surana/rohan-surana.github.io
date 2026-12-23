@@ -65,8 +65,10 @@ def fetch_live():
         assert rows and rows[0][:2] == ['family', 'kind'] and len(rows) > 6
         (HERE / 'live.csv').write_text(txt, encoding='utf-8')
         print('live.csv refreshed', len(rows), 'rows')
+        (HERE / 'fails_live.txt').write_text('0')
     except Exception as ex:  # keep yesterday's file; the stale check below hides old rows
-        print('live fetch failed, keeping old file:', ex)
+        f = HERE / 'fails_live.txt'; n = int(f.read_text() or 0) + 1 if f.exists() else 1
+        f.write_text(str(n)); print(f'live fetch failed ({n} night(s) running), keeping old file:', ex)
 
 
 def load_live():
@@ -93,7 +95,7 @@ def load_live():
 
 
 # ---------------------------------------------------------------- stats
-ARCH = [dict(r, d=datetime.date.fromisoformat(r['d'])) for r in DATA['rows']]
+ARCH = [dict(r, d=datetime.date.fromisoformat(r['d']), brand=r.get('b', 0)) for r in DATA['rows']]
 STAT = [r for r in ARCH if not r.get('intern')]  # interns: listed, but not in stats
 RECENT = DATA['recent']  # [fam, city, band, src, lpa, yyyy-mm]
 
@@ -219,7 +221,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=6" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=7" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -494,20 +496,38 @@ def role_page(slug, live, allstats):
     arch = [r for r in ARCH if r['fam'] == slug][:CFG.get('archive_rows_per_page') or None]
     cities_in = Counter(city(r['loc']) for r in arch if city(r['loc']) and city(r['loc']) != 'Other')
     opts = ''.join(f'<option value="{e(n)}">{e(n)}</option>' for n, _ in cities_in.most_common(7))
-    arows = ''.join(
-        f'<tr data-city="{e(city(r["loc"]) or "")}"><td class="live-date">{dm(r["d"])}</td><td class="arch-co">{e(r["co"])}</td>'
-        f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src">{"Founder post" if r["src"] == "post" else "LinkedIn job"}</span></td>'
-        f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>'
-        for r in arch)
     oldest = dmy(arch[-1]['d']) if arch else ''
+    # best of the newest month in the archive, ranked like the hub and tracker page (2026-12-23)
+    pool = [r for r in arch if not r.get('intern') and r['d'] > CUT - datetime.timedelta(days=30)
+            and r['co'] and r['co'] != 'Stealth startup' and not AGENCY.search(r['co'])
+            and not re.match(r'(multiple|various|several|confidential|undisclosed)\b|.*\bvia\b', r['co'], re.I)]
+    best, seen = [], set()
+    for r in sorted(pool, key=lambda r: (showcase_score(r, None), r['d']), reverse=True):
+        k = re.sub(r'\s*\(.*', '', r['co']).strip().lower()  # one row per company
+        if k in seen: continue
+        seen.add(k); best.append(r)
+        if len(best) == 10: break
+    def arow(r):
+        star = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
+        return (f'<tr data-city="{e(city(r["loc"]) or "")}"><td class="live-date">{dm(r["d"])}</td><td class="arch-co">{e(r["co"])}</td>'
+                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src">{"Founder post" if r["src"] == "post" else "LinkedIn job"}</span>{star}</td>'
+                f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
+    arows = ''.join(arow(r) for r in arch)
+    best_html = (f'''<h3 class="arch-best-h">Best {len(best)} from {dm(CUT - datetime.timedelta(days=29))} to {dm(CUT)}</h3>
+<p class="arch-best-note">Ranked by well-known brand, listed pay, up to 4 years' experience and metro city.</p>
+<div class="live-scroll"><table class="live-table arch-table arch-best">
+<thead><tr><th class="live-date">Posted</th><th>Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
+<tbody>{''.join(arow(r) for r in best)}</tbody></table></div>
+<h3 class="arch-best-h">All past roles</h3>
+''' if len(best) >= 5 else '')
     arch_html = f'''<div class="detail-section" id="past-roles"><h2>Past {e(c['name'])} roles: who hired and what they asked for</h2>
-<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're over a month old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">tracker</a> the day they're posted.</p>
-<div class="arch-filter" role="search">
+<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're at least 6 weeks old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">tracker</a> the day they're posted.</p>
+{best_html}<div class="arch-filter" role="search">
 <label class="sr-only" for="archQ">Search past roles</label><input id="archQ" type="search" placeholder="Search company or role" autocomplete="off"/>
 <label class="sr-only" for="archCity">City</label><select id="archCity"><option value="">All cities</option>{opts}</select>
 <span class="arch-count" id="archCount" aria-live="polite">{len(arch):,} roles</span>
 </div>
-<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 5+ weeks old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
+<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 6+ weeks old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
 <div class="live-scroll arch-wrap"><table class="live-table arch-table" id="archTable">
 <thead><tr><th class="live-date">Posted</th><th>Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
 <tbody>{arows}</tbody></table></div>

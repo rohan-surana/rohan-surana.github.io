@@ -96,3 +96,8 @@
 /* salary guide box: pay pill stays visible on phones (other source pills are hidden there) */
 @media (max-width: 600px) { .jobs-live-table .live-role > .live-pay { display: inline-block; font-weight: 700; } }
 @media (min-width: 601px) { .jobs-live-table .live-role > .live-pay { display: none; } }
+
+/* Best past roles above the archive (2026-12-23) */
+.arch-best-h { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--ink); margin: 1.25rem 0 .35rem; }
+.arch-best-note { font-size: .85rem; color: var(--ink2); margin-bottom: .6rem; }
+.arch-best { margin-bottom: .5rem; }
