@@ -3,7 +3,7 @@
 name: SEO pages nightly
 on:
   schedule:
-    - cron: '0 16 * * *'   # 21:30 IST, after the 9 PM tracker update
+    - cron: '0 17 * * *'   # 22:30 IST: an hour after the 9 PM tracker update, before midnight even if GitHub starts late
   workflow_dispatch:
 permissions:
   contents: write
