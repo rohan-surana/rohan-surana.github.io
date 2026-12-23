@@ -268,7 +268,7 @@ QUOTE_FOR = {'founders-office': 'vansh', 'chief-of-staff': 'lakshay', 'program-m
 def proof(key='vansh'):
     q, who = QUOTES[key]
     return (f'<p class="jobs-proof"><span class="proof-stars" aria-label="5 out of 5 stars">★★★★★</span> "{e(q)}" '
-            f'<span class="jobs-proof-who">{e(who)} &middot; one of 300+ buyers</span></p>\n')
+            f'<span class="jobs-proof-who">{e(who)} &middot; one of 330+ buyers</span></p>\n')
 
 
 SERVICES = {
@@ -292,7 +292,7 @@ def service_card(key):
 
 def hire_card(name):
     return f'''<div class="detail-cross hire-card jobs-cross"><p class="cross-eyebrow">For founders &middot; free</p><p class="cross-title">Hiring for a {e(name)} role?</p>
-<p class="cross-text">Post your role free. It goes to 300+ startup operators.</p>
+<p class="cross-text">Post your role free. It goes to 330+ startup operators.</p>
 <div class="svc-actions"><a class="btn-line" href="https://forms.gle/2dQi9kU3ARfjGweB8" target="_blank" rel="noopener">Post your role free ↗</a></div></div>
 '''
 
@@ -435,7 +435,7 @@ def role_page(slug, live, allstats):
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
     about = (f"Collected daily from founder posts and LinkedIn Jobs by <a href=\"/\">Rohan</a>. "
-             f"300+ paid buyers.")
+             f"330+ paid buyers.")
 
     # live block
     newest = f' · newest {dm(lv["newest"])}' if lv.get('newest') and lv['rows'] else ''
@@ -535,7 +535,7 @@ def role_page(slug, live, allstats):
          f"{s['post_pct']}% come from founder and recruiter posts on LinkedIn, and the rest from LinkedIn Jobs. Many founder posts never reach a job board."),
         (c['extra_q'][0], c['extra_q'][1].format(fo_y=fmt(fo_y or 0), cos_y=fmt(cos_y or 0), cut=dmy(CUT), gtm=gtm_n)),
         ("Is this legit?",
-         "300+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night; older roles with company names are added once a month."),
+         "330+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night; older roles with company names are added once a month."),
     ]
     faq, faq_ld = faq_html(qs)
 
@@ -569,7 +569,7 @@ def hub_page(live, allstats):
 <p class="detail-tag">Updated daily &middot; {tot_w} new this week</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Pick a role to see the newest ones, what they pay and who hired before.</p>
-<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 300+ people have paid for.</p>
+<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{cta_block()}
 <div class="role-grid">{cards}</div>
 {proof()}{WEEKLY}
