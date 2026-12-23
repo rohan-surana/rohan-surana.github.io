@@ -160,7 +160,11 @@ document.addEventListener('click', function(e){
 <a class="back-link" href="/services/">← Back to Services</a>
 <p class="detail-tag">50+ new roles daily &middot; from ₹333/month</p>
 <h1 class="detail-h1">Startup Operator Roles Tracker</h1>
-<p class="detail-sub">Founder's Office, Chief of Staff and Growth roles, including founder posts that usually don't show up on LinkedIn Jobs, so you're among the first to apply.</p>
+<p class="detail-sub" id="heroSub">Founder's Office, Chief of Staff and Growth roles, including founder posts that usually don't show up on LinkedIn Jobs, so you're among the first to apply.</p>
+<script>/* Visitors from a /jobs role page (?role=slug): name their role and its 30-day count (2026-12-23). */
+(function(){var m=location.search.match(/[?&]role=([a-z-]+)/);if(!m)return;var el=document.getElementById('heroSub');
+fetch('/data/role-counts.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(c){var x=c[m[1]];if(!x||!x.month)return;
+el.textContent=x.month.toLocaleString('en-IN')+' '+x.name+' roles from the last 30 days are waiting, including founder posts that usually don\'t show up on LinkedIn Jobs.';}).catch(function(){});})();</script>
 <section class="live-roles is-loading" id="liveRoles" data-src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=0&amp;single=true&amp;output=csv" aria-busy="true" aria-label="Newest roles from the paid sheet">
 <div class="live-head">
 <div>

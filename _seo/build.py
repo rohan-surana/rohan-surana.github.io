@@ -329,7 +329,7 @@ def foot(live):
 </div>
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=5"></script>
-<script src="/jobs/jobs.js?v=3"></script>
+<script src="/jobs/jobs.js?v=4"></script>
 </body></html>
 '''
 
@@ -354,7 +354,7 @@ def lock_rows(rows, tag='src'):
     out = ''
     for r in rows:
         brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
-        out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}" tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
+        out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}"{f' data-fam="{r["fam"]}"' if r.get("fam") else ''} tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
                 f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
                 f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src{' live-pay' if tag == 'pay' else ''}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{brand}</td>'
                 f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
@@ -410,7 +410,7 @@ def newest_mix(live, n=5):
         dates = sorted({r['d'] for r in rows}, reverse=True)[:2]
         pool = [r for r in rows if r['d'] in dates]
         best = max(pool, key=lambda r: (showcase_score(r, dates[0]), r['d']))
-        picks.append((showcase_score(best, dates[0]), best))
+        picks.append((showcase_score(best, dates[0]), dict(best, fam=f)))
     return [r for _, r in sorted(picks, key=lambda x: (x[0], x[1]['d']), reverse=True)[:n]]
 
 
@@ -569,9 +569,9 @@ def hub_page(live, allstats):
 <p class="detail-tag">Updated daily &middot; {tot_w} new this week</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Pick a role to see the newest ones, what they pay and who hired before.</p>
-<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{cta_block()}
 <div class="role-grid">{cards}</div>
+<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
 {proof()}{WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
@@ -824,6 +824,11 @@ def main():
     if not csvp.exists() or csvp.read_text(encoding='utf-8') != new_csv: csvp.write_text(new_csv, encoding='utf-8', newline='\n')
     for path, page in pages:
         write(path, page)
+    # Role counts for the tracker page headline (?role=slug from the /jobs pages), 2026-12-23
+    rc = {s: {'name': FAM[s]['name'], 'month': live.get(s, {}).get('month', 0)} for s in ORDER if live.get(s, {}).get('month', 0) > 0}
+    rcp = ROOT / 'data' / 'role-counts.json'; rcp.parent.mkdir(parents=True, exist_ok=True)
+    new_rc = json.dumps(rc, ensure_ascii=False, indent=1) + '\n'
+    if not rcp.exists() or rcp.read_text(encoding='utf-8') != new_rc: rcp.write_text(new_rc, encoding='utf-8', newline='\n')
     sitemap([p for p, _ in pages])
 
 

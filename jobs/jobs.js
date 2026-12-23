@@ -6,9 +6,15 @@ var tt=document.getElementById('themeToggle');
 if(tt){ tt.onclick=function(){ var n=(document.documentElement.getAttribute('data-theme')||'light')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} }; }
 function ga(n,p){ p=p||{}; p.page_path=location.pathname; if(typeof window.gtag==='function') gtag('event',n,p); }
 var TRACKER='/services/startup-operator-roles-tracker';
+/* Role pages send their role to the tracker page, so its headline can name it (2026-12-23). */
+var ROLES=['founders-office','chief-of-staff','program-manager','strategy-bizops','growth-marketing','category-manager'];
+var PAGE_ROLE=(location.pathname.match(/^\/jobs\/([a-z-]+)/)||[])[1];
+if(ROLES.indexOf(PAGE_ROLE)<0) PAGE_ROLE='';
+function trackerFor(role){ return role?TRACKER+'?role='+role:TRACKER; }
+if(PAGE_ROLE) document.querySelectorAll('a[href="'+TRACKER+'"]').forEach(function(a){ a.setAttribute('href',trackerFor(PAGE_ROLE)); });
 document.addEventListener('click',function(ev){
   var t=ev.target; if(!t.closest) return;
-  var a=t.closest('a[href="'+TRACKER+'"]'); if(a) ga('jobs_cta_click',{cta:a.getAttribute('data-cta')||'other'});
+  var a=t.closest('a[href^="'+TRACKER+'"]'); if(a) ga('jobs_cta_click',{cta:a.getAttribute('data-cta')||'other'});
   var svc=t.closest('.jobs-cross a[href^="/services/"]'); if(svc) ga('service_click',{service:svc.getAttribute('href').split('/').pop()});
   var hire=t.closest('.hire-card a'); if(hire) ga('founder_post_click',{});
   var dl=t.closest('a[data-dl]'); if(dl) ga('file_download_click',{file:dl.getAttribute('data-dl')});
@@ -32,7 +38,7 @@ document.querySelectorAll('tr.lock-row').forEach(function(row){
     var tr=document.createElement('tr'); tr.className='lock-pop';
     var td=document.createElement('td'); td.colSpan=row.cells.length;
     td.innerHTML='<div class="lock-pop-in"><p>🔒 '+posted(row)+'The company name and apply link are in the tracker.</p>'+
-      '<a class="btn-main" href="'+TRACKER+'" data-cta="row_tap">Unlock all roles →</a></div>';
+      '<a class="btn-main" href="'+trackerFor(row.getAttribute('data-fam')||PAGE_ROLE)+'" data-cta="row_tap">Unlock all roles →</a></div>';
     tr.appendChild(td); row.parentNode.insertBefore(tr,row.nextSibling); openPop=tr;
     ga('row_tap',{role:(row.querySelector('.live-role-name')||{}).textContent||''});
   }
