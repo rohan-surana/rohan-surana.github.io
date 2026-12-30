@@ -46,9 +46,6 @@
     }
   }
 
-  /* 452 -> '450+', 1,234 -> '1,200+', 87 -> '80+'; under 20 (or missing) -> '' */
-  function roundDown(n){ n=parseInt(n,10); if(!(n>=20)) return ''; var step=n>=1000?100:n>=100?50:10; return (Math.floor(n/step)*step).toLocaleString('en-IN')+'+'; }
-
   function show(d,onOpened,week){
     lastFocus=document.activeElement;
     var isJob=d.src==='LinkedIn job';
@@ -57,28 +54,23 @@
     var x=el('button','fpb-x','×'); x.type='button'; x.setAttribute('aria-label','Close');
     var kicker=el('p','fpb-kicker',isJob?'Your job opens on LinkedIn next':'Your post opens on LinkedIn next');
     var role=el('p','fpb-role'); role.appendChild(el('strong',null,d.role)); role.appendChild(document.createTextNode(' · '+d.co));
-    var h=el('h2','fpb-title','Want 3 new startup roles every morning?'); h.id='fpbTitle'; h.tabIndex=-1;
-    /* "Founder's Office, Chief of Staff, Growth and Strategy roles, with direct apply links. Picked from 400+ posted
-       each week. Free." (only the numbers in bold). The weekly count comes from the live strip (count_7d), rounded down;
-       without it the "Picked from" sentence is left out. */
-    var sub=el('p','fpb-sub'), wk=roundDown(week);
-    function txt(t){ sub.appendChild(document.createTextNode(t)); }
-    txt('Founder\u2019s Office, Chief of Staff, Growth and Strategy roles, with direct apply links. ');
-    if(wk){ txt('Picked from '); sub.appendChild(el('strong',null,wk)); txt(' posted each week. '); }
-    txt('Free.');
+    /* Copy 30 Dec (his call: one number only, short button, headline tied to the role they tapped) */
+    var h=el('h2','fpb-title','Get roles like this every morning'); h.id='fpbTitle'; h.tabIndex=-1;
+    var sub=el('p','fpb-sub','3 new picks at 8 AM, each with a direct link. Free.');
     var lab=el('label','fpb-label','Your email'); lab.htmlFor='fpbEmail';
     var input=el('input','fpb-input'); input.id='fpbEmail'; input.type='email'; input.inputMode='email'; input.autocomplete='email'; input.placeholder='you@gmail.com';
     var err=el('p','fpb-err'); err.setAttribute('role','alert');
     function link(cls,text){ var a=el('a',cls,text); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow'; return a; }
-    var yes=link('fpb-yes','Send me 3 a day & open this role ↗');
-    var no=link('fpb-no','Just open the role');
-    var note=el('p','fpb-note'); note.appendChild(el('strong',null,SUBS)); note.appendChild(document.createTextNode(' subscribers \u00b7 Unsubscribe in 1 tap'));
+    var thing=isJob?'job':'post', skipText='Just open the '+thing;
+    var yes=link('fpb-yes','Email me & open the '+thing+' ↗');
+    var no=link('fpb-no',skipText);
+    var note=el('p','fpb-note'); note.appendChild(el('strong',null,SUBS)); note.appendChild(document.createTextNode(' people get it every morning \u00b7 Unsubscribe in 1 tap'));
 
     yes.addEventListener('click',function(e){
       var v=(input.value||'').trim();
       if(!EMAIL.test(v)){
         e.preventDefault();
-        err.textContent=v?'That email looks wrong. Check it, or tap “Just open the role” below.':'Add your email, or tap “Just open the role” below.';
+        err.textContent=v?'That email looks wrong. Check it, or tap “'+skipText+'” below.':'Add your email, or tap “'+skipText+'” below.';
         input.focus(); return;
       }
       /* the tap opens the link; the signup goes in the background and survives the tab switch */

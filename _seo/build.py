@@ -412,7 +412,7 @@ def foot(live, pay=False):
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=8"></script>
 <script src="/jobs/jobs.js?v=5"></script>
-<script src="/free-pick-box.js?v=8"></script>
+<script src="/free-pick-box.js?v=9"></script>
 <script src="/jobs/free-picks.js?v=4"></script>
 </body></html>
 '''
