@@ -17,12 +17,12 @@
   var already=false; try{ already=!!localStorage.getItem(KEY); }catch(e){}
   /* signed up through the free-pick box (free-pick-box.js): the page's other boxes stop asking */
   document.addEventListener('weekly:signedup',function(){
-    [].forEach.call(forms,function(f){ if(!f.classList.contains('is-done')) done(f,"You're on the list. 3 new roles every morning at 8 AM, Monday to Saturday."); });
+    [].forEach.call(forms,function(f){ if(!f.classList.contains('is-done')) done(f,"You're on the list. 3 new roles every morning at 8 AM."); });
   });
   [].forEach.call(forms,function(form){
     var input=form.querySelector('input[type=email]'), btn=form.querySelector('button'), note=form.querySelector('[data-weekly-note]');
     var role=form.getAttribute('data-role')||'', label=btn.textContent;
-    if(already){ done(form,"You're on the list. 3 new roles every morning at 8 AM, Monday to Saturday."); return; }
+    if(already){ done(form,"You're on the list. 3 new roles every morning at 8 AM."); return; }
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var v=(input.value||'').trim();
@@ -34,7 +34,7 @@
         .then(function(res){
           if(!res.ok || (res.j && res.j.status && res.j.status!=='success')) throw new Error('kit');
           try{ localStorage.setItem(KEY,'1'); }catch(e){}
-          [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Check your inbox now for a welcome email. Your first 3 roles land at 8 AM, Monday to Saturday.' : "You're on the list. 3 new roles every morning at 8 AM, Monday to Saturday."); });
+          [].forEach.call(forms,function(f){ done(f, f===form ? 'Done. Check your inbox now for a welcome email. Your first 3 roles land tomorrow at 8 AM.' : "You're on the list. 3 new roles every morning at 8 AM."); });
           ga('email_signup',{ form:form.getAttribute('data-form')||'weekly_5_roles', role:role, position:form.getAttribute('data-position')||'', page_path:location.pathname });
         })
         .catch(function(){
