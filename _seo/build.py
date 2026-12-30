@@ -681,7 +681,7 @@ def hub_page(live, allstats):
 {crumb_html}
 <p class="detail-tag">Updated daily &middot; {n30:,} roles in the last 30 days</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
-<p class="detail-sub">Founder's Office, Chief of Staff, Strategy and Growth roles at Indian startups, added daily.</p>
+<p class="detail-sub">Founder's Office, Chief of Staff, Growth and Strategy roles at Indian startups, from founder posts that never reach a job board, and from LinkedIn Jobs. Added daily.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
