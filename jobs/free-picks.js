@@ -55,12 +55,11 @@ function row(d,count){
   tr.appendChild(el('td','live-co',d.co));
   var role=el('td','live-role');
   role.appendChild(el('span','live-role-name',d.role));
-  role.appendChild(el('span','live-src live-src-free','Free pick'));
-  var mm=el('span','live-meta-m'); mm.appendChild(el('span','live-src live-src-free','Free'));
-  mm.appendChild(el('span','live-when',[dm(d.date),d.pay||d.exp].filter(Boolean).join(' \u00b7 '))); role.appendChild(mm);
+  role.appendChild(el('span','live-src live-src-free','Free pick')); role.appendChild(el('span','live-src live-src-extra',d.src==='LinkedIn job'?'LinkedIn job':'Founder post'));
+  var mm=el('span','live-meta-m'); mm.appendChild(el('span','live-src',d.src==='LinkedIn job'?'LinkedIn job':'Founder post'));
+  mm.appendChild(el('span','live-when',dm(d.date))); role.appendChild(mm);
   var a=el('a','live-open',d.src==='LinkedIn job'?'View job \u2197':'View post \u2197');
   a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
-  var wrap=el('span','free-open'); wrap.appendChild(a); role.appendChild(wrap);
   function opened(via){
     a.textContent='Opened \u2197';
     ga('free_role_click',{ company:d.co, role:d.role, via:via||'direct', page:PAGE });
@@ -71,12 +70,14 @@ function row(d,count){
   });
   tr.addEventListener('click',function(e){ if(!e.target.closest('a')) a.click(); });
   tr.appendChild(role);
+  var jl=el('td'); jl.appendChild(a); tr.appendChild(jl);
+  tr.appendChild(el('td',null,'\u2013'));
   tr.appendChild(el('td',null,d.exp||'\u2013'));
   tr.appendChild(el('td',null,d.pay||'\u2013'));
   tr.appendChild(el('td',null,cleanLoc(d.loc)||'\u2013'));
   return tr;
 }
-function group(text){ var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=6; tr.appendChild(td); return tr; }
+function group(text){ var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); return tr; }
 
 function draw(text){
   var meta={}, free=[], mode='meta';
@@ -105,7 +106,7 @@ function draw(text){
   var count=parseInt(meta.count_7d,10)||0, frag=document.createDocumentFragment();
   frag.appendChild(group('Free today \u00b7 '+TAP+' to open'));
   picks.forEach(function(d){ frag.appendChild(row(d,count)); });
-  frag.appendChild(group('Newest \u00b7 company names in the paid sheet'));
+  frag.appendChild(group('Newest roles \u00b7 '+TAP+' to unlock names and links'));
   tb.insertBefore(frag,tb.firstChild);
   ga('free_picks_shown',{ page:PAGE, n:picks.length });
 }

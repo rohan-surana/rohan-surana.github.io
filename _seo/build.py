@@ -221,7 +221,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=8" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=9" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -333,7 +333,7 @@ def foot(live):
 <script src="/weekly-signup.js?v=5"></script>
 <script src="/jobs/jobs.js?v=4"></script>
 <script src="/free-pick-box.js?v=7"></script>
-<script src="/jobs/free-picks.js?v=1"></script>
+<script src="/jobs/free-picks.js?v=2"></script>
 </body></html>
 '''
 
@@ -355,12 +355,11 @@ def bars(pairs, total):
 
 # ---------------------------------------------------------------- blurred rows (role pages, hub, guides)
 def meta_m(r, tag='src'):
-    """Phones hide the date/experience/pay/location columns (2026-12-30), so one line under the role carries
-    the tag (brand wins over source), the date and the pay (or experience when no pay)."""
+    """Phones hide the date column, so one line under the role carries the tag (brand wins over source) and the
+    date, as on the tracker page strip (2026-12-30)."""
     pill = ('<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2
             else f'<span class="live-src">{e(r["src"])}</span>')
-    bits = [dm(r['d'])] + ([r['pay']] if r['pay'] and tag != 'pay' else []) + ([r['exp']] if r['exp'] and not r['pay'] else [])
-    return f'<span class="live-meta-m">{pill}<span class="live-when">{e(" · ".join(bits))}</span></span>'
+    return f'<span class="live-meta-m">{pill}<span class="live-when">{dm(r["d"])}</span></span>'
 
 
 def lock_rows(rows, tag='src'):
@@ -369,7 +368,9 @@ def lock_rows(rows, tag='src'):
         brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
         out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}"{f' data-fam="{r["fam"]}"' if r.get("fam") else ''} tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
                 f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
-                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src{' live-pay' if tag == 'pay' else ''}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{brand}{meta_m(r, tag)}</td>'
+                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span>{brand}<span class="live-src{' live-pay' if tag == 'pay' else (' live-src-extra' if r.get('brand', 0) >= 2 else '')}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{meta_m(r, tag)}</td>'
+                f'<td><span class="live-lock">🔒 <span class="live-blur" aria-hidden="true">lnkd.in/xxxx</span></span></td>'
+                f'<td>{"" if r["src"] == "LinkedIn job" else '<span class="live-blur" aria-hidden="true">lnkd.in/xxxx</span>'}</td>'
                 f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
     return out
 
@@ -377,7 +378,7 @@ def lock_rows(rows, tag='src'):
 def live_table(rows, tag='src'):
     rows_html = lock_rows(rows, tag)
     return (f'''<div class="live-scroll"><table class="live-table jobs-live-table">
-<thead><tr><th class="live-date">Posted</th><th class="live-co">Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
+<thead><tr><th class="live-date">Date posted</th><th class="live-co">Startup</th><th>Role</th><th>Job link</th><th>Apply link</th><th>Experience</th><th>Pay range</th><th>Location</th></tr></thead>
 <tbody>{rows_html}</tbody></table></div><p class="swipe-note">Swipe to see all columns →</p>''' if rows_html else '')
 
 

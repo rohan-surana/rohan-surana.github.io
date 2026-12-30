@@ -5,7 +5,6 @@
 .crumbs a:hover { color: var(--accent); }
 .crumbs [aria-current] { color: var(--ink2); font-weight: 600; }
 .jobs-page > .live-roles { margin: 0 0 1.25rem; }
-.jobs-live-table { min-width: 720px; }
 .jobs-cta { margin: 1.25rem 0 0.5rem; gap: 0.75rem; }
 .jobs-cta .btn-main { text-decoration: none; }
 .detail-sub strong { color: var(--ink); }
@@ -54,7 +53,6 @@
   .detail-section .bar-list li { grid-template-columns: 7.5rem 1fr 2.4rem; }
   .arch-table .live-date { display: table-cell; }
   .arch-wrap { max-height: 560px; }
-  .jobs-live-table { min-width: 640px; }
   .buy-bar-note { display: none; }
 }
 /* cold-visitor pass (2026-12-11) */
@@ -102,15 +100,4 @@
 .arch-best-note { font-size: .85rem; color: var(--ink2); margin-bottom: .6rem; }
 .arch-best { margin-bottom: .5rem; }
 
-/* Phones (2026-12-30): the newest-roles tables show company + role only; date, tag and pay sit on one line under
-   the role (build.py meta_m), so nothing hides behind a swipe. Free picks (free-picks.js) use the same layout. */
-@media (max-width: 600px) {
-  .jobs-live-table { min-width: 0; }
-  .jobs-live-table thead th:nth-child(1), .jobs-live-table thead th:nth-child(n+4),
-  .jobs-live-table tr.lock-row td:nth-child(1), .jobs-live-table tr.lock-row td:nth-child(n+4),
-  .jobs-live-table tr.live-free td:nth-child(1), .jobs-live-table tr.live-free td:nth-child(n+4) { display: none; }
-  .jobs-live .swipe-note { display: none; }
-  .jobs-live-table .live-co { width: 34%; }
-}
-.free-open { display: block; margin-top: 0.3rem; }
-@media (max-width: 600px) { .jobs-live-table .live-meta-m { flex-wrap: wrap; row-gap: 0.2rem; } .jobs-live-table .live-meta-m .live-src { white-space: nowrap; } }
+/* Newest-roles tables use the tracker page strip layout (8 columns, swipe on phones; 2026-12-30). */
