@@ -155,7 +155,7 @@ function build(text,maxAge){
   /* one line only (his call, 30 Dec): the 30-day total; rows show plain dates */
   if(wk) wk.hidden=true;
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
-  /* sticky buy bar line ('2,000+ roles this month' until the sheet answers) */
+  /* sticky buy bar line ('2,000+ roles in 30 days' until the sheet answers) */
   if(count30>0) [].forEach.call(document.querySelectorAll('[data-bar-count]'),function(x){ x.textContent=fmtN(count30); });
   var tb=box.querySelector('tbody'); tb.innerHTML='';
   function group(text){
