@@ -221,7 +221,7 @@ def head(title, desc, path, extra_ld=''):
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=7" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=8" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -332,6 +332,8 @@ def foot(live):
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=5"></script>
 <script src="/jobs/jobs.js?v=4"></script>
+<script src="/free-pick-box.js?v=7"></script>
+<script src="/jobs/free-picks.js?v=1"></script>
 </body></html>
 '''
 
@@ -352,13 +354,22 @@ def bars(pairs, total):
 
 
 # ---------------------------------------------------------------- blurred rows (role pages, hub, guides)
+def meta_m(r, tag='src'):
+    """Phones hide the date/experience/pay/location columns (2026-12-30), so one line under the role carries
+    the tag (brand wins over source), the date and the pay (or experience when no pay)."""
+    pill = ('<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2
+            else f'<span class="live-src">{e(r["src"])}</span>')
+    bits = [dm(r['d'])] + ([r['pay']] if r['pay'] and tag != 'pay' else []) + ([r['exp']] if r['exp'] and not r['pay'] else [])
+    return f'<span class="live-meta-m">{pill}<span class="live-when">{e(" · ".join(bits))}</span></span>'
+
+
 def lock_rows(rows, tag='src'):
     out = ''
     for r in rows:
         brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
         out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}"{f' data-fam="{r["fam"]}"' if r.get("fam") else ''} tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
                 f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
-                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src{' live-pay' if tag == 'pay' else ''}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{brand}</td>'
+                f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span><span class="live-src{' live-pay' if tag == 'pay' else ''}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{brand}{meta_m(r, tag)}</td>'
                 f'<td>{e(r["exp"]) or "–"}</td><td>{e(r["pay"]) or "–"}</td><td>{e(short_loc(r["loc"])) or "–"}</td></tr>')
     return out
 
@@ -521,13 +532,13 @@ def role_page(slug, live, allstats):
 <h3 class="arch-best-h">All past roles</h3>
 ''' if len(best) >= 5 else '')
     arch_html = f'''<div class="detail-section" id="past-roles"><h2>Past {e(c['name'])} roles: who hired and what they asked for</h2>
-<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're at least 6 weeks old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">tracker</a> the day they're posted.</p>
+<p>All {len(arch):,} roles from {oldest} to {dmy(CUT)}, with company names. Scroll the table or search it. They're at least 30 days old, so most are closed or deep in applicants. Use them to see who hires for this role, what they ask for and what they pay. New roles go into the <a href="{TRACKER}" data-cta="archive_intro">tracker</a> the day they're posted.</p>
 {best_html}<div class="arch-filter" role="search">
 <label class="sr-only" for="archQ">Search past roles</label><input id="archQ" type="search" placeholder="Search company or role" autocomplete="off"/>
 <label class="sr-only" for="archCity">City</label><select id="archCity"><option value="">All cities</option>{opts}</select>
 <span class="arch-count" id="archCount" aria-live="polite">{len(arch):,} roles</span>
 </div>
-<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 6+ weeks old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
+<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 30+ days old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
 <div class="live-scroll arch-wrap"><table class="live-table arch-table" id="archTable">
 <thead><tr><th class="live-date">Posted</th><th>Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
 <tbody>{arows}</tbody></table></div>
@@ -588,7 +599,7 @@ def hub_page(live, allstats):
 {crumb_html}
 <p class="detail-tag">Updated daily &middot; {tot_w} new this week</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
-<p class="detail-sub">{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Pick a role to see the newest ones, what they pay and who hired before.</p>
+<p class="detail-sub">Founder's Office, Chief of Staff, Strategy and Growth roles at Indian startups, added daily.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{cta_block()}
 <div class="role-grid">{cards}</div>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>

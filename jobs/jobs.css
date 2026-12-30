@@ -101,3 +101,16 @@
 .arch-best-h { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--ink); margin: 1.25rem 0 .35rem; }
 .arch-best-note { font-size: .85rem; color: var(--ink2); margin-bottom: .6rem; }
 .arch-best { margin-bottom: .5rem; }
+
+/* Phones (2026-12-30): the newest-roles tables show company + role only; date, tag and pay sit on one line under
+   the role (build.py meta_m), so nothing hides behind a swipe. Free picks (free-picks.js) use the same layout. */
+@media (max-width: 600px) {
+  .jobs-live-table { min-width: 0; }
+  .jobs-live-table thead th:nth-child(1), .jobs-live-table thead th:nth-child(n+4),
+  .jobs-live-table tr.lock-row td:nth-child(1), .jobs-live-table tr.lock-row td:nth-child(n+4),
+  .jobs-live-table tr.live-free td:nth-child(1), .jobs-live-table tr.live-free td:nth-child(n+4) { display: none; }
+  .jobs-live .swipe-note { display: none; }
+  .jobs-live-table .live-co { width: 34%; }
+}
+.free-open { display: block; margin-top: 0.3rem; }
+@media (max-width: 600px) { .jobs-live-table .live-meta-m { flex-wrap: wrap; row-gap: 0.2rem; } .jobs-live-table .live-meta-m .live-src { white-space: nowrap; } }

@@ -118,14 +118,18 @@ function build(text,maxAge){
     var d={ src:r[0], date:toDate(r[1]), role:r[2], exp:cleanExp(r[3]), pay:String(r[4]||'').trim(), loc:cleanLoc(r[5]), brand:parseInt(r[6],10)||0 };
     if(mode==='rows') data.push(d);
     /* company names sometimes carry a tagline ("Ridhira Group - Building World's largest ..."): keep the part before " - ", " – ", " — " or " | " */
-    else { d.co=String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(); d.link=String(r[8]||'').trim(); free.push(d); }
+    else { d.co=String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(); d.link=String(r[8]||'').trim(); d.hub=String(r[10]||'').trim(); free.push(d); }
   });
   /* up to 3 founder posts + 2 LinkedIn jobs, skipping repeated titles and intern/fresher roles (the page says it isn't for freshers) */
   /* free picks: real name + a LinkedIn link only; anything odd drops the free rows, not the strip */
   free=free.filter(function(d){
     return d.co && FREE_LINK.test(d.link) && !LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '))
       && !/intern|fresher|student/i.test(d.role+' '+d.exp);
-  }).slice(0,2);
+  });
+  /* since 2026-12-30 the free block also holds per-lane picks for /jobs (col 11 hub=1 marks the day's 3 shared picks):
+     show those 3; an older feed without the flag keeps the first 2 as before */
+  var hubbed=free.filter(function(d){ return d.hub==='1'; });
+  free=hubbed.length?hubbed.slice(0,3):free.slice(0,2);
   /* long names are shortened with "…" (was: over 60 chars dropped the pick, 2026-12-19) */
   free.forEach(function(d){ if(d.co.length>40) d.co=d.co.slice(0,39).replace(/[\s,.&(-]+$/,'')+'\u2026'; });
   /* with free picks on top, 3 blurred rows (2 founder posts + 1 LinkedIn job) keep the price cards close */

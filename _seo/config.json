@@ -42,5 +42,5 @@
     }
   },
   "archive_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMbPZvoRbSlBkLG0bNpQmHb_xpq-ceohJXw0-4xeSho8E0koampii9aDVPjyYnPYXaQt3G-sc_VXMU/pub?gid=1916330028&single=true&output=csv",
-  "archive_lag_days": 45
+  "archive_lag_days": 30
 }

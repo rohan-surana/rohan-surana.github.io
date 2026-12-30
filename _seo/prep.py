@@ -1,5 +1,5 @@
 """Nightly (since 2026-12-23): python _seo/prep.py --fetch reads the published "Archive" tab of the Website Teaser
-(Public) sheet (config.archive_csv). That tab's formula only fills in the startup for rows 45+ days old
+(Public) sheet (config.archive_csv). That tab's formula only fills in the startup for rows 30+ days old (45 until 2026-12-30)
 (config.archive_lag_days) and never carries links. Rows newer than the cutoff feed the stats only.
 On a failed fetch the old data.json stays and _seo/fails_archive.txt counts the nights; the workflow
 fails (GitHub emails the owner) after 2 in a row.

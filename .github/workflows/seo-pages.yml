@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python _seo/prep.py --fetch   # past roles 45+ days old from the Archive tab (2026-12-23)
+      - run: python _seo/prep.py --fetch   # past roles 30+ days old from the Archive tab (45 until 2026-12-30)
         env:
           TZ: Asia/Kolkata
       - run: python _seo/build.py --fetch
