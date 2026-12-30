@@ -140,11 +140,20 @@ document.addEventListener('click', function(e){
 <a class="btn-main" href="https://rohansurana.neetocal.com/1-on-1-build-growth-or-anything-else" target="_blank">Book the Call ↗</a>
 </div>
 </div>
+<form class="weekly-form" id="weeklyForm" data-position="build_call" novalidate style="grid-column:1 / -1;margin:0;min-width:0;">
+<p class="weekly-title"><strong>Not ready to book?</strong> Get 3 new roles free every morning.</p>
+<div class="weekly-row">
+<label class="weekly-label" for="weeklyEmail">Your email</label>
+<input id="weeklyEmail" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required/>
+<button class="weekly-btn" type="submit">Send me 3 roles</button>
+</div>
+<p class="weekly-note" data-weekly-note role="status" aria-live="polite">8 AM, direct links, one-click unsubscribe.</p>
+</form>
 
 <div class="detail-cross">
 <p class="cross-eyebrow">45-min live call &middot; ₹1,499</p>
 <p class="cross-title">Applying but hearing nothing back?</p>
-<p class="cross-text"><strong>Why You're Not Getting Interview Calls?</strong> I audit your resume, targeting and outreach. You leave with 3-4 fixes.</p>
+<p class="cross-text"><strong>Why You're Not Getting Interview Calls</strong> I audit your resume, targeting and outreach. You leave with 3-4 fixes.</p>
 <div class="svc-actions" style="margin-top:0.25rem;"><a class="btn-line" href="/services/why-you-are-not-getting-interview-calls">Full Details →</a></div>
 </div>
 <div class="detail-cross">
@@ -168,6 +177,7 @@ document.addEventListener('click', function(e){
 <p class="buy-bar-price">₹1,499<span> &middot; 45-min live call</span></p>
 <a class="btn-main" href="https://rohansurana.neetocal.com/1-on-1-build-growth-or-anything-else" target="_blank">Book the Call ↗</a>
 </div>
+<script src="../weekly-signup.js?v=8"></script>
 <script src="../buy-bar.js"></script>
 <script>
 const hamburger=document.getElementById('hamburger');
