@@ -5,22 +5,22 @@
  },
  "chief-of-staff": {
   "name": "Chief of Staff",
-  "month": 100
+  "month": 98
  },
  "program-manager": {
   "name": "Program Manager",
-  "month": 161
+  "month": 157
  },
  "strategy-bizops": {
   "name": "Strategy & BizOps",
-  "month": 319
+  "month": 310
  },
  "growth-marketing": {
   "name": "Growth & Marketing",
-  "month": 347
+  "month": 344
  },
  "category-manager": {
   "name": "Category Manager",
-  "month": 146
+  "month": 145
  }
 }
