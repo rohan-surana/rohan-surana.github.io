@@ -97,7 +97,7 @@ function when(d){
   var t=new Date(); t.setHours(0,0,0,0);
   var x=new Date(d.getTime()); x.setHours(0,0,0,0);
   var n=Math.round((t-x)/864e5);
-  return n<=0?'today':n===1?'yesterday':fmtDate(d);
+  return fmtDate(d); /* plain dates everywhere (his call, 30 Dec): matches labels, email and the sheet */
 }
 function metaM(type,date){
   var m=el('span','live-meta-m'), w=when(date);
@@ -150,7 +150,8 @@ function build(text,maxAge){
   box.querySelector('[data-live="count"]').textContent=fmtN(big);
   box.querySelector('[data-live="label"]').textContent=big===count30?'roles in the last 30 days':'roles in the last 7 days';
   var wk=box.querySelector('[data-live="week"]');
-  if(wk){ if(big===count30){ wk.textContent=fmtN(count)+' this week'; var wn=el('span','live-week-new',' · newest '+fmtDate(latest)); wk.appendChild(wn); wk.hidden=false; } else wk.hidden=true; }
+  /* one line only (his call, 30 Dec): the 30-day total; rows show plain dates */
+  if(wk) wk.hidden=true;
   box.querySelector('[data-live="latest"]').textContent=fmtDate(latest);
   /* sticky buy bar line ('2,000+ roles this month' until the sheet answers) */
   if(count30>0) [].forEach.call(document.querySelectorAll('[data-bar-count]'),function(x){ x.textContent=fmtN(count30); });
@@ -173,7 +174,7 @@ function build(text,maxAge){
         function opened(via){
           [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
           var note=box.querySelector('[data-live="foot"]');
-          if(note) note.textContent=(via==='signup'?'✓ You’re on the daily list. ':'')+'That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
+          if(note) note.textContent=(via==='signup'?'✓ You’re on the daily list. ':'')+'That’s 1 of '+fmtN(count30>0?count30:count)+(count30>0?' roles in the last 30 days.':' roles this week.')+' The rest, with names and links, are in the paid sheet.';
           box.classList.add('live-nudged');
           if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role, via:via||'direct' });
         }

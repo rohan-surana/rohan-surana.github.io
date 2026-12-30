@@ -411,9 +411,9 @@ def foot(live, pay=False):
 {PAY_BAR.replace("2,000+", f"{n30:,}") + '<script src="/buy.js?v=2"></script>' if pay else f'<div class="buy-bar" id="buyBar" aria-hidden="true" inert><div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div><a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a></div>'}
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=8"></script>
-<script src="/jobs/jobs.js?v=5"></script>
+<script src="/jobs/jobs.js?v=8"></script>
 <script src="/free-pick-box.js?v=9"></script>
-<script src="/jobs/free-picks.js?v=4"></script>
+<script src="/jobs/free-picks.js?v=7"></script>
 </body></html>
 '''
 
@@ -524,7 +524,7 @@ def role_page(slug, live, allstats):
     lv = live.get(slug, {'week': 0, 'month': 0, 'rows': [], 'newest': None})
     path = f'/jobs/{slug}'
     week, month = lv['week'], lv['month']
-    desc = (f"{week} new {c['name']} roles at Indian startups this week. Live counts, pay data and "
+    desc = (f"{month:,} {c['name']} roles at Indian startups in the last 30 days. Live counts, pay data and "
             f"{s['archive']:,} past roles with company names, updated daily.")
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
@@ -532,13 +532,14 @@ def role_page(slug, live, allstats):
              f"330+ paid buyers.")
 
     # live block
-    newest = f' · newest {dm(lv["newest"])}' if lv.get('newest') and lv['rows'] else ''
+    # one count everywhere: last 30 days (30 Dec); the second line only says how fresh it is
+    newest = f'Newest posted {dm(lv["newest"])}' if lv.get('newest') and lv['rows'] else ''
     table = live_table(lv['rows'])
     live_html = f'''<section class="live-roles jobs-live" aria-label="Newest {e(c['name'])} roles from the paid sheet">
 <div class="live-head"><div>
 <div class="live-tag"><i class="live-dot"></i>Newest roles</div>
 <div class="live-num">{month:,}<small>roles in the last 30 days</small></div>
-<div class="live-week">{week} this week{newest}</div>
+
 </div><div class="live-upd">Updated {dmy(TODAY)}</div></div>
 {table}
 </section>
@@ -651,7 +652,7 @@ def role_page(slug, live, allstats):
     ]
     faq, faq_ld = faq_html(qs)
 
-    related = ''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER if o != slug)
+    related = ''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER if o != slug)
     rel_html = f'''<div class="detail-section"><h2>Other roles</h2><ul class="role-links">{related}</ul>
 <p style="margin-top:1rem;">Guides: <a href="/guides/founders-office-salary-india">Founder's Office salary in India</a> · <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 '''
@@ -670,18 +671,18 @@ def role_page(slug, live, allstats):
 def hub_page(live, allstats):
     path = '/jobs/'
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', None)])
-    tot_w = sum(live.get(s, {}).get('week', 0) for s in ORDER)
+    n30 = all_count30(live)  # same 30-day count as the tracker page and the sticky bar
     cards = ''.join(f'''<a class="role-card" href="/jobs/{s}"><p class="role-card-h">{e(FAM[s]['name'])}</p>
-<p class="role-card-n">{live.get(s, {}).get('week', 0)} <span>new this week</span></p>
+<p class="role-card-n">{live.get(s, {}).get('month', 0):,} <span>in the last 30 days</span></p>
 <p class="role-card-meta">{allstats[s]['archive']:,} past roles to browse{f" · median pay {fmt(allstats[s]['pay']['med'])} LPA" if allstats[s]['pay'] else ''}</p></a>''' for s in ORDER)
-    desc = f"{tot_w} new Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups this week. Browse by role, updated daily."
+    desc = f"{n30:,} Founder's Office, Chief of Staff, Strategy, Growth, Program and Category roles at Indian startups in the last 30 days. Browse by role, updated daily."
     page = (head("Startup Operator Jobs in India by Role | Rohan Surana", desc, path, ld_script(crumb_ld))
             + f'''<div class="detail-wrap jobs-page">
 {crumb_html}
-<p class="detail-tag">Updated daily &middot; {tot_w} new this week</p>
+<p class="detail-tag">Updated daily &middot; {n30:,} roles in the last 30 days</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">Founder's Office, Chief of Staff, Strategy and Growth roles at Indian startups, added daily.</p>
-{mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{plans_block('hub')}{PROOF_ROW}
+{mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
 {WEEKLY}
@@ -737,7 +738,7 @@ def salary_guide(live, allstats):
 </ul>
 <p style="margin-top:1rem;"><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay, by role type, month, city and experience. No company names. Free to use with a link back to this page.</p></div>
 {cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
-<div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul>
+<div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul>
 <p style="margin-top:1rem;">Next: <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 </div>
 ''' + foot(live))
@@ -756,7 +757,7 @@ def what_is_guide(live, allstats):
     cmp_rows = ''
     for o, label in [('founders-office', "Founder's Office"), ('chief-of-staff', 'Chief of Staff')]:
         st = allstats[o]
-        cmp_rows += f'<tr><td>{label}</td><td>{fmt(st["med_years"])} years</td><td>{fmt(st["pay"]["med"]) + " LPA" if st["pay"] else "–"}</td><td>{live.get(o, {}).get("week", 0)}</td></tr>'
+        cmp_rows += f'<tr><td>{label}</td><td>{fmt(st["med_years"])} years</td><td>{fmt(st["pay"]["med"]) + " LPA" if st["pay"] else "–"}</td><td>{live.get(o, {}).get("month", 0):,}</td></tr>'
     eir = [r for r in fo if re.search(CFG['sub']['founders-office']['eir'], r['role'], re.I)]
     ey = [y for y in (min_years(r['exp']) for r in eir) if y is not None]
     eir_pay = pay_stats([lpa(r['pay']) for r in eir])
@@ -780,14 +781,14 @@ def what_is_guide(live, allstats):
 <p>Most titles are just "Founder's Office" or "Founder's Office Associate". About {pct(n_tag, len(fo))}% name a focus area. The most common, up to {dmy(CUT)}:</p>
 <ul>{tag_list}</ul>
 <p style="margin-top:1rem;">So the role leans commercial. Expect growth, strategy and operations work far more often than product or finance.</p></div>
-{mini_live(live.get('founders-office', {}).get('rows', [])[:3], "Hiring right now", f"{live.get('founders-office', {}).get('week', 0)} new Founder's Office roles this week")}{cta_block(cta='guide_mid')}
+{mini_live(live.get('founders-office', {}).get('rows', [])[:3], "Hiring right now", f"{live.get('founders-office', {}).get('month', 0):,} Founder's Office roles in the last 30 days")}{cta_block(cta='guide_mid')}
 <div class="detail-section"><h2>Who gets hired</h2>
 <div class="stat-grid">
 <div class="stat-card"><p class="stat-h">Experience asked</p>{bars(band_pairs, s['nband'])}<p class="stat-note">By the minimum years in the post.</p></div>
 <div class="stat-card"><p class="stat-h">Cities</p>{bars(city_pairs, s['ncity'])}<p class="stat-note">Share of roles that named a location.</p></div>
 </div></div>
 <div class="detail-section"><h2>Founder's Office vs Chief of Staff vs EIR</h2>
-<div class="live-scroll"><table class="live-table guide-table"><thead><tr><th>Role</th><th>Median minimum experience</th><th>Median listed pay</th><th>New this week</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
+<div class="live-scroll"><table class="live-table guide-table"><thead><tr><th>Role</th><th>Median minimum experience</th><th>Median listed pay</th><th>Roles, last 30 days</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <ul style="margin-top:1rem;">
 <li><strong>Founder's Office</strong>: earlier career, broad, works on the founder's top problems of the quarter.</li>
 <li><strong>Chief of Staff</strong>: more senior, owns the operating rhythm (goals, reviews, hiring plans) and often manages people.</li>
@@ -801,8 +802,8 @@ def what_is_guide(live, allstats):
 </ol></div>
 {cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Keep reading</h2><ul class="role-links">
-<li><a href="/jobs/founders-office">Founder's Office jobs</a> <span>{live.get('founders-office', {}).get('week', 0)} this week</span></li>
-<li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('week', 0)} this week</span></li>
+<li><a href="/jobs/founders-office">Founder's Office jobs</a> <span>{live.get('founders-office', {}).get('month', 0):,} in the last 30 days</span></li>
+<li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('month', 0):,} in the last 30 days</span></li>
 <li><a href="/guides/founders-office-salary-india">Founder's Office salary in India</a></li></ul></div>
 </div>
 ''' + foot(live))
@@ -895,7 +896,7 @@ def report_page(live, allstats):
 </ul></div>
 {weekly('report', "<strong>Get next month's report</strong> plus 3 new roles free every morning.", 'weeklyForm', 'report')}
 {cta_block()}{proof()}
-<div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul></div>
+<div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul></div>
 </div>
 ''' + foot(live))
     return path, page
