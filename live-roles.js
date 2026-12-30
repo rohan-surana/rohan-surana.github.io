@@ -194,7 +194,10 @@ function build(text,maxAge){
       tb.appendChild(tr);
     });
   }
-  group('Newest roles \u00b7 '+TAP+' to unlock names and links');
+  /* same date as the free picks (today's roles not in yet): "More from 29 Dec", else "Newer roles" */
+  var fmax=free.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null);
+  var lmax=data.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null);
+  group((free.length&&fmax&&lmax&&lmax<=fmax?'More from '+fmtDate(fmax):(free.length?'Newer roles':'Newest roles'))+' \u00b7 '+TAP+' to unlock names and links');
   data.forEach(function(d,i){
     var tr=document.createElement('tr');
     tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));

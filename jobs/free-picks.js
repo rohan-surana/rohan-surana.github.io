@@ -1,7 +1,7 @@
 /* Free picks on /jobs and the 6 role pages (2026-12-30).
    Reads this site's hourly copy of the live feed (/data/live-roles.csv, the same file as the tracker page strip).
    Its free block carries a lane (role page slug, col 10) and a hub flag (col 11): /jobs shows the 3 hub picks,
-   each role page its own lane's 1-2 (Founder's Office, Growth, Strategy get 2; the smaller lanes 1, topped up to 2 with a hub pick),
+   each role page its own lane's 1-2 (2 per lane when the last 3 days have them; never another lane's role),
    and the locked rows under them are cut to 3.
    The picks go on top of the page's first blurred table under a "Free today" line, and blurred rows that repeat
    a pick are removed. A tap opens the same email box as the tracker page (free-pick-box.js); both of its
@@ -93,11 +93,9 @@ function draw(text){
   var picks=free.filter(function(d){
     return d.co&&LINK.test(d.link)&&!LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '));
   });
-  /* hub: the 3 hub picks. Role page: its own lane first, then hub picks so every page shows at least 2
-     (CoS, Program and Category often have just 1 of their own; 2026-12-30). */
-  var own=picks.filter(function(d){ return lane?d.lane===lane:d.hub==='1'; });
-  if(lane&&own.length<2) own=own.concat(picks.filter(function(d){ return d.hub==='1'&&own.indexOf(d)<0; }));
-  picks=own.slice(0,MAX);
+  /* hub: the 3 hub picks. Role page: only its own lane's picks (up to 2 per lane from the sheet since
+     30 Dec; off-lane top-ups were dropped the same day, his call: picks must match the page). */
+  picks=picks.filter(function(d){ return lane?d.lane===lane:d.hub==='1'; }).slice(0,MAX);
   if(!picks.length) return;
   picks.forEach(function(d){ if(d.co.length>40) d.co=d.co.slice(0,39).replace(/[\s,.&(-]+$/,'')+'\u2026'; });
   var titles={}; picks.forEach(function(d){ titles[d.role.toLowerCase().trim()]=1; });
@@ -111,7 +109,11 @@ function draw(text){
   var count=parseInt(meta.count_7d,10)||0, frag=document.createDocumentFragment();
   frag.appendChild(group('Free today \u00b7 '+TAP+' to open'));
   picks.forEach(function(d){ frag.appendChild(row(d,count)); });
-  frag.appendChild(group('Newest roles \u00b7 '+TAP+' to unlock names and links'));
+  /* Locked rows dated the same day as the picks (today's roles not in yet) say so instead of "Newest" */
+  var pd=picks.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null), ld='';
+  [].forEach.call(tb.querySelectorAll('tr.lock-row'),function(tr){ var x=tr.getAttribute('data-date')||''; if(x>ld) ld=x; });
+  var pdi=pd?pd.getFullYear()+'-'+('0'+(pd.getMonth()+1)).slice(-2)+'-'+('0'+pd.getDate()).slice(-2):'';
+  frag.appendChild(group((pdi&&ld&&ld<=pdi?'More from '+dm(pd):'Newer roles')+' \u00b7 '+TAP+' to unlock names and links'));
   tb.insertBefore(frag,tb.firstChild);
   ga('free_picks_shown',{ page:PAGE, n:picks.length });
 }

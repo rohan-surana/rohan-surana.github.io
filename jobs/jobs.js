@@ -34,6 +34,15 @@ function posted(row){
 }
 document.querySelectorAll('tr.lock-row').forEach(function(row){
   function open(){
+    /* /jobs and role pages carry the tracker's price cards (30 Dec): a locked row scrolls to them and
+       flashes them once, as on the tracker page. Guides and the report keep the small box below. */
+    var cards=document.querySelector('.hero-plans .plan-grid');
+    if(cards){
+      closePop(); cards.scrollIntoView({ behavior:'smooth', block:'center' });
+      cards.classList.remove('plans-flash'); void cards.offsetWidth; cards.classList.add('plans-flash');
+      ga('unlock_click',{ role:(row.querySelector('.live-role-name')||{}).textContent||'', via:'row' });
+      return;
+    }
     var was=openPop&&openPop.previousSibling===row; closePop(); if(was) return;
     var tr=document.createElement('tr'); tr.className='lock-pop';
     var td=document.createElement('td'); td.colSpan=row.cells.length;

@@ -411,9 +411,9 @@ def foot(live, pay=False):
 {PAY_BAR.replace("2,000+", f"{n30:,}") + '<script src="/buy.js?v=2"></script>' if pay else f'<div class="buy-bar" id="buyBar" aria-hidden="true" inert><div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div><a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a></div>'}
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=8"></script>
-<script src="/jobs/jobs.js?v=4"></script>
+<script src="/jobs/jobs.js?v=5"></script>
 <script src="/free-pick-box.js?v=8"></script>
-<script src="/jobs/free-picks.js?v=3"></script>
+<script src="/jobs/free-picks.js?v=4"></script>
 </body></html>
 '''
 
