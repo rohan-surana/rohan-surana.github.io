@@ -555,7 +555,7 @@ def role_page(slug, live, allstats):
          f"{s['post_pct']}% come from founder and recruiter posts on LinkedIn, and the rest from LinkedIn Jobs. Many founder posts never reach a job board."),
         (c['extra_q'][0], c['extra_q'][1].format(fo_y=fmt(fo_y or 0), cos_y=fmt(cos_y or 0), cut=dmy(CUT), gtm=gtm_n)),
         ("Is this legit?",
-         "330+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night; older roles with company names are added once a month."),
+         "330+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night, including the past roles with company names."),
     ]
     faq, faq_ld = faq_html(qs)
 

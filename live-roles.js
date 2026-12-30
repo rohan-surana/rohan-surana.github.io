@@ -155,7 +155,7 @@ function build(text,maxAge){
     var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); tb.appendChild(tr);
   }
   if(free.length){
-    group('Free picks \u00b7 a day older \u00b7 '+TAP+' to open');
+    group('Free today \u00b7 '+TAP+' to open');
     free.forEach(function(d){
       var tr=el('tr','live-free');
       tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
