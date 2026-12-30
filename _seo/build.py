@@ -248,9 +248,9 @@ def ld_script(*objs):
     return ''.join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
 
 
-def cta_block(label='Unlock all roles', cta='hero'):
+def cta_block(label='Unlock all roles', cta='hero', href=None):
     return f'''<div class="detail-cta jobs-cta">
-<a class="btn-main" href="{TRACKER}" data-cta="{cta}">{e(label)} →</a>
+<a class="btn-main" href="{href or TRACKER}" data-cta="{cta}">{e(label)} →</a>
 <ul class="trust-row" aria-label="Payment terms"><li>Company names + apply links</li><li>No auto-debit</li><li>UPI or card</li></ul>
 </div>
 '''
@@ -259,7 +259,7 @@ def cta_block(label='Unlock all roles', cta='hero'):
 # Pay boxes, testimonials and pay bar copied from the tracker page (2026-12-30, his call: pay on /jobs pages,
 # no extra hop). The tracker page HTML is the source; rebuild after changing its plans or quotes.
 def plans_block(cta='hero'):
-    return f'''<div class="detail-cta hero-plans">
+    return f'''<div class="detail-cta hero-plans" id="plans">
 <div class="hero-proof">
 <div class="hero-stat detail-proof"><span class="hero-stat-label hero-stat-pre">Join</span><span class="hero-stat-num">330+</span><span class="hero-stat-label">paid buyers</span></div>
 <p class="hero-quote">"I got 8 interviews using this. Naukri premium gave me 1."<span>Vansh, Founder's Office &middot; MSc, London Business School</span></p>
@@ -295,7 +295,7 @@ PROOF_ROW = '''<div class="detail-section proof-section" style="border-top:none;
 <div class="proof-row" tabindex="0" aria-label="What buyers say, scroll sideways">
 <div class="proof-card">
 <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
-<p class="proof-text">"<strong>I got 8 interviews using this. Naukri premium gave me 1.</strong> I also ended up getting an offer from one of these interviews. … I cannot thank Rohan enough and would honestly be willing to pay <strong>₹2,000/month</strong> for this sheet."</p>
+<p class="proof-text">"… <strong>I also ended up getting an offer</strong> from one of these interviews. … I cannot thank Rohan enough and would honestly be willing to pay <strong>₹2,000/month</strong> for this sheet."</p>
 <span>Vansh, Founder's Office | MSc, London Business School</span>
 </div>
 <div class="proof-card">
@@ -411,9 +411,9 @@ def foot(live, pay=False):
 {PAY_BAR.replace("2,000+", f"{n30:,}") + '<script src="/buy.js?v=2"></script>' if pay else f'<div class="buy-bar" id="buyBar" aria-hidden="true" inert><div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div><a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a></div>'}
 <script src="/buy-bar.js?v=2"></script>
 <script src="/weekly-signup.js?v=8"></script>
-<script src="/jobs/jobs.js?v=8"></script>
+<script src="/jobs/jobs.js?v=9"></script>
 <script src="/free-pick-box.js?v=9"></script>
-<script src="/jobs/free-picks.js?v=7"></script>
+<script src="/jobs/free-picks.js?v=8"></script>
 </body></html>
 '''
 
@@ -724,7 +724,7 @@ def salary_guide(live, allstats):
 <div class="detail-section"><h2>By experience</h2>
 <p>Grouped by the minimum years the post asked for.</p>
 {pay_table(by_band, 'Experience asked')}</div>
-{mini_live(newest_with_pay(live), 'Newest roles that list pay', 'The tracker shows pay on every role that lists it', 'pay')}{cta_block(cta='guide_mid')}
+{mini_live(newest_with_pay(live), 'Newest roles that list pay', 'The tracker shows pay on every role that lists it', 'pay')}{cta_block(cta='guide_mid', href='#plans')}
 <div class="detail-section"><h2>By city</h2>
 {pay_table(by_city, 'City')}</div>
 <div class="detail-section"><h2>Founder's Office vs similar roles</h2>
@@ -737,11 +737,11 @@ def salary_guide(live, allstats):
 <li>Roles from {dmy(s['first'])} to {dmy(TODAY)}, from founder posts on LinkedIn and from LinkedIn Jobs.</li>
 </ul>
 <p style="margin-top:1rem;"><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay, by role type, month, city and experience. No company names. Free to use with a link back to this page.</p></div>
-{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
+{plans_block('salary_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul>
 <p style="margin-top:1rem;">Next: <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 </div>
-''' + foot(live))
+''' + foot(live, pay=True))
     return path, page
 
 
@@ -781,7 +781,7 @@ def what_is_guide(live, allstats):
 <p>Most titles are just "Founder's Office" or "Founder's Office Associate". About {pct(n_tag, len(fo))}% name a focus area. The most common, up to {dmy(CUT)}:</p>
 <ul>{tag_list}</ul>
 <p style="margin-top:1rem;">So the role leans commercial. Expect growth, strategy and operations work far more often than product or finance.</p></div>
-{mini_live(live.get('founders-office', {}).get('rows', [])[:3], "Hiring right now", f"{live.get('founders-office', {}).get('month', 0):,} Founder's Office roles in the last 30 days")}{cta_block(cta='guide_mid')}
+{mini_live(live.get('founders-office', {}).get('rows', [])[:3], "Hiring right now", f"{live.get('founders-office', {}).get('month', 0):,} Founder's Office roles in the last 30 days")}{cta_block(cta='guide_mid', href='#plans')}
 <div class="detail-section"><h2>Who gets hired</h2>
 <div class="stat-grid">
 <div class="stat-card"><p class="stat-h">Experience asked</p>{bars(band_pairs, s['nband'])}<p class="stat-note">By the minimum years in the post.</p></div>
@@ -800,13 +800,13 @@ def what_is_guide(live, allstats):
 <li><strong>Show what you'd work on.</strong> A short note on one problem you'd take on in your first month gets read more than a cover letter.</li>
 <li><strong>Write your resume as outcomes.</strong> Numbers you moved, projects you owned end to end. My <a href="/services/founders-office-resume-review">Founder's Office resume review</a> does this bullet by bullet.</li>
 </ol></div>
-{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
+{plans_block('what_is_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Keep reading</h2><ul class="role-links">
 <li><a href="/jobs/founders-office">Founder's Office jobs</a> <span>{live.get('founders-office', {}).get('month', 0):,} in the last 30 days</span></li>
 <li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('month', 0):,} in the last 30 days</span></li>
 <li><a href="/guides/founders-office-salary-india">Founder's Office salary in India</a></li></ul></div>
 </div>
-''' + foot(live))
+''' + foot(live, pay=True))
     return path, page
 
 
@@ -878,7 +878,7 @@ def report_page(live, allstats):
 <div class="detail-section"><h2>By role</h2>
 <div class="live-scroll"><table class="live-table guide-table"><thead><tr><th>Role</th><th>{mlabel(cur)}</th><th>{mlabel(last)}</th><th>Change</th><th>Median listed pay (3 months)</th></tr></thead><tbody>{role_rows}</tbody></table></div>
 <p class="stat-note">Pay uses the 3 months to {mlabel(cur)}, because few posts list pay.</p></div>
-<p class="jobs-mid-line">Every one of these {n_cur:,} roles is in the tracker, with the company name and apply link.</p>{cta_block(cta='report_mid')}
+<p class="jobs-mid-line">Every one of these {n_cur:,} roles is in the tracker, with the company name and apply link.</p>{cta_block(cta='report_mid', href='#plans')}
 <div class="detail-section"><h2>Roles per month</h2>{bars_raw(mbars)}
 <p class="stat-note" style="margin-top:0.75rem;">From {mlabel(months[0])}. Earlier months had fewer sources, so they aren't comparable. On 20 Nov 2026 LinkedIn changed how its job search matches titles, which added some Strategy and Growth roles, so read month-on-month changes as rough.</p></div>
 <div class="detail-section"><h2>Where and who, in {mlabel(cur)}</h2>
@@ -895,10 +895,10 @@ def report_page(live, allstats):
 <li>Counts cover roles at Indian startups and fast-growing companies. A post that lists several roles counts once per role. Internships are left out.</li>
 </ul></div>
 {weekly('report', "<strong>Get next month's report</strong> plus 3 new roles free every morning.", 'weeklyForm', 'report')}
-{cta_block()}{proof()}
+{plans_block('report')}{PROOF_ROW}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul></div>
 </div>
-''' + foot(live))
+''' + foot(live, pay=True))
     return path, page
 
 

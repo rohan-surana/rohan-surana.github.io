@@ -99,6 +99,8 @@ function when(d){
   var n=Math.round((t-x)/864e5);
   return fmtDate(d); /* plain dates everywhere (his call, 30 Dec): matches labels, email and the sheet */
 }
+/* free-pick titles sometimes carry a bracketed team tag with the company name ("Assistant Manager - Growth (noon OUT)"): drop that bracket (30 Dec) */
+function cleanTitle(t,co){ t=String(t||''); co=String(co||'').trim(); if(!co) return t; var esc=co.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return t.replace(new RegExp('\\s*\\([^)]*\\b'+esc+'\\b[^)]*\\)','i'),'').trim()||t; }
 function metaM(type,date){
   var m=el('span','live-meta-m'), w=when(date);
   m.appendChild(pill(type.charAt(0)==='★'?'live-src-brand':'',type));
@@ -118,7 +120,7 @@ function build(text,maxAge){
     var d={ src:r[0], date:toDate(r[1]), role:r[2], exp:cleanExp(r[3]), pay:String(r[4]||'').trim(), loc:cleanLoc(r[5]), brand:parseInt(r[6],10)||0 };
     if(mode==='rows') data.push(d);
     /* company names sometimes carry a tagline ("Ridhira Group - Building World's largest ..."): keep the part before " - ", " – ", " — " or " | " */
-    else { d.co=String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(); d.link=String(r[8]||'').trim(); d.hub=String(r[10]||'').trim(); free.push(d); }
+    else { d.co=String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(); d.link=String(r[8]||'').trim(); d.hub=String(r[10]||'').trim(); d.role=cleanTitle(d.role,d.co); free.push(d); }
   });
   /* up to 3 founder posts + 2 LinkedIn jobs, skipping repeated titles and intern/fresher roles (the page says it isn't for freshers) */
   /* free picks: real name + a LinkedIn link only; anything odd drops the free rows, not the strip */

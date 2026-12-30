@@ -21,6 +21,16 @@ document.addEventListener('click',function(ev){
 });
 document.querySelectorAll('.faq details').forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) ga('faq_open',{question:d.querySelector('summary').textContent}); }); });
 
+/* "Unlock all roles" mid-page on guides and the report (30 Dec): scroll to the price cards on the same page and flash them */
+document.querySelectorAll('a[href="#plans"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var cards=document.querySelector('.hero-plans .plan-grid'); if(!cards) return;
+    e.preventDefault(); cards.scrollIntoView({ behavior:'smooth', block:'center' });
+    cards.classList.remove('plans-flash'); void cards.offsetWidth; cards.classList.add('plans-flash');
+    ga('unlock_click',{ role:'', via:a.getAttribute('data-cta')||'button' });
+  });
+});
+
 /* Tapping a blurred row opens a small box under it: one line + one button to the tracker page. */
 var openPop=null;
 function closePop(){ if(openPop){ openPop.parentNode.removeChild(openPop); openPop=null; } }

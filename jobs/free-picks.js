@@ -42,6 +42,8 @@ function toDate(s){
   if(/^\d{5}$/.test(s)){ var d=new Date(1899,11,30); d.setDate(d.getDate()+(+s)); return d; }
   return null;
 }
+/* free-pick titles sometimes carry a bracketed team tag with the company name ("Assistant Manager - Growth (noon OUT)"): drop that bracket (30 Dec) */
+function cleanTitle(t,co){ t=String(t||''); co=String(co||'').trim(); if(!co) return t; var esc=co.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return t.replace(new RegExp('\\s*\\([^)]*\\b'+esc+'\\b[^)]*\\)','i'),'').trim()||t; }
 function dm(d){ return d?d.getDate()+' '+MON[d.getMonth()]:''; }
 function cleanLoc(s){
   s=String(s||'').split(';')[0];
@@ -89,6 +91,7 @@ function draw(text){
     free.push({ src:r[0], date:toDate(r[1]), role:r[2], exp:String(r[3]||'').trim(), pay:String(r[4]||'').trim(), loc:r[5],
       brand:parseInt(r[6],10)||0, co:String(r[7]||'').split(/\s+[-\u2013\u2014|]\s+/)[0].trim(), link:String(r[8]||'').trim(),
       lane:String(r[9]||'').trim(), hub:String(r[10]||'').trim() });
+    var f=free[free.length-1]; f.role=cleanTitle(f.role,f.co);
   });
   var picks=free.filter(function(d){
     return d.co&&LINK.test(d.link)&&!LEAK.test([d.co,d.role,d.exp,d.pay,d.loc].join(' '));
