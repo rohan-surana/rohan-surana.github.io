@@ -220,8 +220,8 @@ def head(title, desc, path, extra_ld=''):
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
-<link href="/style.css?v=15" rel="stylesheet"/>
-<link href="/jobs/jobs.css?v=9" rel="stylesheet"/>
+<link href="/style.css?v=23" rel="stylesheet"/>
+<link href="/jobs/jobs.css?v=10" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
 {extra_ld}</head>
@@ -252,6 +252,89 @@ def cta_block(label='Unlock all roles', cta='hero'):
     return f'''<div class="detail-cta jobs-cta">
 <a class="btn-main" href="{TRACKER}" data-cta="{cta}">{e(label)} →</a>
 <ul class="trust-row" aria-label="Payment terms"><li>Company names + apply links</li><li>No auto-debit</li><li>UPI or card</li></ul>
+</div>
+'''
+
+
+# Pay boxes, testimonials and pay bar copied from the tracker page (2026-12-30, his call: pay on /jobs pages,
+# no extra hop). The tracker page HTML is the source; rebuild after changing its plans or quotes.
+def plans_block(cta='hero'):
+    return f'''<div class="detail-cta hero-plans">
+<div class="hero-proof">
+<div class="hero-stat detail-proof"><span class="hero-stat-label hero-stat-pre">Join</span><span class="hero-stat-num">330+</span><span class="hero-stat-label">paid buyers</span></div>
+<p class="hero-quote">"I got 8 interviews using this. Naukri premium gave me 1."<span>Vansh, Founder's Office &middot; MSc, London Business School</span></p>
+</div>
+<div class="plan-grid plan-grid-mini">
+<div class="plan-card plan-best plan-mini">
+<p class="plan-badge">1 MONTH FREE</p>
+<p class="plan-name">3 months</p>
+<p class="plan-price">₹999 <s>₹1,497</s></p>
+<p class="plan-per">₹333/month</p>
+<p class="plan-per">Buy 2, get 1 free</p>
+<div class="plan-actions"><button class="buy-btn" id="heroBuy" type="button" data-buy="quarterly">Get 3 months</button></div>
+</div>
+<div class="plan-card plan-mini">
+<p class="plan-name">1 month</p>
+<p class="plan-price">₹499</p>
+<p class="plan-per">₹499/month</p>
+<div class="plan-actions"><button class="buy-btn buy-btn-line" type="button" data-buy="monthly">Get 1 month</button></div>
+</div>
+</div>
+<p class="buy-status" role="status" aria-live="polite"></p>
+<ul class="trust-row" aria-label="Payment terms">
+<li>No auto-debit</li>
+<li>Access in 2 mins</li>
+<li>UPI or card</li>
+</ul>
+<p class="jobs-more-link"><a href="{TRACKER}" data-cta="{cta}_details">What's in the tracker? See a sample →</a></p>
+</div>
+'''
+
+
+PROOF_ROW = '''<div class="detail-section proof-section" style="border-top:none;padding-top:0;">
+<div class="proof-row" tabindex="0" aria-label="What buyers say, scroll sideways">
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"<strong>I got 8 interviews using this. Naukri premium gave me 1.</strong> I also ended up getting an offer from one of these interviews. … I cannot thank Rohan enough and would honestly be willing to pay <strong>₹2,000/month</strong> for this sheet."</p>
+<span>Vansh, Founder's Office | MSc, London Business School</span>
+</div>
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"I got <strong>a lot of callbacks</strong> because I applied to the companies in the list as well as the reposts."</p>
+<span>Shreya, Founder's Office</span>
+</div>
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"The tracker helped me have all openings at one place and saved time in making applications. And <strong>also made me aware of openings that I didn't know of.</strong>"</p>
+<span>Consultant, BCG | CA, MBA (IIM Ahmedabad)</span>
+</div>
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"… It also helped me <strong>discover roles that I might not have found otherwise</strong> and apply to them faster."</p>
+<span>Rachana | BTech, IIT Kharagpur</span>
+</div>
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"I referred these to people I know and <strong>around 7-9 of them got placed</strong>. Cheers to the good work."</p>
+<span>Lakshay, MBA</span>
+</div>
+<div class="proof-card">
+<div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+<p class="proof-text">"This is the kind of resource that actually helps. The fact that it's <strong>built by someone who was job hunting himself</strong> makes it even more valuable."</p>
+<span>Utkarsh, Finance &amp; Strategy</span>
+</div>
+</div>
+</div>
+'''
+
+PAY_BAR = '''<div class="buy-bar two-plans" id="buyBar" data-show-early aria-hidden="true" inert>
+<p class="buy-status" role="status" aria-live="polite"></p>
+<div class="buy-bar-info">
+<p class="buy-bar-price">₹333<span>/month with 3 months</span></p>
+<p class="buy-bar-note">🔒 <span data-bar-count>2,000+</span> roles this month &middot; UPI or card</p>
+</div>
+<button class="buy-btn" type="button" data-buy="quarterly"><span class="lbl-long">3 months &middot; ₹999</span><span class="lbl-short"><span>3 months</span><span class="lbl-sep"> &middot; </span><span>₹999</span></span></button>
+<button class="buy-btn buy-btn-line" type="button" data-buy="monthly"><span class="lbl-long">1 month &middot; ₹499</span><span class="lbl-short"><span>1 month</span><span class="lbl-sep"> &middot; </span><span>₹499</span></span></button>
 </div>
 '''
 
@@ -298,14 +381,14 @@ def hire_card(name):
 <div class="svc-actions"><a class="btn-line" href="https://forms.gle/2dQi9kU3ARfjGweB8" target="_blank" rel="noopener">Post your role free ↗</a></div></div>
 '''
 
-def weekly(role='', title='<strong>Not ready to buy?</strong> Get 5 top roles free every Monday.', fid='weeklyForm', name='weekly_5_roles', extra_cls=''):
+def weekly(role='', title='<strong>Not ready to buy?</strong> Get 3 new roles free every morning.', fid='weeklyForm', name='weekly_5_roles', extra_cls=''):
     after = CFG.get('last_email_url') or ''
     return f'''<form class="weekly-form{extra_cls}" id="{fid}" data-form="{name}"{f' data-role="{role}"' if role else ''}{f' data-after-url="{e(after)}"' if after else ''} novalidate>
 <p class="weekly-title">{title}</p>
 <div class="weekly-row">
 <label class="weekly-label" for="{fid}Email">Your email</label>
 <input id="{fid}Email" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required/>
-<button class="weekly-btn" type="submit">Send me 5 roles</button>
+<button class="weekly-btn" type="submit">Send me 3 roles</button>
 </div>
 <p class="weekly-note" data-weekly-note role="status" aria-live="polite">8 AM, direct links, one-click unsubscribe.</p>
 </form>
@@ -315,7 +398,7 @@ def weekly(role='', title='<strong>Not ready to buy?</strong> Get 5 top roles fr
 WEEKLY = weekly()
 
 
-def foot(live):
+def foot(live, pay=False):
     n30 = all_count30(live)
     links = ''.join(f'<li><a href="/jobs/{s}">{e(FAM[s]["name"])} jobs</a></li>' for s in ORDER)
     glinks = ''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES) + f'<li><a href="{REPORT}">Monthly hiring report</a></li>'
@@ -325,15 +408,12 @@ def foot(live):
 <div><p class="jobs-footer-h">Guides</p><ul>{glinks}</ul></div>
 </div>
 <p>© {TODAY.year} Rohan Surana</p><ul class="footer-links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/shipping">Shipping</a></li><li><a href="/contact">Contact</a></li></ul></footer>
-<div class="buy-bar" id="buyBar" aria-hidden="true" inert>
-<div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div>
-<a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a>
-</div>
+{PAY_BAR.replace("2,000+", f"{n30:,}") + '<script src="/buy.js?v=2"></script>' if pay else f'<div class="buy-bar" id="buyBar" aria-hidden="true" inert><div class="buy-bar-info"><p class="buy-bar-price">{n30:,}<span> roles/month</span></p></div><a class="btn-main" href="{TRACKER}" data-cta="sticky_bar">Unlock all roles →</a></div>'}
 <script src="/buy-bar.js?v=2"></script>
-<script src="/weekly-signup.js?v=5"></script>
+<script src="/weekly-signup.js?v=7"></script>
 <script src="/jobs/jobs.js?v=4"></script>
-<script src="/free-pick-box.js?v=7"></script>
-<script src="/jobs/free-picks.js?v=2"></script>
+<script src="/free-pick-box.js?v=8"></script>
+<script src="/jobs/free-picks.js?v=3"></script>
 </body></html>
 '''
 
@@ -539,7 +619,7 @@ def role_page(slug, live, allstats):
 <label class="sr-only" for="archCity">City</label><select id="archCity"><option value="">All cities</option>{opts}</select>
 <span class="arch-count" id="archCount" aria-live="polite">{len(arch):,} roles</span>
 </div>
-<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 30+ days old.</strong> Get this week's {e(c['name'])} roles free on Monday.", 'archForm', 'archive_search')}</div>
+<div class="arch-signup" id="archSignup" hidden>{weekly(slug, f"<strong>These are 30+ days old.</strong> Get 3 new roles free every morning.", 'archForm', 'archive_search')}</div>
 <div class="live-scroll arch-wrap"><table class="live-table arch-table" id="archTable">
 <thead><tr><th class="live-date">Posted</th><th>Company</th><th>Role</th><th>Experience</th><th>Pay</th><th>Location</th></tr></thead>
 <tbody>{arows}</tbody></table></div>
@@ -580,9 +660,9 @@ def role_page(slug, live, allstats):
             + f'<div class="detail-wrap jobs-page">\n{crumb_html}\n'
             + f'<p class="detail-tag">Updated daily &middot; {dmy(TODAY)}</p>\n<h1 class="detail-h1">{e(c["h1"])}</h1>\n'
             + f'<p class="jobs-about">{about}</p>\n'
-            + live_html + cta_block() + proof(QUOTE_FOR[slug]) + weekly(slug, f"<strong>Not ready to buy?</strong> Get the 5 best {e(c['name'])} roles free every Monday.", 'weeklyForm', 'role_page')
+            + live_html + plans_block('role_page') + PROOF_ROW + weekly(slug, f"<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'role_page')
             + data_html + sub_html + arch_html + faq + service_card(SERVICE_FOR[slug]) + hire_card(c['name']) + rel_html
-            + '</div>\n' + foot(live))
+            + '</div>\n' + foot(live, pay=True))
     return path, page
 
 
@@ -601,13 +681,13 @@ def hub_page(live, allstats):
 <p class="detail-tag">Updated daily &middot; {tot_w} new this week</p>
 <h1 class="detail-h1">Startup operator jobs in India, by role</h1>
 <p class="detail-sub">Founder's Office, Chief of Staff, Strategy and Growth roles at Indian startups, added daily.</p>
-{mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{cta_block()}
+{mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type this week')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
-{proof()}{WEEKLY}
+{WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
-''' + foot(live))
+''' + foot(live, pay=True))
     return path, page
 
 
@@ -656,7 +736,7 @@ def salary_guide(live, allstats):
 <li>Roles from {dmy(s['first'])} to {dmy(TODAY)}, from founder posts on LinkedIn and from LinkedIn Jobs.</li>
 </ul>
 <p style="margin-top:1rem;"><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay, by role type, month, city and experience. No company names. Free to use with a link back to this page.</p></div>
-{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get the 5 best Founder's Office roles free every Monday.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
+{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul>
 <p style="margin-top:1rem;">Next: <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 </div>
@@ -719,7 +799,7 @@ def what_is_guide(live, allstats):
 <li><strong>Show what you'd work on.</strong> A short note on one problem you'd take on in your first month gets read more than a cover letter.</li>
 <li><strong>Write your resume as outcomes.</strong> Numbers you moved, projects you owned end to end. My <a href="/services/founders-office-resume-review">Founder's Office resume review</a> does this bullet by bullet.</li>
 </ol></div>
-{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get the 5 best Founder's Office roles free every Monday.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
+{cta_block()}{proof('vansh')}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
 <div class="detail-section"><h2>Keep reading</h2><ul class="role-links">
 <li><a href="/jobs/founders-office">Founder's Office jobs</a> <span>{live.get('founders-office', {}).get('week', 0)} this week</span></li>
 <li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('week', 0)} this week</span></li>
@@ -813,7 +893,7 @@ def report_page(live, allstats):
 <li>Free to quote or share with a link to this page. Placement cells and communities are welcome to share the <a href="/jobs/">role pages</a> with students.</li>
 <li>Counts cover roles at Indian startups and fast-growing companies. A post that lists several roles counts once per role. Internships are left out.</li>
 </ul></div>
-{weekly('report', "<strong>Get next month's report</strong> plus 5 top roles free every Monday.", 'weeklyForm', 'report')}
+{weekly('report', "<strong>Get next month's report</strong> plus 3 new roles free every morning.", 'weeklyForm', 'report')}
 {cta_block()}{proof()}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("week", 0)} this week</span></li>' for o in ORDER)}</ul></div>
 </div>

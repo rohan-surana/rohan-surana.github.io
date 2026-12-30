@@ -101,3 +101,8 @@
 .arch-best { margin-bottom: .5rem; }
 
 /* Newest-roles tables use the tracker page strip layout (8 columns, swipe on phones; 2026-12-30). */
+
+/* Pay boxes on /jobs pages (2026-12-30): same cards as the tracker page, plus a link to the full page. */
+.jobs-page .hero-plans { margin: 1.5rem 0 1rem; }
+.jobs-more-link { margin: 0.6rem 0 0; font-size: 0.875rem; }
+.jobs-more-link a { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }

@@ -57,7 +57,7 @@
     var x=el('button','fpb-x','×'); x.type='button'; x.setAttribute('aria-label','Close');
     var kicker=el('p','fpb-kicker',isJob?'Your job opens on LinkedIn next':'Your post opens on LinkedIn next');
     var role=el('p','fpb-role'); role.appendChild(el('strong',null,d.role)); role.appendChild(document.createTextNode(' · '+d.co));
-    var h=el('h2','fpb-title','Want 5 more startup roles every Monday?'); h.id='fpbTitle'; h.tabIndex=-1;
+    var h=el('h2','fpb-title','Want 3 new startup roles every morning?'); h.id='fpbTitle'; h.tabIndex=-1;
     /* "Founder's Office, Chief of Staff, Growth and Strategy roles, with direct apply links. Picked from 400+ posted
        each week. Free." (only the numbers in bold). The weekly count comes from the live strip (count_7d), rounded down;
        without it the "Picked from" sentence is left out. */
@@ -70,7 +70,7 @@
     var input=el('input','fpb-input'); input.id='fpbEmail'; input.type='email'; input.inputMode='email'; input.autocomplete='email'; input.placeholder='you@gmail.com';
     var err=el('p','fpb-err'); err.setAttribute('role','alert');
     function link(cls,text){ var a=el('a',cls,text); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow'; return a; }
-    var yes=link('fpb-yes','Send me the 5 & open this role ↗');
+    var yes=link('fpb-yes','Send me 3 a day & open this role ↗');
     var no=link('fpb-no','Just open the role');
     var note=el('p','fpb-note'); note.appendChild(el('strong',null,SUBS)); note.appendChild(document.createTextNode(' subscribers \u00b7 Unsubscribe in 1 tap'));
 

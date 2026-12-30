@@ -173,7 +173,7 @@ function build(text,maxAge){
         function opened(via){
           [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
           var note=box.querySelector('[data-live="foot"]');
-          if(note) note.textContent=(via==='signup'?'✓ You’re on the Monday list. ':'')+'That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
+          if(note) note.textContent=(via==='signup'?'✓ You’re on the daily list. ':'')+'That’s 1 of '+fmtN(count)+' roles this week. The rest, with names and links, are in the paid sheet.';
           box.classList.add('live-nudged');
           if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role, via:via||'direct' });
         }
