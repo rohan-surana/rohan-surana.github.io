@@ -3,7 +3,7 @@
    Its free block carries a lane (role page slug, col 10) and a hub flag (col 11): /jobs shows the 3 hub picks,
    each role page its own lane's 1-2 (2 per lane when the last 3 days have them; never another lane's role),
    and the locked rows under them are cut to 3.
-   The picks go on top of the page's first blurred table under a "Free today" line, and blurred rows that repeat
+   The picks go on top of the page's first blurred table under a "3 free picks · 29 Dec" line (count + date, 31 Dec), and blurred rows that repeat
    a pick are removed. A tap opens the same email box as the tracker page (free-pick-box.js); both of its
    buttons open the role. Anything odd (no file, no picks, a bad link): nothing is added, the page stays as built.
    GA: free_picks_shown {page, n}, free_role_click {company, role, via, page}. */
@@ -110,13 +110,16 @@ function draw(text){
     if((n&&titles[n.textContent.toLowerCase().trim()])||kept>=3) tr.parentNode.removeChild(tr); else kept++;
   });
   var count=parseInt(meta.count_7d,10)||0, frag=document.createDocumentFragment();
-  frag.appendChild(group('Free today \u00b7 '+TAP+' to open'));
+  /* labels (31 Dec, his call): "2 free picks · 29 Dec · tap to open" (date only when all picks share it), then
+     "30 Dec · members only · tap to join" (date only when the locked rows are newer than the picks) */
+  var fd=picks[0].date, same=picks.every(function(d){ return d.date&&fd&&d.date.getTime()===fd.getTime(); });
+  frag.appendChild(group(picks.length+' free pick'+(picks.length>1?'s':'')+(same?' \u00b7 '+dm(fd):'')+' \u00b7 '+TAP+' to open'));
   picks.forEach(function(d){ frag.appendChild(row(d,count)); });
-  /* Locked rows dated the same day as the picks (today's roles not in yet) say so instead of "Newest" */
   var pd=picks.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null), ld='';
   [].forEach.call(tb.querySelectorAll('tr.lock-row'),function(tr){ var x=tr.getAttribute('data-date')||''; if(x>ld) ld=x; });
   var pdi=pd?pd.getFullYear()+'-'+('0'+(pd.getMonth()+1)).slice(-2)+'-'+('0'+pd.getDate()).slice(-2):'';
-  frag.appendChild(group((pdi&&ld&&ld<=pdi?'More from '+dm(pd):'Newer roles')+' \u00b7 '+TAP+' to unlock names and links'));
+  var ldd=ld?new Date(+ld.slice(0,4),+ld.slice(5,7)-1,+ld.slice(8,10)):null;
+  frag.appendChild(group((ldd&&(!pdi||ld>pdi)?dm(ldd)+' \u00b7 members only':'Members only')+' \u00b7 '+TAP+' to join'));
   tb.insertBefore(frag,tb.firstChild);
   ga('free_picks_shown',{ page:PAGE, n:picks.length });
 }

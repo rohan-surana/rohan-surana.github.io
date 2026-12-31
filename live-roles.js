@@ -162,7 +162,10 @@ function build(text,maxAge){
     var tr=el('tr','live-group'); var td=el('td',null,text); td.colSpan=8; tr.appendChild(td); tb.appendChild(tr);
   }
   if(free.length){
-    group('Free today \u00b7 '+TAP+' to open');
+    /* labels (31 Dec, his call): free picks are 2 days old since 31 Dec; "3 free picks · 29 Dec" over "30 Dec · members only".
+       The date shows only when all picks share it; the locked label shows its date only when those rows are newer. */
+    var fd=free[0].date, same=free.every(function(d){ return d.date&&fd&&d.date.getTime()===fd.getTime(); });
+    group(free.length+' free pick'+(free.length>1?'s':'')+(same?' \u00b7 '+fmtDate(fd):'')+' \u00b7 '+TAP+' to open');
     free.forEach(function(d){
       var tr=el('tr','live-free');
       tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
@@ -175,8 +178,6 @@ function build(text,maxAge){
         var a=el('a',cls,text||label); a.href=d.link; a.target='_blank'; a.rel='noopener nofollow';
         function opened(via){
           [].forEach.call(tr.querySelectorAll('a.live-open'),function(x){ x.textContent='Opened ↗'; });
-          var note=box.querySelector('[data-live="foot"]');
-          if(note) note.textContent=(via==='signup'?'✓ You’re on the daily list. ':'')+'That’s 1 of '+fmtN(count30>0?count30:count)+(count30>0?' roles in the last 30 days.':' roles this week.')+' The rest, with names and links, are in the paid sheet.';
           box.classList.add('live-nudged');
           if(typeof window.gtag==='function') gtag('event','free_role_click',{ company:d.co, role:d.role, via:via||'direct' });
         }
@@ -197,10 +198,10 @@ function build(text,maxAge){
       tb.appendChild(tr);
     });
   }
-  /* same date as the free picks (today's roles not in yet): "More from 29 Dec", else "Newer roles" */
   var fmax=free.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null);
   var lmax=data.reduce(function(m,d){ return d.date&&(!m||d.date>m)?d.date:m; },null);
-  group((free.length&&fmax&&lmax&&lmax<=fmax?'More from '+fmtDate(fmax):(free.length?'Newer roles':'Newest roles'))+' \u00b7 '+TAP+' to unlock names and links');
+  group(free.length?((lmax&&(!fmax||lmax>fmax)?fmtDate(lmax)+' \u00b7 members only':'Members only')+' \u00b7 '+TAP+' to join')
+    :'Newest roles \u00b7 '+TAP+' to unlock names and links');
   data.forEach(function(d,i){
     var tr=document.createElement('tr');
     tr.appendChild(el('td','live-date',d.date?fmtDate(d.date):''));
@@ -220,7 +221,6 @@ function build(text,maxAge){
     tr.appendChild(el('td',null,d.loc||'\u2013'));
     tb.appendChild(tr);
   });
-  if(free.length){ var ft=box.querySelector('[data-live="foot"]'); if(ft) ft.textContent='Free picks are a day behind. The newest roles, with names and links, are in the paid sheet.'; }
   done=true; clearTimeout(timer);
   box.classList.remove('is-loading'); box.removeAttribute('aria-busy');
   ga('live_roles_shown',{ count_7d:count, count_30d:count30||0, free_picks:free.length, source:loadedFrom });
