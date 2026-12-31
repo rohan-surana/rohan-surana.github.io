@@ -442,12 +442,16 @@ def meta_m(r, tag='src'):
     return f'<span class="live-meta-m">{pill}<span class="live-when">{dm(r["d"])}</span></span>'
 
 
+# same blurred placeholders as the tracker page strip (live-roles.js FAKE_CO), so every page looks alike (31 Dec)
+FAKE_CO = ['Startupname Labs', 'Company Pvt Ltd', 'Brandname', 'Somestartup', 'Venture Co']
+
+
 def lock_rows(rows, tag='src'):
     out = ''
-    for r in rows:
+    for i, r in enumerate(rows):
         brand = '<span class="live-src live-src-brand">★ Well-known brand</span>' if r.get('brand', 0) >= 2 else ''
         out += (f'<tr class="lock-row" data-date="{r["d"].isoformat()}"{f' data-fam="{r["fam"]}"' if r.get("fam") else ''} tabindex="0" aria-label="{e(r["role"])}: company name is in the paid sheet"><td class="live-date">{dm(r["d"])}</td>'
-                f'<td class="live-co"><span class="live-blur" aria-hidden="true">Company name</span><span class="sr-only">Company name is in the paid sheet</span></td>'
+                f'<td class="live-co"><span class="live-blur" aria-hidden="true">{FAKE_CO[i % len(FAKE_CO)]}</span><span class="sr-only">Company name is in the paid sheet</span></td>'
                 f'<td class="live-role"><span class="live-role-name">{e(r["role"])}</span>{brand}<span class="live-src{' live-pay' if tag == 'pay' else (' live-src-extra' if r.get('brand', 0) >= 2 else '')}">{e(r["pay"] + " LPA" if tag == "pay" and r["pay"] and "lpa" not in r["pay"].lower() else (r["pay"] if tag == "pay" else r["src"]))}</span>{meta_m(r, tag)}</td>'
                 f'<td><span class="live-lock">🔒 <span class="live-blur" aria-hidden="true">lnkd.in/xxxx</span></span></td>'
                 f'<td>{"" if r["src"] == "LinkedIn job" else '<span class="live-blur" aria-hidden="true">lnkd.in/xxxx</span>'}</td>'
