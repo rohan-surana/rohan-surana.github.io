@@ -53,7 +53,6 @@
   .detail-section .bar-list li { grid-template-columns: 7.5rem 1fr 2.4rem; }
   .arch-table .live-date { display: table-cell; }
   .arch-wrap { max-height: 560px; }
-  .buy-bar-note { display: none; }
 }
 /* cold-visitor pass (2026-12-11) */
 .jobs-page .detail-sub { margin-bottom: 0.75rem; }
