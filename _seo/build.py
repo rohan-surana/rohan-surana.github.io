@@ -220,7 +220,7 @@ def head(title, desc, path, extra_ld=''):
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..700,35&amp;display=swap" rel="stylesheet"/>
-<link href="/style.css?v=23" rel="stylesheet"/>
+<link href="/style.css?v=24" rel="stylesheet"/>
 <link href="/jobs/jobs.css?v=10" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7K3B4VB7D1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7K3B4VB7D1');</script>
@@ -356,22 +356,21 @@ def proof(key='vansh'):
             f'<span class="jobs-proof-who">{e(who)} &middot; one of 350+ buyers</span></p>\n')
 
 
-SERVICES = {
-    'audit': ("45-min live call &middot; ₹1,499", "Applying but not getting interviews?",
-              "<strong>Why You're Not Getting Interview Calls</strong> I audit your resume, targeting and outreach. You leave with 3-4 fixes.",
-              "/services/why-you-are-not-getting-interview-calls"),
-    'resume': ("60-min live call &middot; ₹1,999", "Applying for Founder's Office roles?",
-               "<strong>Founder's Office Resume Review</strong>: I rewrite your resume bullet by bullet, live. You leave with the finished resume.",
-               "/services/founders-office-resume-review"),
-}
-SERVICE_FOR = {'founders-office': 'resume', 'chief-of-staff': 'audit', 'program-manager': 'audit', 'strategy-bizops': 'audit',
-               'growth-marketing': 'audit', 'category-manager': 'audit'}
+CALLS = [
+    ("Apply a lot and hear nothing back?", "Why You're Not Getting Interview Calls", "45 min &middot; ₹1,499",
+     "/services/why-you-are-not-getting-interview-calls"),
+    ("Know the resume is the problem?", "Founder's Office Resume Review", "60 min &middot; ₹1,999",
+     "/services/founders-office-resume-review"),
+    ("Want to build, grow on LinkedIn or test an idea?", "Build, Growth or Anything Else", "45 min &middot; ₹1,499",
+     "/services/build-growth-anything-else"),
+]
 
 
-def service_card(key):
-    eyebrow, title, text, href = SERVICES[key]
-    return f'''<div class="detail-cross jobs-cross"><p class="cross-eyebrow">{eyebrow}</p><p class="cross-title">{title}</p><p class="cross-text">{text}</p>
-<div class="svc-actions"><a class="btn-line" href="{href}">Full details →</a></div></div>
+def calls_block():
+    # all 3 calls on every job-seeker page, same order; the visitor picks by their own problem (his call, 2 Jan 2027)
+    rows = ''.join(f'<li><a href="{h}"><span class="calls-q">{q}</span> <strong>{n}</strong> '
+                   f'<span class="calls-meta">{m} →</span></a></li>' for q, n, m, h in CALLS)
+    return f'''<div class="detail-cross jobs-cross calls-block"><p class="cross-eyebrow">Live 1-on-1 calls</p><ul class="calls-rows">{rows}</ul></div>
 '''
 
 
@@ -665,7 +664,7 @@ def role_page(slug, live, allstats):
             + f'<p class="detail-tag">Updated daily &middot; {dmy(TODAY)}</p>\n<h1 class="detail-h1">{e(c["h1"])}</h1>\n'
             + f'<p class="jobs-about">{about}</p>\n'
             + live_html + plans_block('role_page') + PROOF_ROW + weekly(slug, f"<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'role_page')
-            + data_html + sub_html + arch_html + faq + service_card(SERVICE_FOR[slug]) + hire_card(c['name']) + rel_html
+            + data_html + sub_html + arch_html + faq + calls_block() + hire_card(c['name']) + rel_html
             + '</div>\n' + foot(live, pay=True))
     return path, page
 
@@ -688,7 +687,7 @@ def hub_page(live, allstats):
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
 <p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet.</p>
-{WEEKLY}
+{WEEKLY}{calls_block()}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
 ''' + foot(live, pay=True))
@@ -740,7 +739,7 @@ def salary_guide(live, allstats):
 <li>Roles from {dmy(s['first'])} to {dmy(TODAY)}, from founder posts on LinkedIn and from LinkedIn Jobs.</li>
 </ul>
 <p style="margin-top:1rem;"><a href="{PAYCSV}" download data-dl="pay_csv">Download the pay data (CSV)</a>: every role that listed pay, by role type, month, city and experience. No company names. Free to use with a link back to this page.</p></div>
-{plans_block('salary_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{service_card('resume')}
+{plans_block('salary_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'salary_guide')}{calls_block()}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul>
 <p style="margin-top:1rem;">Next: <a href="/guides/what-is-a-founders-office-role">What is a Founder's Office role?</a></p></div>
 </div>
@@ -803,7 +802,7 @@ def what_is_guide(live, allstats):
 <li><strong>Show what you'd work on.</strong> A short note on one problem you'd take on in your first month gets read more than a cover letter.</li>
 <li><strong>Write your resume as outcomes.</strong> Numbers you moved, projects you owned end to end. My <a href="/services/founders-office-resume-review">Founder's Office resume review</a> does this bullet by bullet.</li>
 </ol></div>
-{plans_block('what_is_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{service_card('resume')}
+{plans_block('what_is_guide')}{PROOF_ROW}{weekly('founders-office', "<strong>Not ready to buy?</strong> Get 3 new roles free every morning.", 'weeklyForm', 'what_is_guide')}{calls_block()}
 <div class="detail-section"><h2>Keep reading</h2><ul class="role-links">
 <li><a href="/jobs/founders-office">Founder's Office jobs</a> <span>{live.get('founders-office', {}).get('month', 0):,} in the last 30 days</span></li>
 <li><a href="/jobs/chief-of-staff">Chief of Staff jobs</a> <span>{live.get('chief-of-staff', {}).get('month', 0):,} in the last 30 days</span></li>
@@ -897,7 +896,7 @@ def report_page(live, allstats):
 <li>Free to quote or share with a link to this page. Placement cells and communities are welcome to share the <a href="/jobs/">role pages</a> with students.</li>
 <li>Counts cover roles at Indian startups and fast-growing companies. A post that lists several roles counts once per role. Internships are left out.</li>
 </ul></div>
-{weekly('report', "<strong>Get next month's report</strong> plus 3 new roles free every morning.", 'weeklyForm', 'report')}
+{weekly('report', "<strong>Get next month's report</strong> plus 3 new roles free every morning.", 'weeklyForm', 'report')}{calls_block()}
 {plans_block('report')}{PROOF_ROW}
 <div class="detail-section"><h2>Browse the roles</h2><ul class="role-links">{''.join(f'<li><a href="/jobs/{o}">{e(FAM[o]["name"])} jobs</a> <span>{live.get(o, {}).get("month", 0):,} in the last 30 days</span></li>' for o in ORDER)}</ul></div>
 </div>

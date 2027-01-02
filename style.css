@@ -1092,3 +1092,13 @@ body:has(.buy-bar) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .fpb { max-width: none; border-radius: 18px 18px 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .fpb-wrap, .fpb { animation: none; } }
+
+/* Live 1-on-1 calls block: all 3 calls, visitor picks by problem (2 Jan 2027) */
+.calls-rows { list-style: none; margin: 0; padding: 0; }
+.calls-rows li { border-top: 1px solid var(--border); }
+.calls-rows li:first-child { border-top: 0; }
+.calls-rows a { display: block; padding: 0.8rem 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink2); text-decoration: none; }
+.calls-rows li:last-child a { padding-bottom: 0; }
+.calls-rows strong { color: var(--ink); font-weight: 800; }
+.calls-meta { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.calls-rows a:hover strong, .calls-rows a:focus-visible strong { color: var(--accent); }
