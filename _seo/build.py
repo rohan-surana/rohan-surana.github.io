@@ -261,7 +261,7 @@ def cta_block(label='Unlock all roles', cta='hero', href=None):
 def plans_block(cta='hero'):
     return f'''<div class="detail-cta hero-plans" id="plans">
 <div class="hero-proof">
-<div class="hero-stat detail-proof"><span class="hero-stat-label hero-stat-pre">Join</span><span class="hero-stat-num">330+</span><span class="hero-stat-label">paid buyers</span></div>
+<div class="hero-stat detail-proof"><span class="hero-stat-label hero-stat-pre">Join</span><span class="hero-stat-num">350+</span><span class="hero-stat-label">paid buyers</span></div>
 <p class="hero-quote">"I got 8 interviews using this. Naukri premium gave me 1."<span>Vansh, Founder's Office &middot; MSc, London Business School</span></p>
 </div>
 <div class="plan-grid plan-grid-mini">
@@ -353,7 +353,7 @@ QUOTE_FOR = {'founders-office': 'vansh', 'chief-of-staff': 'lakshay', 'program-m
 def proof(key='vansh'):
     q, who = QUOTES[key]
     return (f'<p class="jobs-proof"><span class="proof-stars" aria-label="5 out of 5 stars">★★★★★</span> "{e(q)}" '
-            f'<span class="jobs-proof-who">{e(who)} &middot; one of 330+ buyers</span></p>\n')
+            f'<span class="jobs-proof-who">{e(who)} &middot; one of 350+ buyers</span></p>\n')
 
 
 SERVICES = {
@@ -377,7 +377,7 @@ def service_card(key):
 
 def hire_card(name):
     return f'''<div class="detail-cross hire-card jobs-cross"><p class="cross-eyebrow">For founders &middot; free</p><p class="cross-title">Hiring for a {e(name)} role?</p>
-<p class="cross-text">Post your role free. It goes to 330+ startup operators.</p>
+<p class="cross-text">Post your role free. It goes to 350+ startup operators.</p>
 <div class="svc-actions"><a class="btn-line" href="https://forms.gle/2dQi9kU3ARfjGweB8" target="_blank" rel="noopener">Post your role free ↗</a></div></div>
 '''
 
@@ -533,7 +533,7 @@ def role_page(slug, live, allstats):
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
     about = (f"Collected daily from founder posts and LinkedIn Jobs by <a href=\"/\">Rohan</a>. "
-             f"330+ paid buyers.")
+             f"350+ paid buyers.")
 
     # live block
     # one count everywhere: last 30 days (30 Dec); the second line only says how fresh it is
@@ -652,7 +652,7 @@ def role_page(slug, live, allstats):
          f"{s['post_pct']}% come from founder and recruiter posts on LinkedIn, and the rest from LinkedIn Jobs. Many founder posts never reach a job board."),
         (c['extra_q'][0], c['extra_q'][1].format(fo_y=fmt(fo_y or 0), cos_y=fmt(cos_y or 0), cut=dmy(CUT), gtm=gtm_n)),
         ("Is this legit?",
-         "330+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night, including the past roles with company names."),
+         "350+ people have bought the sheet. Every row links to the original founder post or job page, and you apply directly, with no middleman. This page updates every night, including the past roles with company names."),
     ]
     faq, faq_ld = faq_html(qs)
 
@@ -688,7 +688,7 @@ def hub_page(live, allstats):
 <p class="detail-sub">Founder's Office, Chief of Staff, Growth and Strategy roles at Indian startups, from founder posts that never reach a job board, and from LinkedIn Jobs. Added daily.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
-<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 330+ people have paid for.</p>
+<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 350+ people have paid for.</p>
 {WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
