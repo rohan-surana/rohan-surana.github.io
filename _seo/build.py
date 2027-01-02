@@ -377,7 +377,7 @@ def service_card(key):
 
 def hire_card(name):
     return f'''<div class="detail-cross hire-card jobs-cross"><p class="cross-eyebrow">For founders &middot; free</p><p class="cross-title">Hiring for a {e(name)} role?</p>
-<p class="cross-text">Post your role free. It goes to 350+ startup operators.</p>
+<p class="cross-text">Post your role free. It goes into the tracker sheet.</p>
 <div class="svc-actions"><a class="btn-line" href="https://forms.gle/2dQi9kU3ARfjGweB8" target="_blank" rel="noopener">Post your role free ↗</a></div></div>
 '''
 
@@ -532,8 +532,7 @@ def role_page(slug, live, allstats):
             f"{s['archive']:,} past roles with company names, updated daily.")
     crumb_html, crumb_ld = crumbs([('Home', '/'), ('Jobs by role', '/jobs/'), (c['name'], None)])
 
-    about = (f"Collected daily from founder posts and LinkedIn Jobs by <a href=\"/\">Rohan</a>. "
-             f"350+ paid buyers.")
+    about = (f"Collected daily from founder posts and LinkedIn Jobs by <a href=\"/\">Rohan</a>.")
 
     # live block
     # one count everywhere: last 30 days (30 Dec); the second line only says how fresh it is
@@ -688,7 +687,7 @@ def hub_page(live, allstats):
 <p class="detail-sub">Founder's Office, Chief of Staff, Growth and Strategy roles at Indian startups, from founder posts that never reach a job board, and from LinkedIn Jobs. Added daily.</p>
 {mini_live(newest_mix(live), 'Newest roles', 'A top pick from each role type')}{plans_block('hub')}{PROOF_ROW}
 <div class="role-grid">{cards}</div>
-<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet that 350+ people have paid for.</p>
+<p class="jobs-about">I'm <a href="/">Rohan</a>. Every day I collect these roles from founder posts and LinkedIn Jobs into one Google Sheet.</p>
 {WEEKLY}
 <div class="detail-section"><h2>Guides &amp; reports</h2><ul class="role-links">{''.join(f'<li><a href="/guides/{s}">{e(n)}</a></li>' for s, n in GUIDES)}<li><a href="{REPORT}">Startup operator hiring in India: monthly report</a></li></ul></div>
 </div>
